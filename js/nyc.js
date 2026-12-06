@@ -41,5 +41,19 @@
     for(var i=1;i<12;i++){var t=i/12, px=x1+(x2-x1)*t, cy=(1-t)*(1-t)*(towerTop+lw)+2*(1-t)*t*(sag+(sag-towerTop)*.9)+t*t*(towerTop+lw);
       c.beginPath(); c.moveTo(px,cy); c.lineTo(px,deck); c.stroke();}
   }
-  window.NYC={esb:esb,chrysler:chrysler,owtc:owtc,bridge:bridge};
+  // day / night in New York: sunrise and sunset worked out from the date (standard solar formulas, nothing fetched).
+  // ?time=night or ?time=day in the address forces one, for testing.
+  function sun(date){ var rad=Math.PI/180, lat=40.71*rad, lw=74.01*rad, d=(date-946728000000)/864e5, J0=.0009,
+      n=Math.round(d-J0-lw/(2*Math.PI)), ds=J0+lw/(2*Math.PI)+n, M=rad*(357.5291+.98560028*ds),
+      C=rad*(1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M)), L=M+C+rad*102.9372+Math.PI,
+      dec=Math.asin(Math.sin(L)*Math.sin(rad*23.4397)), eq=.0053*Math.sin(M)-.0069*Math.sin(2*L),
+      w=Math.acos((Math.sin(-.833*rad)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec))),
+      tr=2451545+ds+eq, set=2451545+J0+(w+lw)/(2*Math.PI)+n+eq, rise=tr-(set-tr), ms=function(j){return (j+.5-2440588)*864e5;};
+    return {rise:ms(rise),set:ms(set)}; }
+  var force=(new URLSearchParams(location.search).get('time')||'').toLowerCase();
+  function isNight(){ if(force==='night') return true; if(force==='day') return false; var now=Date.now(), s=sun(now); return now<s.rise||now>s.set; }
+  window.NYC={esb:esb,chrysler:chrysler,owtc:owtc,bridge:bridge,isNight:isNight,sun:sun};
+  // let the scenes know when the sun sets or rises while the page is open
+  var was=isNight(); document.documentElement.classList.toggle('oa-night',was);
+  setInterval(function(){ var n=isNight(); if(n!==was){ was=n; document.documentElement.classList.toggle('oa-night',n); dispatchEvent(new Event('oa-daynight')); } },60000);
 })();

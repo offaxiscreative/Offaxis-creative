@@ -92,3 +92,21 @@
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;run();},{threshold:.35}).observe(p);
   setBtn(); render();
 })();
+
+// before / after wipe: the range input drives --pos; first time it scrolls into view it wipes from before to the middle
+(function(){
+  var box=document.querySelector('.mw-compare'); if(!box) return;
+  var r=box.querySelector('.mw-range'), tl=box.querySelector('.mw-tag.l'), tr=box.querySelector('.mw-tag.r');
+  function set(v){ box.style.setProperty('--pos',v+'%'); r.setAttribute('aria-valuetext',Math.round(v)+'% before');
+    tl.style.opacity=v<12?0:1; tr.style.opacity=v>88?0:1; }
+  r.addEventListener('input',function(){ cancel=true; set(+r.value); });
+  var cancel=false;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ set(50); return; }
+  set(100); r.value=100;
+  var io=new IntersectionObserver(function(en){ if(!en[0].isIntersecting) return; io.disconnect();
+    var t0=performance.now(), D=1400;
+    (function step(now){ if(cancel) return; var q=Math.min(1,(now-t0)/D), e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+      var v=100-e*50; set(v); r.value=Math.round(v); if(q<1) requestAnimationFrame(step); })(t0);
+  },{threshold:.55});
+  io.observe(box);
+})();

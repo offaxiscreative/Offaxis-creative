@@ -11,7 +11,7 @@
 
   function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
   function drawSkyline(w,h){
-    var r=rng(41);
+    var r=rng(41), r2=rng(97), night=document.documentElement.classList.contains('oa-night');
     var g=sctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#000'); g.addColorStop(.55,'#060606'); g.addColorStop(.8,'#262626'); g.addColorStop(1,'#0a0a0a');
     sctx.fillStyle=g; sctx.fillRect(0,0,w,h);
     // moon
@@ -29,7 +29,12 @@
         var bw=w*(.03+r()*.06), bh=h*(minH+r()*(maxH-minH)); sctx.fillStyle=shade; sctx.fillRect(x,base-bh,bw,bh+h);
         if(r()>.6){sctx.fillRect(x+bw*.45,base-bh-h*.05,2,h*.05);}               // antenna
         if(r()>.75){sctx.fillRect(x+bw*.2,base-bh-h*.02,bw*.6,h*.02);}           // roof unit
-        if(windows){ for(var wy=base-bh+8;wy<base-6;wy+=9){ for(var wx=x+5;wx<x+bw-5;wx+=8){ if(r()>.72){sctx.fillStyle='rgba(255,255,255,'+(.35+r()*.5)+')';sctx.fillRect(wx,wy,3,4);} } } sctx.fillStyle=shade; }
+        if(windows){ for(var wy=base-bh+8;wy<base-6;wy+=9){ for(var wx=x+5;wx<x+bw-5;wx+=8){
+          // same windows every time; after sunset more of them are lit and brighter, by day the city is dark inside
+          var lit=r()>.72, a=lit?.35+r()*.5:0, extra=night&&r2()>.6;
+          if(night&&(lit||extra)){ sctx.fillStyle='rgba(255,255,255,'+Math.min(1,(lit?a:.45+r2()*.4)+.3)+')'; sctx.fillRect(wx-1,wy-1,5,6); }
+          else if(!night&&lit&&a>.75){ sctx.fillStyle='rgba(255,255,255,.18)'; sctx.fillRect(wx,wy,3,4); } } } sctx.fillStyle=shade; }
+        else if(night){ var keep=sctx.fillStyle; for(var wy2=base-bh+10;wy2<base-8;wy2+=11){ for(var wx2=x+6;wx2<x+bw-6;wx2+=10){ if(r2()>.8){ sctx.fillStyle='rgba(255,255,255,.75)'; sctx.fillRect(wx2-1,wy2-1,5,6);} } } sctx.fillStyle=keep; }
         x+=bw+r()*4;
       }
     }
@@ -76,6 +81,7 @@
     ctx.globalCompositeOperation='source-over';
   }
   var img=null;
+  addEventListener('oa-daynight',function(){ if(W){ sample(); draw(false); } });
   function resize(){
     var r=cv.getBoundingClientRect(); DPR=Math.min(window.devicePixelRatio||1,2);
     W=Math.round(r.width); H=Math.round(r.height); if(!W||!H) return;
