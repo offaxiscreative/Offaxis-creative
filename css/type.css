@@ -1,0 +1,72 @@
+/* ==========================================================================
+   OFF/AXIS type system
+   Kevin Cornejo · Web Page Design · Final Project
+   Loaded last on every page so it settles the type sizes in one place.
+   Seven sans sizes and three mono label sizes, each with one job:
+
+   SANS (Arial, bold for headings)
+     Title      page and case-study h1 ............ 52 to 120px
+     Section    h2 ................................ 30 to 50px
+     Statement  problem / how-might-we / big lines  22 to 32px
+     Card title h3 ................................ 22px
+     Minor      small bold titles ................. 18px
+     Lede       intro paragraphs, quotes .......... 18px
+     Body       paragraphs, lists ................. 16px
+     Small      captions, notes, card details ..... 15px
+
+   MONO (uppercase labels)
+     Eyebrow    section number (001 / OVERVIEW) ... 14px
+     Tag        card labels, field names .......... 12px
+     Meta       figure captions, sources .......... 11px
+   ========================================================================== */
+:root{
+  --t-title:clamp(52px,8vw,120px);
+  --t-section:clamp(30px,3.6vw,50px);
+  --t-statement:clamp(22px,2.3vw,32px);
+  --t-card:22px;
+  --t-minor:18px;
+  --t-lede:18px;
+  --t-body:16px;
+  --t-small:15px;
+  --t-eyebrow:14px;
+  --t-tag:12px;
+  --t-meta:11px;
+}
+
+/* ---------- base rhythm for case-study text (set first so the specific rules below can override it) ---------- */
+.case p,.case li,.ll-id dd{line-height:1.65}
+.case-hero .tagline{line-height:1.25}
+
+/* ---------- titles ---------- */
+.page-title,.case-hero h1,.resume>h1,.contact h1{font-size:var(--t-title);line-height:.9;letter-spacing:-.04em}
+.case h2{font-size:var(--t-section);line-height:1.04}
+
+/* ---------- statements: one size for every big bold line inside a case study ---------- */
+.hmw p:last-child,
+.mw-statements .hmw p:last-child:not(.mw-problem),
+.quote,
+.ll-lines p{font-size:var(--t-statement);line-height:1.2;letter-spacing:-.02em}
+.ll-lines p.dim{font-size:var(--t-lede);line-height:1.6;letter-spacing:0}
+.mw-statements .hmw .mw-problem{font-size:var(--t-lede);line-height:1.7}
+
+/* ---------- card titles (h3) ---------- */
+.card h3,.person h3,.scenario h3,.cc-journey h3,.proto-side h3,.ll-pair-text h3,.resume-main h3{font-size:var(--t-card);line-height:1.25;letter-spacing:-.01em}
+.ll-id h3{font-size:28px;line-height:1.15}   /* the one featured subject card */
+
+/* ---------- minor bold titles ---------- */
+.methods figcaption b,.ll-journey li b,.ll-flow .node b,.mw-pillars b{font-size:var(--t-minor);line-height:1.3}
+
+/* ---------- lede, quotes, body, small ---------- */
+.case .lede,.intro{font-size:var(--t-lede);line-height:1.7}
+.person blockquote,.mw-evidence blockquote,.mw-points .card blockquote{font-size:var(--t-lede);line-height:1.45}
+.facts dd,.person dd,.mw-ann li,.mw-credits p:not(.label),.ll-gallery figcaption,.methods figcaption,
+.flow-watch p,.wf-notes li,.people-note,.mw-caption .d,.mw-pillars span{font-size:var(--t-small);line-height:1.55}
+
+/* ---------- mono labels: three steps only ---------- */
+.label.purple,
+.case .label.purple,
+.case .case-section>.label.purple,.case .case-hero .label.purple{font-size:var(--t-eyebrow);letter-spacing:2px}
+.case .label,.case .wf figcaption .label,.ll-flow .node .label,
+.facts dt,.person dt,.case .person dt,.ll-id dt{font-size:var(--t-tag);letter-spacing:1.5px}
+.case-photo figcaption,.jstep figcaption,.case .jstep figcaption,.sizes figcaption,
+.person .meta,.case .person .meta,.person .tag,.mw-evidence figcaption,.mw-src,.mw-credit{font-size:var(--t-meta);letter-spacing:1.4px;line-height:1.5}
