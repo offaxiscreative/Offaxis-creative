@@ -38,7 +38,9 @@
 .case-hero .tagline{line-height:1.25}
 
 /* ---------- titles ---------- */
-.page-title,.case-hero h1,.resume>h1,.contact h1{font-size:var(--t-title);line-height:.9;letter-spacing:-.04em}
+.page-title,.resume>h1,.contact h1{font-size:var(--t-title);line-height:.9;letter-spacing:-.04em}
+/* case-study titles share the hero with a photo, so they scale with their half of the screen */
+.case-hero h1{font-size:clamp(46px,7.1vw,104px);line-height:.9;letter-spacing:-.04em}
 .case h2{font-size:var(--t-section);line-height:1.04}
 
 /* ---------- statements: one size for every big bold line inside a case study ---------- */

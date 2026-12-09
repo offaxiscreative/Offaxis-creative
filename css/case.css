@@ -410,3 +410,5 @@
 /* black & white sketches */
 .wf-notes li::before{background:#fff;color:#111}
 .wf-art svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+/* phones: shrink the three watch screens so a whole scenario fits without sideways scrolling */
+@media(max-width:560px){.screens{gap:10px}.screens .watch{zoom:.64}}
