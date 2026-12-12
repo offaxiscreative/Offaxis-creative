@@ -80,6 +80,8 @@
       '.nw-pl button.arm{border-color:var(--hot);color:var(--hot)}' +
       '.nw-save{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 16px;border-color:var(--pu)!important}' +
       '.nw-save p{flex:1 1 240px;margin:0;font-size:15px;color:var(--gray)}.nw-save .btn{min-height:48px}' +
+      '.nw-saverow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 14px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}' +
+      '.nw-saverow button{min-height:44px;padding:0 4px;color:var(--put);font:13px var(--mono);letter-spacing:1px;text-transform:uppercase}' +
       '.nw-big{position:fixed;inset:0;z-index:9500;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:4vh;animation:nwIn 200ms ease-out}' +
       '.nw-big .nw-qr{width:min(62vh,80vw);max-width:none}.nw-big .nw-code{font-size:min(12vh,14vw);margin:0}' +
       '.nw-big p{margin:0;color:var(--gray);font:min(3vh,18px) var(--mono);letter-spacing:2px;text-transform:uppercase;text-align:center}' +
@@ -244,23 +246,38 @@
   }
 
   /* ---------- player: save character to Google ---------- */
+  function linkGoogle(fb) {
+    var u = fb.auth.currentUser; if (!u || !u.isAnonymous) return Promise.resolve();
+    var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    return u.linkWithPopup(p).then(function () {
+      var b = document.getElementById('nwSave'); if (b) b.remove();
+      toast('Saved. Sign in with Google on any phone to get it back.');
+      var t = document.querySelector('#dkTabs [aria-selected="true"]'); if (t) t.click();
+    }, function (e) {
+      if (e && (e.code === 'auth/credential-already-in-use' || e.code === 'auth/email-already-in-use')) toast('That Google account already has a character here. Pick a different one.');
+      else { var m = friendly(e); if (m) toast(m); }
+    });
+  }
   function mountSaveBanner(fb) {
     var u = fb.auth.currentUser;
-    if (!u || !u.isAnonymous || ls.get(LS.later) === '1') return;
+    window.NETRUN_SAVE = { saved: function () { var x = fb.auth.currentUser; return !!(x && !x.isAnonymous); }, save: function () { return linkGoogle(fb); } };
+    if (!u || !u.isAnonymous) return;
     var host = document.getElementById('dkMain'); if (!host || document.getElementById('nwSave')) return;
-    var c = document.createElement('div'); c.className = 'card nw-save'; c.id = 'nwSave';
-    c.innerHTML = '<p><b style="color:var(--ink)">Your character lives on this phone only.</b> Save it to Google to keep it if you switch phones or clear your browser.</p>' +
-      '<button class="btn go" id="nwLink">Save with Google</button><button class="btn" id="nwLater">Later</button>';
-    host.insertBefore(c, host.firstChild);
-    c.querySelector('#nwLater').onclick = function () { ls.set(LS.later, '1'); c.remove(); };
-    c.querySelector('#nwLink').onclick = function () {
-      var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-      fb.auth.currentUser.linkWithPopup(p).then(function () { c.remove(); toast('Saved. Sign in with Google on any phone to get it back.'); },
-        function (e) {
-          if (e && (e.code === 'auth/credential-already-in-use' || e.code === 'auth/email-already-in-use')) toast('That Google account already has a character here. Pick a different one.');
-          else { var m = friendly(e); if (m) toast(m); }
-        });
+    var c = document.createElement('div'); c.id = 'nwSave';
+    var slim = function () {
+      c.className = 'nw-saverow';
+      c.innerHTML = '<span>Your character is only on this phone.</span><button id="nwLink">Save with Google</button>';
+      c.querySelector('#nwLink').onclick = function () { linkGoogle(fb); };
     };
+    if (ls.get(LS.later) === '1') slim();
+    else {
+      c.className = 'card nw-save';
+      c.innerHTML = '<p><b style="color:var(--ink)">Your character lives on this phone only.</b> Save it to Google to keep it if you switch phones or clear your browser.</p>' +
+        '<button class="btn go" id="nwLink">Save with Google</button><button class="btn" id="nwLater">Later</button>';
+      c.querySelector('#nwLater').onclick = function () { ls.set(LS.later, '1'); slim(); };
+      c.querySelector('#nwLink').onclick = function () { linkGoogle(fb); };
+    }
+    host.insertBefore(c, host.firstChild);
   }
   function toast(m) { var t = document.getElementById('toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3200); }
 
@@ -332,6 +349,7 @@
       var id = b.dataset.rm;
       if (!armed[id] || Date.now() - armed[id] > 3000) { armed[id] = Date.now(); b.textContent = 'Tap to remove'; b.classList.add('arm'); setTimeout(function () { if (b.isConnected) { b.textContent = 'Remove'; b.classList.remove('arm'); } }, 3000); return; }
       delete armed[id];
+      fb.fs.doc('profiles/' + id).delete().catch(function () {});
       fb.fs.doc('members/' + id).delete().then(function () { toast('Removed. Their character is kept if they rejoin.'); }, function () { toast('Could not remove them. Try again.'); });
     };
   }
