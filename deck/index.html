@@ -413,6 +413,45 @@ select.in{width:100%}
     <button class="lab" id="tagBack" style="min-height:44px;margin:0">Walk away</button>
   </div>
 </section>
+<style>
+#scan{padding:0;max-width:none;min-height:100vh;min-height:100dvh;background:#000;display:none;place-items:center}#scan.on{display:grid}
+.scan-fr{position:relative;width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16;overflow:hidden;background:#000}
+.scan-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.sopt{position:absolute;border:1px solid transparent!important;background:transparent;pointer-events:none;transition:background 120ms,border-color 120ms,box-shadow 120ms,transform 120ms}
+.scan-fr.ready .sopt{pointer-events:auto}
+.scan-fr.ready .sopt::after{content:"";position:absolute;inset:0;border:1px solid rgba(95,230,255,.55);opacity:0;animation:sPing 900ms 1 ease-out both}
+@keyframes sPing{40%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
+.sopt:focus-visible{outline:2px solid var(--cy)!important;outline-offset:2px}
+.sopt:active,.sopt.on{background:rgba(95,230,255,.16);border-color:var(--cy)!important;box-shadow:0 0 18px rgba(95,230,255,.45),inset 0 0 12px rgba(95,230,255,.25);transform:scale(.97)}
+.sstat{position:absolute;left:5.2%;top:69.3%;width:89.6%;height:13.6%;background:rgba(7,10,15,.94);border:1px solid var(--cy);box-shadow:0 0 22px rgba(95,230,255,.28);display:flex;align-items:center;gap:12px;padding:0 5%;opacity:0;transform:translateY(6px);transition:opacity 180ms,transform 220ms cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sstat.on{opacity:1;transform:none;pointer-events:auto}
+.sstat pre{flex:1;margin:0;font:600 clamp(11px,3.3vw,17px)/1.55 var(--mono);color:var(--cy);white-space:pre-wrap;text-shadow:0 0 8px rgba(95,230,255,.6)}
+.sstat pre b{color:var(--hot);font-weight:600;text-shadow:0 0 8px rgba(255,59,92,.6)}
+.sstat pre i{font-style:normal;animation:sBlink 1s steps(1) infinite}@keyframes sBlink{50%{opacity:0}}
+.sstat button{min-height:44px;padding:0 12px;border:1px solid var(--line)!important;font:12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+.scan-x{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;min-height:44px;padding:0 12px;font:12px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);background:rgba(0,0,0,.45)}
+.rq{position:fixed;inset:0;z-index:8000;background:rgba(4,4,6,.72);display:grid;place-items:center;padding:16px;animation:rqIn 160ms ease-out}
+@keyframes rqIn{from{opacity:0}}
+.rq-p{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--pu);box-shadow:0 0 0 1px rgba(118,87,255,.25),0 24px 60px rgba(0,0,0,.6);padding:24px;display:grid;gap:14px;animation:rqPop 240ms cubic-bezier(.2,1.4,.4,1)}
+@keyframes rqPop{from{transform:scale(.94) translateY(8px);opacity:0}}
+.rq-p h2{font-size:clamp(28px,5vw,40px)}
+.rq-p .lab{margin:4px 0 0}
+.rq-ch{display:flex;flex-wrap:wrap;gap:8px}
+.rq-ch button{min-height:44px;padding:0 14px;border:1px solid var(--line)!important;font:13px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+.rq-ch button[aria-pressed=true]{border-color:var(--pu)!important;background:rgba(118,87,255,.14);color:var(--ink)}
+.rq-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.rq-b .btn{flex:1 1 150px}
+.rq-n{color:var(--hot)}
+@media (prefers-reduced-motion:reduce){.scan-fr.ready .sopt::after{display:none}}
+</style>
+<section class="scr" id="scan" aria-label="Optic scan">
+  <div class="scan-fr" id="scanFr">
+    <img id="scanImg" alt="">
+    <div id="scanOpts"></div>
+    <div class="sstat" id="scanStat" aria-live="polite"><pre id="scanTx"></pre><button id="scanCancel">Cancel</button></div>
+    <button class="scan-x" id="scanX">&larr; Walk away</button>
+  </div>
+</section>
+
 
 <section class="scr" id="result">
   <div class="res">
@@ -1631,7 +1670,7 @@ function opticResult(kind,eff,xp){
   const tail=kind==='fail'?['i','> TELL THE GM. THEY KNOW.']:['i',`> ${xp?xp.toUpperCase()+' · ':''}TELL THE GM`];
   opticShow([[H[1],H[0]],...ef,tail],{hold:true,tint:kind,label:`${({full:'Full breach',partial:'Partial breach',fail:'Flatlined'})[kind]}. ${eff}`},()=>{location.hash='deck';route()})}
 let PUSHED=0;
-function checkPush(){const P=WORLD.push;if(isOwner||!P||P.to!==uid||!D||D.v!==3||D.pending?.length)return;if(P.at<=(D.lastPush||0)||P.at===PUSHED||Date.now()-P.at>15*60e3)return;
+function checkPush(){scanReply();const P=WORLD.push;if(isOwner||!P||P.to!==uid||!D||D.v!==3||D.pending?.length)return;if(P.at<=(D.lastPush||0)||P.at===PUSHED||Date.now()-P.at>15*60e3)return;
   PUSHED=P.at;D.lastPush=P.at;touch();dlgClose();
   S.game=P.game;S.ice=ICE[P.ice]?.[0]||0;setRoll(P.roll);$('pname').value=D.handle;if($('crewSel'))$('crewSel').value='';
   document.querySelectorAll('.gm').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===S.game));document.querySelectorAll('#iceSel .chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ice===S.ice));
@@ -1826,7 +1865,97 @@ $('tagGo').onclick=()=>{if(!TAG)return;S.game=TAG.game;S.ice=ICE[TAG.ice][0];set
   if(D&&D.v===3){$('pname').value=D.handle;if($('crewSel'))$('crewSel').value=''}
   TAG=null;history.replaceState(null,'','#deck');$('toPass').click()};
 $('tagBack').onclick=()=>{TAG=null;location.hash='deck';route()};
-function route(){const h=location.hash.slice(1),t=parseTag(h);if(t){TAG=t;return showTag()}const v=h==='deck'?'deck':h==='crew'&&isOwner?'crew':'home';show(v==='home'&&!isOwner?'deck':v)}
+/* Optic scan tags (#scan-terminal, #scan-door): the scan plays, the player picks an option, and the GM gets the request */
+const SCANS={
+  terminal:{n:'Door terminal',place:"Kade's Cyberware // Back room",ice:'corp',ms:2120,opts:[['hack',7.4,23.2],['key',31.5,29.6]]},
+  door:{n:'Secure door',place:"Kade's Cyberware // Back room",ice:'corp',ms:2240,opts:[['hack',7.4,17.8],['key',25.9,23.7],['brute',50.4,29.6]]}};
+const ACTL={hack:'HACK',key:'FIND KEY',brute:'BRUTE FORCE'},ACTN={hack:'hack it',key:'find the key',brute:'brute force it'};
+let SCAN=null,SCANT=null,REQ=null;
+function parseScan(h){const m=/^scan-([a-z0-9-]+)$/.exec(h);return m&&SCANS[m[1]]?m[1]:null}
+function showScan(k){
+  const c=SCANS[k],fr=$('scanFr'),img=$('scanImg');document.querySelectorAll('.optic').forEach(o=>o.remove());SCAN=k;REQ=null;clearTimeout(SCANT);scanStat(null);
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  fr.classList.remove('ready');
+  img.alt=`Optic scan: ${c.n}. ${c.place}. Options: ${c.opts.map(o=>ACTL[o[0]].toLowerCase()).join(', ')}.`;
+  const end=new Image();end.src=`optics/scan-${k}-end.webp`;
+  img.src=red?end.src:`optics/scan-${k}.webp?t=${Date.now()}`;
+  $('scanOpts').innerHTML=c.opts.map(([a,l,w])=>`<button class="sopt" data-a="${a}" style="left:${l}%;top:76.2%;width:${w}%;height:8%" aria-label="${ACTL[a].toLowerCase()}" tabindex="-1"></button>`).join('');
+  show('scan');
+  SCANT=setTimeout(()=>{img.src=end.src;fr.classList.add('ready');$('scanOpts').querySelectorAll('.sopt').forEach(b=>b.tabIndex=0)},red?0:c.ms+80);
+}
+function scanStat(mode,a){
+  const st=$('scanStat');if(!mode){st.classList.remove('on');$('scanOpts').querySelectorAll('.sopt').forEach(b=>b.classList.remove('on'));return}
+  $('scanTx').innerHTML=mode==='send'?`> SENDING ${ACTL[a]}<i>_</i>`:`> REQUEST SENT // ${ACTL[a]}\n<b>> WAITING ON THE GM</b><i>_</i>`;
+  $('scanCancel').hidden=mode==='send';st.classList.add('on');
+}
+$('scanOpts').addEventListener('click',async e=>{
+  const b=e.target.closest('.sopt');if(!b||REQ)return;const a=b.dataset.a;
+  if(!db||!uid)return toast('Still connecting. Try again in a second.');
+  if(!D||D.v!==3||D.stage==='new')return toast('Finish your character first, then scan again.');
+  b.classList.add('on');REQ={a,at:Date.now()};scanStat('send',a);
+  try{await db.doc('reqs/'+uid).set({handle:D.handle,target:SCAN,action:a,at:REQ.at});if(REQ)scanStat('wait',a)}
+  catch(err){REQ=null;scanStat(null);toast('Could not reach the GM. Try again.')}
+});
+$('scanCancel').onclick=async()=>{REQ=null;scanStat(null);try{await db.doc('reqs/'+uid).delete()}catch(e){}};
+$('scanX').onclick=()=>{if(REQ){REQ=null;db&&uid&&db.doc('reqs/'+uid).delete().catch(()=>{})}clearTimeout(SCANT);location.hash='deck';route()};
+let NSEEN=0;try{NSEEN=+(localStorage.getItem('netrun-nseen')||0)}catch(e){}
+function scanReply(){
+  const N=WORLD.notices&&uid?WORLD.notices[uid]:null;
+  if(isOwner||!N||!N.at||N.at<=NSEEN||Date.now()-N.at>15*60e3)return;
+  NSEEN=N.at;try{localStorage.setItem('netrun-nseen',String(N.at))}catch(e){}
+  REQ=null;scanStat(null);
+  const T={key:[['> KEY FOUND','> ACCESS GRANTED'],['> NO KEY FOUND','> STILL LOCKED']],brute:[['> FORCED OPEN','> ACCESS GRANTED'],['> IT HOLDS','> STILL LOCKED']],hack:[['> HACK APPROVED','> STAND BY'],['> HACK REFUSED','> STILL LOCKED']]};
+  let lines,tint;
+  if(N.ok==null){lines=[['y','> GM SAYS: NOT NOW'],['i','> TALK IT OUT AT THE TABLE']];tint='partial'}
+  else{const t=(T[N.kind]||T.key)[N.ok?0:1];lines=[[N.ok?'c':'b',t[0]],['',t[1]],['i','> TELL THE TABLE']];tint=N.ok?'full':'fail'}
+  opticShow(lines,{hold:true,tint,label:lines.map(x=>x[1]).join(' ')},()=>{location.hash='deck';route()});
+}
+/* GM: incoming scan requests pop up wherever you are */
+let REQS={},RQSEL={};
+function listenReqs(){db.collection('reqs').onSnapshot(q=>{REQS={};q.docs.forEach(d=>{if(d.exists)REQS[d.id]=d.data()});renderReq()},()=>{})}
+function renderReq(){
+  const now=Date.now(),ids=Object.keys(REQS).filter(id=>now-(REQS[id].at||0)<30*60e3).sort((a,b)=>REQS[a].at-REQS[b].at);
+  Object.keys(REQS).filter(id=>!ids.includes(id)).forEach(id=>db.doc('reqs/'+id).delete().catch(()=>{}));
+  let w=$('reqDlg');
+  if(!ids.length){if(w)w.remove();return}
+  const id=ids[0],r=REQS[id],c=SCANS[r.target]||{n:String(r.target||'Scan'),place:'',ice:'street'},more=ids.length>1?` · ${ids.length-1} more waiting`:'';
+  if(w&&w.dataset.id===id&&w.dataset.at===String(r.at)){w.querySelector('.rq-n').textContent=more;return}
+  if(w)w.remove();
+  RQSEL={g:'breach',i:c.ice||'street',r:10};
+  const chips=(k,list)=>`<div class="rq-ch" data-k="${k}">${list.map(([v,l])=>`<button data-v="${v}" aria-pressed="${RQSEL[k]===v}">${l}</button>`).join('')}</div>`;
+  const hack=r.action==='hack',who=esc(r.handle||'A runner');
+  w=document.createElement('div');w.className='rq';w.id='reqDlg';w.dataset.id=id;w.dataset.at=String(r.at);
+  w.innerHTML=`<div class="rq-p" role="dialog" aria-modal="true" aria-labelledby="rqT">
+    <p class="sig" style="margin:0">INCOMING // OPTIC SCAN<span class="rq-n">${more}</span></p>
+    <h2 id="rqT">${who} wants to ${ACTN[r.action]||'act'}</h2>
+    <p class="info">${esc(c.n)}${c.place?' · '+esc(c.place):''}</p>
+    ${hack?`<p class="lab">Minigame</p>${chips('g',[['breach','Breach grid'],['slip','Firewall slip'],['run','Data run'],['any','Random']])}
+    <p class="lab">ICE</p>${chips('i',[['street','Street'],['corp','Corp'],['military','Military'],['black','Black ICE']])}
+    <p class="lab">Their roll (d20 + Int + proficiency)</p>
+    <div class="roll"><button class="step" data-rs="-1" aria-label="Lower roll">−</button><span class="n mono" id="rqRoll">10</span><button class="step" data-rs="1" aria-label="Raise roll">+</button></div>
+    <div class="rq-b"><button class="btn go" data-rq="send">Send hack to ${who}</button><button class="btn" data-rq="no">Not now</button></div>`
+    :`<p style="margin:0;color:var(--gray)">Resolve it at the table, then tell their deck how it went.</p>
+    <div class="rq-b"><button class="btn go" data-rq="ok">It works</button><button class="btn" data-rq="fail">It fails</button><button class="btn" data-rq="no">Not now</button></div>`}
+  </div>`;
+  document.body.appendChild(w);
+  setTimeout(()=>w.querySelector('.btn.go')?.focus(),50);
+  w.addEventListener('click',async e=>{
+    const ch=e.target.closest('.rq-ch button');
+    if(ch){const k=ch.parentNode.dataset.k;RQSEL[k]=ch.dataset.v;ch.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ch));return}
+    const st=e.target.closest('[data-rs]');
+    if(st){RQSEL.r=Math.max(1,Math.min(30,RQSEL.r+ +st.dataset.rs));$('rqRoll').textContent=RQSEL.r;return}
+    const b=e.target.closest('[data-rq]');if(!b||b.disabled)return;
+    const act=b.dataset.rq,now=Date.now();w.querySelectorAll('[data-rq]').forEach(x=>x.disabled=true);
+    if(act==='send'){const g=RQSEL.g==='any'?['breach','slip','run'][rnd(3)]:RQSEL.g;WORLD.push={to:id,game:g,ice:RQSEL.i,roll:RQSEL.r,at:now}}
+    else{WORLD.notices=WORLD.notices||{};WORLD.notices[id]={kind:r.action,ok:act==='ok'?true:act==='fail'?false:null,at:now}}
+    try{await db.doc('world/state').set(JSON.parse(JSON.stringify(WORLD)));await db.doc('reqs/'+id).delete().catch(()=>{});
+      toast(act==='send'?`Hack sent to ${r.handle}`:act==='no'?`Told ${r.handle}: not now`:`Told ${r.handle} it ${act==='ok'?'works':'fails'}`);
+      delete REQS[id];w.remove();renderReq()}
+    catch(err){w.querySelectorAll('[data-rq]').forEach(x=>x.disabled=false);toast('Could not send. Try again.')}
+  });
+}
+
+function route(){const h=location.hash.slice(1),t=parseTag(h),sc=parseScan(h);if(sc)return showScan(sc);if(t){TAG=t;return showTag()}const v=h==='deck'?'deck':h==='crew'&&isOwner?'crew':'home';show(v==='home'&&!isOwner?'deck':v)}
 function goHome(){if(!isOwner){location.hash='deck';route()}else show('home')}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.h;route()}};
 window.addEventListener('hashchange',route);
@@ -1837,7 +1966,7 @@ window.addEventListener('hashchange',route);
   if(!db||!me){clearTimeout(lt);$('dkMsg').innerHTML='<p style="margin:0">Join the table to open your deck.</p>';return}
   uid=await me.id();isOwner=(await me.isOwner())??false;
   $('navCrew').hidden=!isOwner;$('navHacks').hidden=!isOwner;$('crewPick').hidden=!isOwner;$('sendHack').hidden=!isOwner;if(!isOwner){$('passLab').textContent='Jacking in';$('back1').textContent='Back to my deck'}
-  if(!isOwner&&!location.hash){location.hash='deck'}if(!$('tag').classList.contains('on'))route();
+  if(!isOwner&&!location.hash){location.hash='deck'}if(!$('tag').classList.contains('on')&&!$('scan').classList.contains('on'))route();
   db.collection('sold').onSnapshot(q=>{SOLD={};q.docs.forEach(d=>{if(d.exists)SOLD[d.id]=d.data()});if(D&&tab==='shops'&&!D.pending?.length)renderDeck();if(isOwner)renderShopsGM()},()=>{});
   db.collection('runs').onSnapshot(q=>{RUNS={};q.docs.forEach(d=>{if(d.exists)RUNS[d.id]=d.data()});renderFeed()},()=>{});
   db.doc('world/state').onSnapshot(s=>{WORLD=s.exists?JSON.parse(JSON.stringify(s.data())):{stores:{}};if(!WORLD.stores)WORLD.stores={};if(D&&tab==='shops')renderDeck();renderInitDeck();if(isOwner)renderInitGM();checkPush();if(isOwner){renderShopsGM();setLoot(+$('lootR').value);setVend(+$('vendR').value)}},()=>{});
@@ -1856,6 +1985,7 @@ window.addEventListener('hashchange',route);
     if(document.activeElement?.id!=='dkNotes')renderDeck();
   },err=>{clearTimeout(lt);if(!D)$('dkMsg').innerHTML='<p style="margin:0">Your deck isn\'t available on this view.</p>'});
   if(isOwner){
+    listenReqs();
     db.collection('decks').onSnapshot(s=>{CREW={};s.docs.forEach(d=>{if(d.exists)CREW[d.id]=d.data()});renderCrew();syncInit();renderInitGM();setLoot(+$('lootR').value);setVend(+$('vendR').value)},()=>{});
     db.doc('gm/state').onSnapshot(s=>{if(!gmBusy){GMS=s.exists?JSON.parse(JSON.stringify(s.data())):{stores:{}};renderShopsGM()}},()=>{});
     renderShopsGM();
