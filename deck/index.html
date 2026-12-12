@@ -414,6 +414,29 @@ select.in{width:100%}
 @keyframes phSweep{to{transform:translateY(433%)}}
 @keyframes phFlick{0%,100%{opacity:1}47%{opacity:.55}48%{opacity:1}83%{opacity:.75}84%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.phw.ov::after{display:none}.phw.ov::before{animation:none}}
+
+.dcol{display:block}.dca>*:first-child,.dcb>*:first-child{margin-top:0}
+@media(min-width:1024px){
+  #deck.scr{max-width:1240px;padding-inline:clamp(24px,3vw,40px)}
+  .dcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+  #dkBody[data-t=sheet] .dca>*{margin-bottom:16px}
+  #dkBody[data-t=sheet] .dcb .g4 .stat .v small{display:block;margin-top:2px;font:13px/1.3 var(--sans);color:var(--gray)}
+  #dkBody[data-t=sheet] .dcb .sk{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  #dkBody[data-t=sheet] .dcb .sv{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #dkBody[data-t=gear] .dcol{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+  #dkBody[data-t=gear] .dcb{position:sticky;top:16px}
+  #dkBody[data-t=gear] .dcb textarea{min-height:260px}
+  #dkBody[data-t=log] .dcol,#dkBody[data-t=chrome] .dcol,#dkBody[data-t=progs] .dcol{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+  #dkBody[data-t=shops]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #dkBody[data-t=shops]>*{margin:0!important}
+  .crwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .crwg .crw{border:1px solid var(--line)!important;background:var(--panel);padding:16px;grid-template-columns:72px minmax(0,1fr)}
+  .crwg .crw .row{grid-column:1/-1}
+  .trdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}.trdg .trd{margin:0}
+  #dkBody[data-t=crew]{max-width:none}
+  .dkh{gap:24px}
+}
+@media(min-width:1024px) and (max-width:1179px){#dkBody[data-t=sheet] .dcol{display:block}#dkBody[data-t=sheet] .dca>*{margin-bottom:16px}}
 #tabCrew i{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;background:var(--hot);color:#fff;font:700 11px/1 var(--mono);font-style:normal;vertical-align:1px}
 .crw{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .crw .av{width:64px;height:80px;overflow:hidden;border:1px solid var(--line);background:var(--off)}
@@ -1427,7 +1450,7 @@ function renderLevelUp(){
   if(need.exp){const pool=profs(D).filter(s=>!(D.expert||[]).includes(s));h+=`<div class="slot" style="margin-top:12px"><h3>Expertise<span class="lab">Double proficiency on one trained skill</span></h3><div class="ch">${pool.map(s=>`<button class="chip" data-lu="exp" data-k="${esc(s)}" aria-pressed="${LU.exp===s}">${esc(s)}</button>`).join('')}</div></div>`}
   if(!need.asi&&!need.edge&&!need.exp&&!ROLE_LV.includes(L))h+=`<p class="info" style="margin-top:12px">${L===5||L===9||L===13||L===17?`Your proficiency bonus goes up to ${fm(PB(L))}.`:'No new feature this level. Your HP and proficiency carry you.'}${L===5&&D.role==='solo'?' You now attack twice with the Attack action.':''}</p>`;
   h+=`<button class="btn go" data-lu="done" style="width:100%;margin-top:16px;min-height:64px">Lock in level ${L}</button>`;
-  $('dkBody').innerHTML=h;
+  $('dkBody').innerHTML=h;$('dkBody').dataset.t='lu';
 }
 async function luClick(b){
   const a=b.dataset.lu,L=D.pending[0],R=RO(D),need=luNeeds(L);
@@ -1568,7 +1591,7 @@ function renderDeck(){
   }else{
     h+=`<div class="shop" style="margin:0 0 16px"><h3>Live runs<span class="lab">The whole table</span></h3><div id="dkFeedAll">${feedRows(12)}</div></div><div class="log">${(D.log||[]).map(l=>`<li style="list-style:none"><span>${esc(l.x)}</span><small>${esc(new Date(l.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</small></li>`).join('')}</div>`;
   }
-  $('dkBody').innerHTML=h;renderInitDeck();
+  $('dkBody').innerHTML=h;layoutDeck();renderInitDeck();
 }
 document.addEventListener('click',e=>{if(e.target.id==='phDel')removePhoto()});
 $('dkTabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderDeck()}};
@@ -2098,13 +2121,13 @@ function crewHTML(){
   const S=window.NETRUN_SAVE;let h='';
   if(S&&!S.saved())h+=`<div class="stat" style="margin:0 0 16px;border-color:var(--pu)"><p class="lab" style="margin:0 0 6px">Your character</p><p style="margin:0 0 12px;color:var(--gray)">Only on this phone right now. Save it to Google to keep it if you switch phones or clear your browser.</p><button class="sbtn pri" data-cr="save" style="min-height:48px;width:100%">Save with Google</button></div>`;
   const tin=Object.values(TRADES).filter(t=>t.to===uid&&t.status==='open'),tout=Object.values(TRADES).filter(t=>t.from===uid&&t.status==='open');
-  if(tin.length||tout.length){h+='<p class="sec">Trade offers</p>';
+  if(tin.length||tout.length){h+='<p class="sec">Trade offers</p><div class="trdg">';
     h+=tin.map(t=>`<div class="trd inc"><p><b>${esc(t.fromH||'A runner')}</b> offers ${esc(tradeTxt(t.give))}${t.ask?.ed?` for ${esc(eds(t.ask.ed))}`:''}.</p><div class="row"><button class="sbtn pri" data-cr="acc" data-id="${esc(t.id)}">Accept</button><button class="sbtn" data-cr="dec" data-id="${esc(t.id)}">Decline</button></div></div>`).join('');
-    h+=tout.map(t=>`<div class="trd"><p>You offered <b>${esc(t.toH||'a runner')}</b> ${esc(tradeTxt(t.give))}${t.ask?.ed?` for ${esc(eds(t.ask.ed))}`:''}. Waiting on them.</p><div class="row"><button class="sbtn" data-cr="can" data-id="${esc(t.id)}">Cancel offer</button></div></div>`).join('');}
+    h+=tout.map(t=>`<div class="trd"><p>You offered <b>${esc(t.toH||'a runner')}</b> ${esc(tradeTxt(t.give))}${t.ask?.ed?` for ${esc(eds(t.ask.ed))}`:''}. Waiting on them.</p><div class="row"><button class="sbtn" data-cr="can" data-id="${esc(t.id)}">Cancel offer</button></div></div>`).join('')+'</div>';}
   h+='<p class="sec">Your crew</p>';
-  h+=ids.length?ids.map(id=>{const p=PROFS[id],u=unreadFrom(id),rn=ROLES[p.role]?.n||'Runner';
+  h+=ids.length?'<div class="crwg">'+ids.map(id=>{const p=PROFS[id],u=unreadFrom(id),rn=ROLES[p.role]?.n||'Runner';
     const av=p.ph&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.ph)?phImg(p.ph,p.ov,p.handle):roleArt(PORT.has(p.role)?p.role:'solo');
-    return `<div class="crw"><div class="av">${av}</div><div><h3>${esc(p.handle||'Runner')}</h3><p class="lab">${esc(rn)} · Level ${esc(p.lv||1)}</p></div><div class="row"><button class="sbtn pri" data-cr="msg" data-id="${esc(id)}">Message${u?`<i>${u}</i>`:''}</button><button class="sbtn" data-cr="trade" data-id="${esc(id)}">Trade</button></div></div>`}).join('')
+    return `<div class="crw"><div class="av">${av}</div><div><h3>${esc(p.handle||'Runner')}</h3><p class="lab">${esc(rn)} · Level ${esc(p.lv||1)}</p></div><div class="row"><button class="sbtn pri" data-cr="msg" data-id="${esc(id)}">Message${u?`<i>${u}</i>`:''}</button><button class="sbtn" data-cr="trade" data-id="${esc(id)}">Trade</button></div></div>`}).join('')+'</div>'
     :'<p class="lab">No one else has a finished character yet. They show up here as soon as they do.</p>';
   h+='<p class="lab" style="margin:16px 0 0">The GM can see messages and trades.</p>';
   return h;
@@ -2175,6 +2198,22 @@ function settleTrades(){
     D.tx.push(t.id);ch=true;
   }
   if(ch){D.tx=D.tx.slice(-200);touch()}
+}
+
+/* Desktop deck layout: split long tabs into two columns. On phones the columns simply stack. */
+function layoutDeck(){
+  const B=$('dkBody');B.dataset.t=tab;const kids=[...B.children];if(!kids.length)return;
+  const cols=(L,R,top)=>{const g=document.createElement('div'),a=document.createElement('div'),b=document.createElement('div');g.className='dcol';a.className='dca';b.className='dcb';
+    L.forEach(x=>a.appendChild(x));R.forEach(x=>b.appendChild(x));(top||[]).forEach(x=>B.appendChild(x));g.append(a,b);B.appendChild(g)};
+  if(tab==='sheet'){
+    const top=kids[0]?.classList.contains('qr')?[kids[0]]:[],rest=kids.slice(top.length),i=rest.findIndex(k=>k.classList.contains('sec'));
+    if(i<0)return;const st=rest.find(k=>k.classList.contains('g4'));
+    let L=rest.slice(0,i).filter(k=>k!==st),R=rest.slice(i);if(st)R=[st,...R];cols(L,R,top);
+  }else if(tab==='gear'){
+    const st=kids.find(k=>k.classList.contains('stat')),ni=kids.findIndex(k=>k.classList.contains('sec')&&/notes/i.test(k.textContent));
+    if(!st||ni<0)return;const R=[st,...kids.slice(ni)];cols(kids.filter(k=>!R.includes(k)),R);
+  }else if(tab==='log'&&kids.length===2){cols([kids[1]],[kids[0]])}
+  else if(tab==='chrome'||tab==='progs'){if(kids.length===2)cols([kids[1]],[kids[0]])}
 }
 function rqRoll(w,r){
   w.querySelectorAll('.rq-src').forEach(x=>x.hidden=x.dataset.src!==RQSEL.src);
