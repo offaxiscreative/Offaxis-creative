@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#08080a">
 <script src="web/firebase-config.js?v=1"></script>
 <script src="web/vendor/qrcode.js?v=1"></script>
-<script src="web/netrun-web.js?v=1"></script>
+<script src="web/netrun-web.js?v=2"></script>
 <style>
 /* VOICE: a street netrunner's deck in Kevin's OFF/AXIS house style, terse and tense.
    IDEA: a cyberdeck handed around the table, one jack-in at a time.
@@ -359,7 +359,7 @@ select.in{width:100%}
     <div id="dkXp"></div>
     <div id="dkInit" hidden aria-live="polite"></div>
     <div class="tabs" role="tablist" id="dkTabs">
-      <button role="tab" data-t="sheet">Sheet</button><button role="tab" data-t="chrome">Chrome</button><button role="tab" data-t="progs">Programs</button><button role="tab" data-t="gear">Gear</button><button role="tab" data-t="shops">Vendors</button><button role="tab" data-t="log">Log</button>
+      <button role="tab" data-t="sheet">Sheet</button><button role="tab" data-t="chrome">Chrome</button><button role="tab" data-t="progs">Programs</button><button role="tab" data-t="gear">Gear</button><button role="tab" data-t="shops">Vendors</button><button role="tab" data-t="crew" id="tabCrew">Crew</button><button role="tab" data-t="log">Log</button>
     </div>
     <div id="dkBody"></div>
     <p class="lab" id="dkSave" style="margin:20px 0 0"></p>
@@ -399,6 +399,40 @@ select.in{width:100%}
 .verdict{font-size:clamp(48px,9vw,88px);font-weight:600;line-height:1;margin:0;animation:pop 280ms cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 .eff{font-size:20px;margin:0;color:var(--ink)}
+</style>
+
+<style>
+
+.phv{position:relative;max-width:300px}.phv canvas{width:100%;aspect-ratio:4/5;display:block;border:1px solid var(--line);touch-action:none;cursor:grab}.phv canvas:active{cursor:grabbing}
+.phhint{display:block;margin-top:6px;font:12px var(--mono);color:var(--dim)}
+.phc{grid-template-columns:minmax(0,1fr)!important}@media(min-width:680px){.phc{grid-template-columns:300px minmax(0,1fr)!important}}
+.phfs{display:flex;flex-wrap:wrap;gap:8px}
+.phtog{display:flex;align-items:center;gap:12px;min-height:48px;font-size:16px}.phtog input{width:22px;height:22px;accent-color:var(--pu)}
+.phw{position:relative;display:block;overflow:hidden;width:100%}.phw .ph{width:100%}.crw .phw{height:100%}.crw .phw .ph{height:100%;aspect-ratio:auto}
+.phw.ov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),linear-gradient(var(--cy),var(--cy)) top left/10px 2px no-repeat,linear-gradient(var(--cy),var(--cy)) top left/2px 10px no-repeat,linear-gradient(var(--cy),var(--cy)) bottom right/10px 2px no-repeat,linear-gradient(var(--cy),var(--cy)) bottom right/2px 10px no-repeat;mix-blend-mode:normal;animation:phFlick 4.2s steps(1) infinite}
+.phw.ov::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;pointer-events:none;z-index:1;background:linear-gradient(transparent,rgba(95,230,255,.22) 60%,rgba(170,245,255,.5) 64%,transparent 66%);animation:phSweep 3.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes phSweep{to{transform:translateY(433%)}}
+@keyframes phFlick{0%,100%{opacity:1}47%{opacity:.55}48%{opacity:1}83%{opacity:.75}84%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.phw.ov::after{display:none}.phw.ov::before{animation:none}}
+#tabCrew i{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;background:var(--hot);color:#fff;font:700 11px/1 var(--mono);font-style:normal;vertical-align:1px}
+.crw{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.crw .av{width:64px;height:80px;overflow:hidden;border:1px solid var(--line);background:var(--off)}
+.crw .av img{width:100%;height:100%;object-fit:cover;display:block}
+.crw h3{margin:0 0 2px;font-size:20px}.crw .lab{margin:0}
+.crw .row{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}.crw .row .sbtn{min-height:44px;flex:1 1 120px}
+.crw .sbtn i{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;background:var(--hot);color:#fff;font:700 11px/1 var(--mono);font-style:normal}
+.trd{border:1px solid var(--line);padding:14px;margin:10px 0;display:grid;gap:10px}
+.trd.inc{border-color:var(--pu)}
+.trd p{margin:0}.trd .row{display:flex;gap:8px;flex-wrap:wrap}.trd .row .sbtn{min-height:44px;flex:1 1 120px}
+.mth{max-height:min(50vh,420px);overflow:auto;display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:2px}
+.mb{max-width:82%;padding:10px 12px;border:1px solid var(--line);background:var(--bg);font-size:16px;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.mb.me{align-self:flex-end;border-color:var(--pu);background:rgba(118,87,255,.12)}
+.mb small{display:block;margin-top:4px;font:11px var(--mono);color:var(--dim)}
+.mrow{display:flex;gap:8px}.mrow .in{flex:1;min-width:0}
+.tgi{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}
+.tgi label{flex:1;display:flex;align-items:center;gap:10px;min-height:44px}
+.tgi input[type=checkbox]{width:22px;height:22px;accent-color:var(--pu)}
+.tgi select{height:40px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:15px var(--mono)}
 </style>
 <section class="scr" id="tag" style="text-align:center">
   <div class="pass-wrap">
@@ -1421,32 +1455,75 @@ async function luClick(b){
 /* Player photos: uploaded as assets, the deck keeps only the id and url */
 let ASSETS=null,PH=null;
 const okUrl=u=>typeof u==='string'&&(/^\/_blob\/[A-Za-z0-9._~:-]+$/.test(u)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u));
-function avatarHTML(d,vb){const u=d?.photo?.url;return okUrl(u)?`<img class="ph" src="${esc(u)}" alt="${esc(d.handle||'Player')} portrait">`:roleArt(d?.role||'solo',vb||'40 56 210 230')}
-function phCrop(img,pos){const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;let sx=0,sy=0,sw=w,sh=h;if(w/h>0.8){sw=h*0.8;sx=(w-sw)*pos}else{sh=w/0.8;sy=(h-sh)*pos}return[sx,sy,sw,sh]}
-function phDraw(c,img,pos){const x=c.getContext('2d');x.fillStyle='#0b0b0e';x.fillRect(0,0,c.width,c.height);const[sx,sy,sw,sh]=phCrop(img,pos);x.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height)}
+function avatarHTML(d,vb){const u=d?.photo?.url;return okUrl(u)?phImg(u,d.photo.ov,d.handle):roleArt(d?.role||'solo',vb||'40 56 210 230')}
+/* Photo editor: zoom, drag to frame, rotate, a filter that fits the world, and an optional animated HUD overlay */
+const PHF=[['none','None'],['neon','Neon'],['chrome','Chrome'],['static','Static'],['infra','Infrared']];
+function phImg(u,ov,name){return `<span class="phw${ov?' ov':''}"><img class="ph" src="${esc(u)}" alt="${esc(name||'Player')} portrait"></span>`}
+function phCrop(img,P,W,H){const rot=(P.rot||0)%2===1,iw=rot?img.naturalHeight:img.naturalWidth,ih=rot?img.naturalWidth:img.naturalHeight;
+  const base=Math.max(W/iw,H/ih),sc=base*P.z,dw=iw*sc,dh=ih*sc;
+  const maxX=Math.max(0,(dw-W)/2),maxY=Math.max(0,(dh-H)/2);P.x=Math.max(-maxX,Math.min(maxX,P.x||0));P.y=Math.max(-maxY,Math.min(maxY,P.y||0));
+  return{sc,dw,dh,ox:(W-dw)/2+P.x,oy:(H-dh)/2+P.y}}
+function phDraw(c,P,guide){const W=c.width,H=c.height,x=c.getContext('2d'),img=P.img;phCrop(img,P,480,600);const k=W/480,T={...P,x:(P.x||0)*k,y:(P.y||0)*k},g=phCrop(img,T,W,H);
+  x.save();x.fillStyle='#0b0b0e';x.fillRect(0,0,W,H);x.translate(g.ox+g.dw/2,g.oy+g.dh/2);x.rotate((P.rot||0)*Math.PI/2);
+  const w=img.naturalWidth*g.sc,h=img.naturalHeight*g.sc;x.drawImage(img,-w/2,-h/2,w,h);x.restore();
+  if(P.f&&P.f!=='none')phFilter(x,W,H,P.f,P.amt??.8);
+  if(guide){x.save();x.strokeStyle='rgba(255,255,255,.6)';x.setLineDash([6,6]);x.lineWidth=1.5;x.strokeRect(1,Math.max(1,(H-W)*.3),W-2,W-2);x.restore()}}
+function phFilter(x,W,H,f,amt){const d=x.getImageData(0,0,W,H),p=d.data;
+  const ramp=(stops,t)=>{for(let i=1;i<stops.length;i++)if(t<=stops[i][0]){const a=stops[i-1],b=stops[i],u=(t-a[0])/(b[0]-a[0]||1);return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u]}const l=stops[stops.length-1];return[l[1],l[2],l[3]]};
+  const NEON=[[0,6,6,14],[.35,18,92,112],[.6,95,190,214],[.8,236,72,150],[1,255,232,244]],INFRA=[[0,8,4,8],[.45,120,10,40],[.75,255,59,92],[1,255,236,240]];
+  for(let i=0,n=0;i<p.length;i+=4,n++){const r=p[i],g=p[i+1],b=p[i+2],L=(r*.3+g*.59+b*.11)/255;let o;
+    if(f==='neon'){const c=Math.min(1,Math.max(0,(L-.5)*1.25+.5));o=ramp(NEON,c);o=[o[0]*.8+r*.2,o[1]*.8+g*.2,o[2]*.8+b*.2]}
+    else if(f==='infra'){o=ramp(INFRA,Math.min(1,Math.max(0,(L-.5)*1.35+.5)))}
+    else if(f==='chrome'){const c=Math.min(1,Math.max(0,(L-.5)*1.5+.5))*255;o=[c*.86,c*.97,c]}
+    else if(f==='static'){const y=(n/W)|0,c=Math.min(1,Math.max(0,(L-.5)*1.3+.5))*255,line=y%3===0?.72:1,nz=(Math.random()-.5)*28;o=[(c*.7+r*.3)*line+nz,(c*.75+g*.25)*line+nz,(c*.85+b*.15)*line+nz]}
+    else return;
+    p[i]=r+(o[0]-r)*amt;p[i+1]=g+(o[1]-g)*amt;p[i+2]=b+(o[2]-b)*amt}
+  if(f==='static'&&amt>.2){const sh=Math.round(3*amt),src=new Uint8ClampedArray(p);for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=(y*W+X)*4,j=(y*W+Math.min(W-1,X+sh))*4,k=(y*W+Math.max(0,X-sh))*4;p[i]=src[j];p[i+2]=src[k+2]}}
+  x.putImageData(d,0,0)}
+let phRAF=0;function phPaint(){if(phRAF)return;phRAF=requestAnimationFrame(()=>{phRAF=0;if(PH&&$('phCan'))phDraw($('phCan'),PH,true)})}
 function renderPh(){const e=$('phEdit');if(!PH){e.hidden=true;e.innerHTML='';return}e.hidden=false;
-  e.innerHTML=`<div class="phc"><canvas id="phCan" width="480" height="600"></canvas><div style="display:grid;gap:12px"><p class="sec" style="margin:0">Your portrait</p><p class="lab" style="margin:0">Slide to frame your face. Everyone at the table will see this.</p><input type="range" id="phPos" min="0" max="1" step="0.01" value="${PH.pos}" aria-label="Frame the photo"><div class="row"><button class="btn go" id="phSave">Save photo</button><button class="sbtn" id="phCancel">Cancel</button></div><p class="lab" id="phMsg" style="margin:0"></p></div></div>`;
-  phDraw($('phCan'),PH.img,PH.pos)}
+  e.innerHTML=`<div class="phc"><div class="phv"><canvas id="phCan" width="480" height="600" aria-label="Photo preview. Drag to move it."></canvas><span class="phhint">Drag to move · the dashed square is your badge</span></div>
+  <div style="display:grid;gap:14px"><p class="sec" style="margin:0">Your portrait</p><p class="lab" style="margin:0">Everyone at the table sees this.</p>
+  <label class="lab" style="margin:0">Zoom<input type="range" id="phZ" min="1" max="4" step="0.01" value="${PH.z}" aria-label="Zoom"></label>
+  <div class="row"><button class="sbtn" data-ph="rot">Rotate</button><button class="sbtn" data-ph="reset">Reset framing</button></div>
+  <p class="lab" style="margin:0">Filter</p><div class="ch phfs">${PHF.map(([k,l])=>`<button class="chip" data-phf="${k}" aria-pressed="${PH.f===k}">${l}</button>`).join('')}</div>
+  <label class="lab" style="margin:0" ${PH.f==='none'?'hidden':''} id="phAmtL">Filter strength<input type="range" id="phAmt" min="0.2" max="1" step="0.01" value="${PH.amt}" aria-label="Filter strength"></label>
+  <label class="phtog"><input type="checkbox" id="phOv" ${PH.ov?'checked':''}><span>Animated HUD overlay</span></label>
+  <div class="row"><button class="btn go" id="phSave">Save photo</button><button class="sbtn" id="phCancel">Cancel</button></div><p class="lab" id="phMsg" style="margin:0"></p></div></div>`;
+  const cv=$('phCan'),pts=new Map();let last=null,pinch=0;
+  const scale=()=>480/cv.getBoundingClientRect().width;
+  cv.addEventListener('pointerdown',ev=>{cv.setPointerCapture(ev.pointerId);pts.set(ev.pointerId,[ev.clientX,ev.clientY]);last=[ev.clientX,ev.clientY];if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  cv.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId)||!PH)return;pts.set(ev.pointerId,[ev.clientX,ev.clientY]);
+    if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){PH.z=Math.max(1,Math.min(4,PH.z*d/pinch));$('phZ').value=PH.z}pinch=d;phPaint();return}
+    const k=scale();PH.x+=(ev.clientX-last[0])*k;PH.y+=(ev.clientY-last[1])*k;last=[ev.clientX,ev.clientY];phPaint()});
+  const up=ev=>{pts.delete(ev.pointerId);pinch=0;const r=[...pts.values()][0];last=r||null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',ev=>{ev.preventDefault();PH.z=Math.max(1,Math.min(4,PH.z*(ev.deltaY<0?1.06:1/1.06)));$('phZ').value=PH.z;phPaint()},{passive:false});
+  phDraw(cv,PH,true)}
 $('dkAv').onclick=()=>{if(!D)return;if(readOnly)return toast('Your deck is read-only. Ask the GM to let you back in.');if(!ASSETS)return toast('Photo uploads are off right now. Ask the GM to let you back in.');$('phFile').value='';$('phFile').click()};
 $('phFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>20*1024*1024)return toast('That photo is over 20 MB. Pick a smaller one.');
-  const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{PH={img,pos:.3,u};renderPh();$('phEdit').scrollIntoView({behavior:'smooth',block:'center'})};img.onerror=()=>{URL.revokeObjectURL(u);toast('That file isn\'t a photo this browser can open. Try a JPG or PNG.')};img.src=u};
-$('phEdit').addEventListener('input',e=>{if(e.target.id==='phPos'&&PH){PH.pos=+e.target.value;phDraw($('phCan'),PH.img,PH.pos)}});
+  const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{PH={img,u,z:1,x:0,y:0,rot:0,f:'neon',amt:.8,ov:D?.photo?.ov??true};renderPh();$('phEdit').scrollIntoView({behavior:'smooth',block:'center'})};img.onerror=()=>{URL.revokeObjectURL(u);toast('That file isn\'t a photo this browser can open. Try a JPG or PNG.')};img.src=u};
+$('phEdit').addEventListener('input',e=>{if(!PH)return;const t=e.target;
+  if(t.id==='phZ'){PH.z=+t.value;phPaint()}else if(t.id==='phAmt'){PH.amt=+t.value;phPaint()}else if(t.id==='phOv'){PH.ov=t.checked}});
 $('phEdit').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!PH)return;
+  if(b.dataset.phf){PH.f=b.dataset.phf;$('phEdit').querySelectorAll('[data-phf]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('phAmtL').hidden=PH.f==='none';phPaint();return}
+  if(b.dataset.ph==='rot'){PH.rot=((PH.rot||0)+1)%4;PH.x=0;PH.y=0;phPaint();return}
+  if(b.dataset.ph==='reset'){PH.z=1;PH.x=0;PH.y=0;PH.rot=0;$('phZ').value=1;phPaint();return}
   if(b.id==='phCancel'){URL.revokeObjectURL(PH.u);PH=null;return renderPh()}
   if(b.id==='phSave'){b.disabled=true;$('phMsg').textContent='Uploading…';
-    const c=document.createElement('canvas');c.width=600;c.height=750;phDraw(c,PH.img,PH.pos);
+    const c=document.createElement('canvas');c.width=600;c.height=750;phDraw(c,PH,false);
     try{const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));const a=await ASSETS.upload(blob);const url=a.url&&okUrl(a.url)?a.url:'/_blob/'+a.id;
-      const old=D.photo?.id;D.photo={id:a.id,url};URL.revokeObjectURL(PH.u);PH=null;renderPh();touch('Updated portrait photo');toast('Photo saved');
+      const old=D.photo?.id;D.photo={id:a.id,url,ov:!!PH.ov};URL.revokeObjectURL(PH.u);PH=null;renderPh();touch('Updated portrait photo');toast('Photo saved');
       if(old&&old!==a.id)ASSETS.delete(old).catch(()=>{});
     }catch(err){b.disabled=false;$('phMsg').textContent='Upload failed. Check your connection and try again.'}}});
+document.addEventListener('click',e=>{if(e.target.id==='phOvT'&&D?.photo){D.photo.ov=!D.photo.ov;touch(D.photo.ov?'Turned on the HUD overlay':'Turned off the HUD overlay')}});
 function removePhoto(){if(!D?.photo)return;const old=D.photo.id;D.photo=null;touch('Went back to the role portrait');if(ASSETS&&old)ASSETS.delete(old).catch(()=>{})}
 
 /* Deck rendering */
 function renderDeck(){
-  if(!D)return;if(WORLD?.session&&D.sesSeen!==WORLD.session&&D.stage!=='new'){const first=D.sesSeen==null;D.sesSeen=WORLD.session;if(!first)resetUses(D,['ses']);setTimeout(()=>{if(!readOnly)queue()},0)}const R=RO(D),B=BG(D),P=PATH(D),w=D.ware,pb=PB(D.level),mx=hpMax(D);
+  if(!D)return;setTimeout(()=>{syncProfile();settleTrades();crewBadge()},0);if(WORLD?.session&&D.sesSeen!==WORLD.session&&D.stage!=='new'){const first=D.sesSeen==null;D.sesSeen=WORLD.session;if(!first)resetUses(D,['ses']);setTimeout(()=>{if(!readOnly)queue()},0)}const R=RO(D),B=BG(D),P=PATH(D),w=D.ware,pb=PB(D.level),mx=hpMax(D);
   if(D.hp>mx)D.hp=mx;
   $('dkName').textContent=D.handle||'Netrunner';$('dkAv').innerHTML=avatarHTML(D);$('dkRole').textContent=`${B.n} ${R.n} // ${P.n} // Level ${D.level}`;
-  $('dkXp').innerHTML=xpBar(D)+(D.photo?'<div style="margin:-8px 0 16px"><button class="lab" id="phDel" style="margin:0;min-height:36px">Use role portrait instead of my photo</button></div>':'');$('dkPills').innerHTML=`<span class="pill">Eddies <b>${esc(eds(D.eddies))}</b></span><span class="pill">HP <b>${esc(Math.max(0,D.hp??mx))}/${mx}${D.thp?`+${esc(D.thp)}`:''}</b>${vState(D)?` <span class="${vState(D)[0]}">${vState(D)[1]}</span>`:''}</span><span class="pill">Humanity <b>${esc(D.humanity)}</b></span>`;
+  $('dkXp').innerHTML=xpBar(D)+(D.photo?`<div style="margin:-8px 0 16px;display:flex;flex-wrap:wrap;gap:4px 18px"><button class="lab" id="phOvT" style="margin:0;min-height:44px">HUD overlay: ${D.photo.ov?'on':'off'}</button><button class="lab" id="phDel" style="margin:0;min-height:44px">Use role portrait instead of my photo</button></div>`:'');$('dkPills').innerHTML=`<span class="pill">Eddies <b>${esc(eds(D.eddies))}</b></span><span class="pill">HP <b>${esc(Math.max(0,D.hp??mx))}/${mx}${D.thp?`+${esc(D.thp)}`:''}</b>${vState(D)?` <span class="${vState(D)[0]}">${vState(D)[1]}</span>`:''}</span><span class="pill">Humanity <b>${esc(D.humanity)}</b></span>`;
   document.querySelectorAll('#dkTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   if(D.pending?.length){$('dkTabs').hidden=true;return renderLevelUp()}
   $('dkTabs').hidden=false;
@@ -1477,7 +1554,8 @@ function renderDeck(){
     h+=`<p class="sec">Gear</p><div>${D.gear.map((g,i)=>{const it=itemOf(g),wp=g.w&&it,np=wp&&!R.wpn.includes(it.cat)&&it.cat!=='Throwable',lk=it&&!meets(D,it.q);return `<div class="it"><div class="nm" data-info="it:${i}" role="button" tabindex="0"><b>${esc(g.n)}${g.q>1?` x${esc(g.q)}`:''}</b>${it?`<span class="rar" style="color:${RC[it.r]}">${RAR[it.r]}</span> <small>${wp?`${esc(it.cat)}. ${esc(it.dmg)}. ${esc(it.pr)}`:`${esc(it.k)}. ${esc(it.e)}`}</small>${wp&&it.tr?.length?`<br><small style="color:var(--put)">${it.tr.map(t=>TRAITS[t]?.[0]).filter(Boolean).join(' · ')} · tap for rolls</small>`:''}`:''}${lk?`<br><small style="color:var(--hot)">Can't use it yet. ${qTxt(it.q)}. You can still carry or sell it.</small>`:np?'<br><small style="color:var(--hot)">Not proficient: no proficiency bonus on attacks.</small>':''}</div>${(()=>{const ai=armId(g);if(ai){const on=D.eq?.armor===ai;return on?'<span class="lab" style="align-self:center;color:#7be38a">Worn</span><button class="sbtn" data-act="unequip" data-k="armor">Take off</button>':`<button class="sbtn pri" data-act="equip" data-k="armor" data-a="${i}">Wear</button>`}if(g.c){const on=D.eq?.cloth===g.c;return on?'<span class="lab" style="align-self:center;color:#7be38a">Worn</span><button class="sbtn" data-act="unequip" data-k="cloth">Take off</button>':`<button class="sbtn pri" data-act="equip" data-k="cloth" data-a="${i}">Wear</button>`}return ''})()}<button class="sbtn" data-act="gdel" data-a="${i}" aria-label="Drop ${esc(g.n)}">Drop</button></div>`}).join('')||'<p class="lab">Nothing in your bag yet.</p>'}</div>
     <div class="row" style="margin-top:12px"><input class="in" id="gName" maxlength="60" placeholder="Add an item the GM gave you" style="flex:3;min-width:160px"><input class="in" id="gQty" type="number" inputmode="numeric" min="1" value="1" style="width:80px" aria-label="Quantity"><button class="sbtn pri" data-act="gadd">Add</button></div>`;
     h+=`<p class="sec">Notes</p><textarea class="in" id="dkNotes" placeholder="Contacts, debts, who you owe a favor">${esc(D.notes||'')}</textarea>`;
-  }else if(tab==='shops'){
+  }else if(tab==='crew'){h+=crewHTML();
+}else if(tab==='shops'){
     h+=Object.entries(STORES).map(([k,s])=>{const st=WORLD.stores?.[k];
       if(!st||!st.shown?.length)return `<div class="shop"><h3>${s.n}<span class="lab st-hidden">Locked</span></h3><p class="lab" style="margin:0">${s.d}. The GM hasn't revealed this vendor yet.</p></div>`;
       const open=!!st.open;
@@ -1979,6 +2057,125 @@ function renderReq(){
   });
 }
 const RQLAB={hack:'Hack roll (d20 + Netrunning)',key:'Search roll (d20 + Investigation)',brute:'Force roll (d20 + Athletics)'};
+
+/* ===== Player crew: see the other runners, message them, trade with them ===== */
+let PROFS={},MSGS={},TRADES={},TPEND={},PROFLAST='',THUMBS={},MSGOPEN=null,crewOn=false;
+let MSEEN={};try{MSEEN=JSON.parse(localStorage.getItem('netrun-mseen')||'{}')||{}}catch(e){}
+const saveMseen=()=>{try{localStorage.setItem('netrun-mseen',JSON.stringify(MSEEN))}catch(e){}};
+const deckReady=()=>D&&D.v===3&&D.stage!=='new';
+function thumb(url){if(THUMBS[url])return Promise.resolve(THUMBS[url]);return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=96;c.height=120;c.getContext('2d').drawImage(im,0,0,96,120);res(THUMBS[url]=c.toDataURL('image/jpeg',.72))};im.onerror=()=>res(null);im.src=url})}
+async function syncProfile(){
+  if(isOwner||!db||!uid||!deckReady())return;
+  const u=D.photo?.url,ph=u&&/^data:image\//.test(u)?await thumb(u):null;
+  const pr={handle:D.handle,role:D.role,lv:D.level,ph:ph||null,ov:!!(ph&&D.photo?.ov)},k=JSON.stringify(pr);
+  if(k===PROFLAST)return;PROFLAST=k;
+  try{await db.doc('profiles/'+uid).set({...pr,at:Date.now()})}catch(e){PROFLAST=''}
+}
+function crewListen(){
+  if(crewOn||!db||!uid)return;crewOn=true;
+  db.collection('profiles').onSnapshot(q=>{PROFS={};q.docs.forEach(d=>{if(d.exists&&d.id!==uid)PROFS[d.id]=d.data()});crewRefresh()},()=>{});
+  const mq=(f)=>db.collection('msgs').where(f,'==',uid).onSnapshot(q=>{q.docs.forEach(d=>{if(d.exists)MSGS[d.id]={...d.data(),id:d.id}});msgsChanged()},()=>{});
+  mq('to');mq('from');
+  const tq=(f)=>db.collection('trades').where(f,'==',uid).onSnapshot(q=>{q.docs.forEach(d=>{if(d.exists){TRADES[d.id]={...d.data(),id:d.id};TPEND[d.id]=!!d.metadata?.hasPendingWrites}});settleTrades();crewRefresh()},()=>{});
+  tq('to');tq('from');
+}
+function unreadFrom(id){return Object.values(MSGS).filter(m=>m.from===id&&m.to===uid&&m.at>(MSEEN[id]||0)).length}
+function crewBadge(){
+  const n=Object.keys(PROFS).reduce((a,id)=>a+unreadFrom(id),0)+Object.values(TRADES).filter(t=>t.to===uid&&t.status==='open').length;
+  const b=$('tabCrew');if(b)b.innerHTML='Crew'+(n?`<i aria-label="${n} new">${n}</i>`:'');
+}
+function crewRefresh(){crewBadge();if(tab==='crew'&&D&&!D.pending?.length)renderDeck()}
+let MTOAST=0;
+function msgsChanged(){
+  const fresh=Object.values(MSGS).filter(m=>m.to===uid&&m.at>MTOAST&&Date.now()-m.at<60e3&&m.from!==MSGOPEN);
+  if(fresh.length){MTOAST=Math.max(...fresh.map(m=>m.at));const m=fresh[fresh.length-1];toast(`Message from ${PROFS[m.from]?.handle||m.fromH||'a runner'}`)}
+  if(MSGOPEN){MSEEN[MSGOPEN]=Date.now();saveMseen();drawThread()}
+  crewRefresh();
+}
+const tradeTxt=(g)=>{const parts=(g.items||[]).map(i=>`${i.n}${i.q>1?' x'+i.q:''}`);if(g.ed)parts.push(eds(g.ed));return parts.length?parts.join(', '):'nothing'};
+function crewHTML(){
+  const ids=Object.keys(PROFS).sort((a,b)=>String(PROFS[a].handle).localeCompare(String(PROFS[b].handle)));
+  const S=window.NETRUN_SAVE;let h='';
+  if(S&&!S.saved())h+=`<div class="stat" style="margin:0 0 16px;border-color:var(--pu)"><p class="lab" style="margin:0 0 6px">Your character</p><p style="margin:0 0 12px;color:var(--gray)">Only on this phone right now. Save it to Google to keep it if you switch phones or clear your browser.</p><button class="sbtn pri" data-cr="save" style="min-height:48px;width:100%">Save with Google</button></div>`;
+  const tin=Object.values(TRADES).filter(t=>t.to===uid&&t.status==='open'),tout=Object.values(TRADES).filter(t=>t.from===uid&&t.status==='open');
+  if(tin.length||tout.length){h+='<p class="sec">Trade offers</p>';
+    h+=tin.map(t=>`<div class="trd inc"><p><b>${esc(t.fromH||'A runner')}</b> offers ${esc(tradeTxt(t.give))}${t.ask?.ed?` for ${esc(eds(t.ask.ed))}`:''}.</p><div class="row"><button class="sbtn pri" data-cr="acc" data-id="${esc(t.id)}">Accept</button><button class="sbtn" data-cr="dec" data-id="${esc(t.id)}">Decline</button></div></div>`).join('');
+    h+=tout.map(t=>`<div class="trd"><p>You offered <b>${esc(t.toH||'a runner')}</b> ${esc(tradeTxt(t.give))}${t.ask?.ed?` for ${esc(eds(t.ask.ed))}`:''}. Waiting on them.</p><div class="row"><button class="sbtn" data-cr="can" data-id="${esc(t.id)}">Cancel offer</button></div></div>`).join('');}
+  h+='<p class="sec">Your crew</p>';
+  h+=ids.length?ids.map(id=>{const p=PROFS[id],u=unreadFrom(id),rn=ROLES[p.role]?.n||'Runner';
+    const av=p.ph&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.ph)?phImg(p.ph,p.ov,p.handle):roleArt(PORT.has(p.role)?p.role:'solo');
+    return `<div class="crw"><div class="av">${av}</div><div><h3>${esc(p.handle||'Runner')}</h3><p class="lab">${esc(rn)} · Level ${esc(p.lv||1)}</p></div><div class="row"><button class="sbtn pri" data-cr="msg" data-id="${esc(id)}">Message${u?`<i>${u}</i>`:''}</button><button class="sbtn" data-cr="trade" data-id="${esc(id)}">Trade</button></div></div>`}).join('')
+    :'<p class="lab">No one else has a finished character yet. They show up here as soon as they do.</p>';
+  h+='<p class="lab" style="margin:16px 0 0">The GM can see messages and trades.</p>';
+  return h;
+}
+$('dkBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-cr]');if(!b||!D)return;const a=b.dataset.cr,id=b.dataset.id;
+  if(a==='save'){window.NETRUN_SAVE?.save();return}
+  if(a==='msg')return openThread(id);
+  if(a==='trade')return openTrade(id);
+  const t=TRADES[id];if(!t||t.status!=='open')return;
+  if(a==='acc'){if((t.ask?.ed||0)>(D.eddies||0))return toast(`You need ${eds(t.ask.ed)} to accept`);b.disabled=true;
+    try{await db.doc('trades/'+id).update({status:'accepted',doneAt:Date.now()});toast('Trade accepted')}catch(err){b.disabled=false;toast('That offer is no longer open')}}
+  else if(a==='dec'||a==='can'){b.disabled=true;try{await db.doc('trades/'+id).update({status:a==='dec'?'declined':'cancelled',doneAt:Date.now()});toast(a==='dec'?'Offer declined':'Offer cancelled')}catch(err){b.disabled=false;toast('Could not update that offer')}}
+});
+/* Messages */
+function openThread(id){
+  const p=PROFS[id];if(!p)return;MSGOPEN=id;MSEEN[id]=Date.now();saveMseen();crewBadge();
+  const w=dlgOpen(`<p class="sig" style="margin:0 0 6px">MESSAGES // ${esc(String(p.handle).toUpperCase())}</p><h2 style="margin:0 0 12px">${esc(p.handle)}</h2><div class="mth" id="msgTh" aria-live="polite"></div>
+    <form class="mrow" id="msgF"><input class="in" id="msgIn" maxlength="500" autocomplete="off" placeholder="Message ${esc(p.handle)}" aria-label="Message ${esc(p.handle)}"><button class="sbtn pri" style="min-height:48px;padding:0 16px">Send</button></form>
+    <p class="lab" style="margin:10px 0 0">The GM can see messages.</p><button class="btn" data-x style="width:100%;margin-top:12px">Close</button>`);
+  w.querySelector('[data-x]').onclick=()=>dlgClose();dlgClose.res=()=>{MSGOPEN=null};
+  drawThread();setTimeout(()=>$('msgIn')?.focus(),60);
+  $('msgF').onsubmit=async ev=>{ev.preventDefault();const inp=$('msgIn'),tx=inp.value.trim().slice(0,500);if(!tx)return;inp.value='';
+    try{await db.collection('msgs').add({from:uid,fromH:D.handle,to:id,text:tx,at:Date.now()})}catch(err){inp.value=tx;toast('Could not send. Try again.')}};
+}
+function drawThread(){
+  const th=$('msgTh');if(!th||!MSGOPEN)return;const id=MSGOPEN;
+  const list=Object.values(MSGS).filter(m=>(m.from===uid&&m.to===id)||(m.from===id&&m.to===uid)).sort((a,b)=>a.at-b.at).slice(-60);
+  th.innerHTML=list.length?list.map(m=>`<div class="mb${m.from===uid?' me':''}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small></div>`).join(''):'<p class="lab" style="margin:0">No messages yet. Say something.</p>';
+  th.scrollTop=th.scrollHeight;
+}
+/* Trades: offered items and eddies leave your deck right away and come back if the offer is declined or cancelled */
+function openTrade(id){
+  const p=PROFS[id];if(!p||!deckReady())return;
+  const gear=(D.gear||[]).map((g,i)=>({g,i})).filter(x=>x.g&&x.g.n);
+  const w=dlgOpen(`<p class="sig" style="margin:0 0 6px">TRADE // ${esc(String(p.handle).toUpperCase())}</p><h2 style="margin:0 0 6px">Offer ${esc(p.handle)}</h2>
+    <p class="lab" style="margin:0 0 12px">What you offer leaves your deck now and comes back if they decline.</p>
+    <p class="lab" style="margin:0 0 6px">Your gear</p><div>${gear.length?gear.map(({g,i})=>`<div class="tgi"><label><input type="checkbox" data-ti="${i}"> ${esc(g.n)}</label>${(g.q||1)>1?`<select data-tq="${i}" aria-label="How many ${esc(g.n)}">${Array.from({length:g.q},(_,k)=>`<option value="${k+1}"${k+1===g.q?' selected':''}>${k+1}</option>`).join('')}</select>`:''}</div>`).join(''):'<p class="lab" style="margin:0">No gear to offer.</p>'}</div>
+    <div class="g2" style="margin-top:14px"><label class="lab" style="margin:0">Give eddies<input class="in" id="tGive" type="number" inputmode="numeric" min="0" max="${D.eddies||0}" placeholder="0" style="width:100%;margin-top:6px"></label><label class="lab" style="margin:0">Ask for eddies<input class="in" id="tAsk" type="number" inputmode="numeric" min="0" placeholder="0" style="width:100%;margin-top:6px"></label></div>
+    <p class="lab" style="margin:8px 0 0">You have ${esc(eds(D.eddies||0))}.</p>
+    <div class="row" style="margin-top:14px"><button class="btn go" data-tsend style="flex:1">Send offer</button><button class="btn" data-x>Cancel</button></div>`);
+  w.querySelector('[data-x]').onclick=()=>dlgClose();
+  w.querySelector('[data-tsend]').onclick=async ev=>{
+    const btn=ev.currentTarget,give=Math.max(0,Math.floor(+$('tGive').value||0)),ask=Math.max(0,Math.floor(+$('tAsk').value||0));
+    const picks=[...w.querySelectorAll('[data-ti]:checked')].map(c=>{const i=+c.dataset.ti,q=+(w.querySelector(`[data-tq="${i}"]`)?.value||1);return{i,q}});
+    if(give>(D.eddies||0))return toast(`You only have ${eds(D.eddies||0)}`);
+    if(!picks.length&&!give)return toast('Pick gear or eddies to offer');
+    const items=picks.map(({i,q})=>({...JSON.parse(JSON.stringify(D.gear[i])),q}));
+    const before=JSON.stringify({g:D.gear,e:D.eddies,q:D.eq||{}});
+    picks.sort((a,b)=>b.i-a.i).forEach(({i,q})=>{const g=D.gear[i];g.q=(g.q||1)-q;if(g.q<=0)D.gear.splice(i,1)});D.eq=D.eq||{};for(const it of items){if(D.eq.armor&&armId(it)===D.eq.armor&&!D.gear.some(g=>armId(g)===D.eq.armor))D.eq.armor=null;if(D.eq.cloth&&it.c===D.eq.cloth&&!D.gear.some(g=>g.c===D.eq.cloth))D.eq.cloth=null}
+    D.eddies=(D.eddies||0)-give;btn.disabled=true;
+    try{await db.collection('trades').add({from:uid,fromH:D.handle,to:id,toH:p.handle,give:{ed:give,items},ask:{ed:ask},status:'open',at:Date.now()});
+      touch(`Offered ${tradeTxt({ed:give,items})} to ${p.handle}`);dlgClose();toast('Offer sent')}
+    catch(err){const b0=JSON.parse(before);D.gear=b0.g;D.eddies=b0.e;D.eq=b0.q;btn.disabled=false;toast('Could not send the offer. Try again.')}
+  };
+}
+function addItems(items){for(const it of items||[]){const k=['w','l','a','c','k'].find(x=>it[x]);const ex=D.gear.find(g=>g.n===it.n&&(!k||g[k]===it[k]));if(ex)ex.q=(ex.q||1)+(it.q||1);else D.gear.push({...it})}}
+function settleTrades(){
+  if(!deckReady()||isOwner)return;D.tx=D.tx||[];let ch=false;
+  for(const t of Object.values(TRADES)){
+    if(TPEND[t.id]||D.tx.includes(t.id)||t.status==='open')continue;
+    if(t.from===uid){
+      if(t.status==='accepted'){D.eddies=(D.eddies||0)+(t.ask?.ed||0);addLog(D,`Trade done with ${t.toH}: gave ${tradeTxt(t.give)}${t.ask?.ed?`, got ${eds(t.ask.ed)}`:''}`);toast(`${t.toH} accepted your trade`)}
+      else{addItems(t.give?.items);D.eddies=(D.eddies||0)+(t.give?.ed||0);addLog(D,`Trade with ${t.toH} ${t.status}. Your offer came back.`);if(t.status==='declined')toast(`${t.toH} declined your trade`)}
+    }else if(t.to===uid){
+      if(t.status==='accepted'){addItems(t.give?.items);D.eddies=(D.eddies||0)+(t.give?.ed||0)-(t.ask?.ed||0);addLog(D,`Trade done with ${t.fromH}: got ${tradeTxt(t.give)}${t.ask?.ed?`, paid ${eds(t.ask.ed)}`:''}`)}
+    }else continue;
+    D.tx.push(t.id);ch=true;
+  }
+  if(ch){D.tx=D.tx.slice(-200);touch()}
+}
 function rqRoll(w,r){
   w.querySelectorAll('.rq-src').forEach(x=>x.hidden=x.dataset.src!==RQSEL.src);
   const box=w.querySelector('#rqRes'),send=w.querySelector('[data-rq="send"]');if(!box)return;
@@ -2019,6 +2216,7 @@ window.addEventListener('hashchange',route);
     D=data;STAGE=null;$('dkMsg').hidden=true;$('dkNew').hidden=true;$('dkMain').hidden=false;if($('tag').classList.contains('on'))$('tagWho').textContent=`Jacking in as ${D.handle}`;
     if(document.activeElement?.id!=='dkNotes')renderDeck();
   },err=>{clearTimeout(lt);if(!D)$('dkMsg').innerHTML='<p style="margin:0">Your deck isn\'t available on this view.</p>'});
+  if(!isOwner)crewListen();
   if(isOwner){
     listenReqs();
     db.collection('decks').onSnapshot(s=>{CREW={};s.docs.forEach(d=>{if(d.exists)CREW[d.id]=d.data()});renderCrew();syncInit();renderInitGM();setLoot(+$('lootR').value);setVend(+$('vendR').value)},()=>{});
