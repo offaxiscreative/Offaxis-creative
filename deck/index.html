@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <nav class="nav" id="nav" aria-label="Sections">
-  <button data-h="">Hacks</button><button data-h="deck">My deck</button><button data-h="crew" id="navCrew" hidden>Crew</button>
+  <button data-h="" id="navHacks" hidden>Hacks</button><button data-h="deck">My deck</button><button data-h="crew" id="navCrew" hidden>Crew</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -532,8 +532,8 @@ $('toPass').onclick=()=>{
   $('passRules').innerHTML=rules.map(r=>`<li>${esc(r)}</li>`).join('');
   show('pass');
 };
-$('back1').onclick=()=>{if(!isOwner){location.hash='deck';route()}else show('home')};
-document.querySelectorAll('[data-abort]').forEach(b=>b.onclick=()=>show('home'));
+$('back1').onclick=goHome;
+document.querySelectorAll('[data-abort]').forEach(b=>b.onclick=goHome);
 
 let holdT=null;const hold=$('hold');
 const holdOff=()=>{clearTimeout(holdT);hold.classList.remove('down')};
@@ -566,7 +566,7 @@ function renderLog(){
   $('logEmpty').style.display=S.log.length?'none':'block';
 }
 $('clear').onclick=()=>{S.log=[];save();renderLog()};
-$('rBack').onclick=()=>{if(!isOwner){location.hash='deck';route()}else show('home')};
+$('rBack').onclick=goHome;
 
 /* Breach grid */
 const CODES=['1C','BD','55','E9','7A','FF'];
@@ -1826,7 +1826,8 @@ $('tagGo').onclick=()=>{if(!TAG)return;S.game=TAG.game;S.ice=ICE[TAG.ice][0];set
   if(D&&D.v===3){$('pname').value=D.handle;if($('crewSel'))$('crewSel').value=''}
   TAG=null;history.replaceState(null,'','#deck');$('toPass').click()};
 $('tagBack').onclick=()=>{TAG=null;location.hash='deck';route()};
-function route(){const h=location.hash.slice(1),t=parseTag(h);if(t){TAG=t;return showTag()}show(h==='deck'?'deck':h==='crew'&&isOwner?'crew':'home')}
+function route(){const h=location.hash.slice(1),t=parseTag(h);if(t){TAG=t;return showTag()}const v=h==='deck'?'deck':h==='crew'&&isOwner?'crew':'home';show(v==='home'&&!isOwner?'deck':v)}
+function goHome(){if(!isOwner){location.hash='deck';route()}else show('home')}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.h;route()}};
 window.addEventListener('hashchange',route);
 
@@ -1835,7 +1836,7 @@ window.addEventListener('hashchange',route);
   const C=window.claude;db=C?await C.use('db'):null;me=C?await C.use('user'):null;ASSETS=C?await C.use('assets').catch(()=>null):null;
   if(!db||!me){clearTimeout(lt);$('dkMsg').innerHTML='<p style="margin:0">Join the table to open your deck.</p>';return}
   uid=await me.id();isOwner=(await me.isOwner())??false;
-  $('navCrew').hidden=!isOwner;$('crewPick').hidden=!isOwner;$('sendHack').hidden=!isOwner;if(!isOwner){$('passLab').textContent='Jacking in';$('back1').textContent='Back to my deck'}
+  $('navCrew').hidden=!isOwner;$('navHacks').hidden=!isOwner;$('crewPick').hidden=!isOwner;$('sendHack').hidden=!isOwner;if(!isOwner){$('passLab').textContent='Jacking in';$('back1').textContent='Back to my deck'}
   if(!isOwner&&!location.hash){location.hash='deck'}if(!$('tag').classList.contains('on'))route();
   db.collection('sold').onSnapshot(q=>{SOLD={};q.docs.forEach(d=>{if(d.exists)SOLD[d.id]=d.data()});if(D&&tab==='shops'&&!D.pending?.length)renderDeck();if(isOwner)renderShopsGM()},()=>{});
   db.collection('runs').onSnapshot(q=>{RUNS={};q.docs.forEach(d=>{if(d.exists)RUNS[d.id]=d.data()});renderFeed()},()=>{});
