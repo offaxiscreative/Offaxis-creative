@@ -320,3 +320,46 @@ html.oa-glitch .hero h1 span::after{color:#3cdcff;mix-blend-mode:screen;animatio
 @keyframes oaSliceA{0%{clip-path:inset(8% 0 78% 0);transform:translate(-5px,0)}20%{clip-path:inset(55% 0 22% 0);transform:translate(7px,0)}40%{clip-path:inset(28% 0 60% 0);transform:translate(-3px,0)}60%{clip-path:inset(80% 0 4% 0);transform:translate(5px,0)}80%{clip-path:inset(40% 0 40% 0);transform:translate(-8px,0)}}
 @keyframes oaSliceB{0%{clip-path:inset(70% 0 12% 0);transform:translate(5px,0)}25%{clip-path:inset(15% 0 70% 0);transform:translate(-6px,0)}50%{clip-path:inset(46% 0 30% 0);transform:translate(4px,0)}75%{clip-path:inset(2% 0 86% 0);transform:translate(-4px,0)}}
 @media (prefers-reduced-motion:reduce){html.oa-glitch .hero h1 span,html.oa-glitch .hero h1 span::before,html.oa-glitch .hero h1 span::after{animation:none}}
+
+/* RIN on the bodega TV (js/scenes.js draws it, js/eggs.js opens the game) */
+.ht-tv{z-index:2;border-radius:2px;transition:transform 150ms cubic-bezier(.32,.72,0,1)}
+.ht-tv canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 900ms cubic-bezier(.32,.72,0,1)}
+.ht-tv canvas.in,.ht-street .ht-tv canvas.in{opacity:.7}
+@media (hover:hover) and (pointer:fine){.ht-tv:hover canvas{opacity:1}}
+.ht-tv:active{transform:scale(.97)}
+.ht-tv:focus-visible{outline:2px solid var(--purple-text);outline-offset:4px}
+/* boot screen before the game loads */
+.oa-boot{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#050507;animation:oaBootIn 260ms steps(3) both}
+.oa-boot-in{display:grid;justify-items:center;gap:14px;font-family:monospace;letter-spacing:3px;color:#c9b8ff;text-align:center;padding:24px}
+.oa-boot b{position:relative;font:900 clamp(72px,14vw,180px)/.9 Arial,Helvetica,sans-serif;letter-spacing:-.04em;color:#f1f1ef;animation:oaBootJit 900ms steps(1) infinite}
+.oa-boot b::before,.oa-boot b::after{content:attr(data-g);position:absolute;inset:0;mix-blend-mode:screen}
+.oa-boot b::before{color:#ff3c78;transform:translateX(-4px);clip-path:inset(20% 0 55% 0)}
+.oa-boot b::after{color:#3cdcff;transform:translateX(4px);clip-path:inset(60% 0 12% 0)}
+.oa-boot span{font-size:12px;color:#a3a3ac}
+.oa-boot i{display:block;width:min(320px,70vw);height:6px;border:1px solid #7657ff;margin-top:10px}
+.oa-boot u{display:block;height:100%;background:#7657ff;animation:oaBootBar 1.15s cubic-bezier(.77,0,.175,1) both}
+.oa-boot em{font-style:normal;font-size:11px;color:#7657ff;animation:oaBlink .5s steps(1) infinite}
+@keyframes oaBootIn{0%{opacity:0;transform:scaleY(.02)}50%{opacity:1;transform:scaleY(.02)}100%{transform:none}}
+@keyframes oaBootBar{from{width:0}to{width:100%}}
+@keyframes oaBootJit{0%,100%{transform:none}12%{transform:translateX(-5px) skewX(-6deg)}14%{transform:none}63%{transform:translateX(4px)}65%{transform:none}}
+@keyframes oaBlink{50%{opacity:0}}
+
+/* SUSTAIN: a ghost stop on the line map that isn't in service. It leads to RIN */
+.subway-line .ghost button{color:#ff5a6e;animation:ghostFlick 3.2s steps(1) infinite}
+.subway-line .ghost i{border-style:dashed;border-color:#ff5a6e;background:#14060a}
+.subway-line .ghost em{color:#ff5a6e;opacity:.8}
+@keyframes ghostFlick{0%,100%{opacity:1}6%{opacity:.25}8%{opacity:1}52%{opacity:.6;transform:translateX(1px)}53%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.subway-line .ghost button{animation:none}}
+
+/* d20 on the subway platform: rolls, lands on 20, then opens Netrun Deck (js/scenes.js draws it, js/eggs.js runs it) */
+.ht-d20{z-index:2;border-radius:4px;transition:transform 150ms cubic-bezier(.32,.72,0,1)}
+.ht-band .ht-d20 canvas{width:var(--d,24px);height:var(--d,24px);margin:auto;opacity:0;transition:opacity 900ms cubic-bezier(.32,.72,0,1)}
+.ht-d20{display:grid;place-items:center}
+.ht-band .ht-d20 canvas.in{opacity:.85}
+@media (hover:hover) and (pointer:fine){.ht-d20:hover{transform:rotate(-12deg) scale(1.15)}.ht-band .ht-d20:hover canvas{opacity:1}}
+.ht-d20:active{transform:scale(.95)}
+.ht-d20:focus-visible{outline:2px solid var(--purple-text);outline-offset:4px}
+.ht-d20.rolling{animation:d20Roll 650ms cubic-bezier(.2,.8,.3,1) both}
+.ht-d20.rolling canvas{opacity:1!important}
+@keyframes d20Roll{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-14px,-22px) rotate(-260deg)}60%{transform:translate(-26px,0) rotate(-520deg)}78%{transform:translate(-30px,-6px) rotate(-640deg)}100%{transform:translate(-32px,0) rotate(-720deg)}}
+.oa-boot--deck b{font-size:clamp(44px,8vw,110px)}

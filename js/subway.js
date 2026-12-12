@@ -4,12 +4,14 @@
   var sign=document.querySelector('.ht-stop'), band=document.querySelector('.ht-band'); if(!sign||!band) return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.querySelector('script[src^="/js/"]')?'/':'';
-  var STOPS=[['Home','index.html'],['Work','work.html'],['About','index.html#about'],['Resume','resume.html'],['Contact','contact.html']];
+  var STOPS=[['Home','./'],['Work','work.html'],['About','./#about'],['Resume','resume.html'],['Contact','contact.html']];
   var here=location.pathname.split('/').pop()||'index.html';
   var current=({'index.html':'Home','work.html':'Work','resume.html':'Resume','contact.html':'Contact'})[here]||(/bubble|campus|lifeline|mw4/.test(here)?'Work':'');
   var map=document.createElement('div'); map.className='subway-map'; map.hidden=true; map.setAttribute('role','dialog'); map.setAttribute('aria-label','OFF/AXIS line map');
   map.innerHTML='<p class="subway-title"><span class="bullet">O</span><span class="bullet">A</span> OFF/AXIS LINE · PICK A STOP</p><ol class="subway-line">'+
-    STOPS.map(function(s){var on=s[0]===current; return '<li'+(on?' class="here"':'')+'><button type="button" data-href="'+root+s[1]+'"'+(on?' aria-current="page"':'')+'><i aria-hidden="true"></i><span>'+s[0]+'</span>'+(on?'<em>YOU ARE HERE</em>':'')+'</button></li>';}).join('')+'</ol>';
+    STOPS.map(function(s){var on=s[0]===current; return '<li'+(on?' class="here"':'')+'><button type="button" data-href="'+root+s[1]+'"'+(on?' aria-current="page"':'')+'><i aria-hidden="true"></i><span>'+s[0]+'</span>'+(on?'<em>YOU ARE HERE</em>':'')+'</button></li>';}).join('')+
+    // SUSTAIN: a stop that isn't on any map. Not in service, but the train goes there anyway (to RIN)
+    '<li class="ghost"><button type="button" data-href="'+root+'play/rin-64def5/" data-rin="1" aria-label="SUSTAIN, not in service. Opens RIN, a game by Kevin Cornejo"><i aria-hidden="true"></i><span>SUSTAIN</span><em>NOT IN SERVICE</em></button></li></ol>';
   sign.insertAdjacentElement('afterend',map);
   function open(v){map.hidden=!v; sign.setAttribute('aria-expanded',String(v)); if(v&&window.OAunlock) OAunlock('map'); if(v){var b=map.querySelector('li:not(.here) button'); b&&b.focus();}}
   sign.addEventListener('click',function(e){e.stopPropagation(); open(map.hidden);});
@@ -66,6 +68,7 @@
   map.addEventListener('click',function(e){
     var b=e.target.closest('button[data-href]'); if(!b) return; e.stopPropagation();
     var href=b.dataset.href; if(b.closest('.here')){open(false); return;}
+    if(b.dataset.rin&&window.OAunlock) OAunlock('rin');
     try{ if(!JSON.parse(localStorage.getItem('oa-achievements')||'{}').ride) sessionStorage.setItem('oa-pending','ride'); }catch(err){}
     if(reduce){location.href=href; return;}
     try{ sfx(); }catch(err){}

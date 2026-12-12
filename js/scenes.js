@@ -61,6 +61,24 @@
       dl.style.left=(cr.left-hr.left+A[0]*cr.width-dl.offsetWidth/2)+'px'; dl.style.top=(cr.top-hr.top+A[1]*cr.height-dl.offsetHeight)+'px'; }
       requestAnimationFrame(placeDeli); })();
   }
+  // the d20 on the subway platform: a button with its own fine-dot canvas (footer, every page)
+  var d20Cv=document.querySelector('canvas[data-scene="station"]');
+  if(d20Cv){ var dd=document.createElement('button'); dd.type='button'; dd.className='oa-hot ht-d20';
+    dd.setAttribute('aria-label','A d20 on the platform. Roll it to open Netrun Deck, the companion app for Kevin Cornejo\'s cyberpunk D&D campaign');
+    dd.innerHTML='<canvas data-scene="d20" data-anim="0" data-step="1.5"></canvas>'; d20Cv.parentNode.appendChild(dd);
+    (function placeD20(){ var A=window.OA&&OA.d20At; if(A){ var cr=d20Cv.getBoundingClientRect(), hr=d20Cv.parentNode.getBoundingClientRect(), sz=Math.max(22,A[2]*cr.height), hit=Math.max(44,sz);   // the die is drawn small, the button stays at least 44px to tap
+      dd.style.width=hit+'px'; dd.style.height=hit+'px'; dd.style.setProperty('--d',sz+'px'); dd.style.left=(cr.left-hr.left+A[0]*cr.width-(hit-sz)/2)+'px'; dd.style.top=(cr.top-hr.top+(A[1]+A[2])*cr.height-sz-(hit-sz)/2)+'px'; }
+      requestAnimationFrame(placeD20); })();
+  }
+  // the bodega TV, a button with its own fine-dot canvas over the spot the street scene saves
+  var tvCv=document.querySelector('canvas[data-scene="street"]');
+  if(tvCv){ var tv=document.createElement('button'); tv.type='button'; tv.className='oa-hot ht-tv';
+    tv.setAttribute('aria-label','The TV in the bodega window is playing RIN, a game by Kevin Cornejo. Press start to play');
+    tv.innerHTML='<canvas data-scene="tv" data-anim="1" data-step="1.5"></canvas>'; tvCv.parentNode.appendChild(tv);
+    (function placeTv(){ var A=window.OA&&OA.tvAt; if(A){ var cr=tvCv.getBoundingClientRect(), hr=tvCv.parentNode.getBoundingClientRect();
+      tv.style.width=A[2]*cr.width+'px'; tv.style.height=A[3]*cr.height+'px'; tv.style.left=(cr.left-hr.left+A[0]*cr.width)+'px'; tv.style.top=(cr.top-hr.top+A[1]*cr.height)+'px'; }
+      requestAnimationFrame(placeTv); })();
+  }
   var all=document.querySelectorAll('canvas[data-scene]'); if(!all.length) return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DPR=Math.min(window.devicePixelRatio||1,2);
@@ -133,7 +151,13 @@
       c.fillStyle='#bdbdbd'; c.beginPath(); c.moveTo(bd,h*.42); c.lineTo(bd+bw,h*.42); c.lineTo(bd+bw+u*.05,h*.5); c.lineTo(bd-u*.05,h*.5); c.fill();
       for(var st=0;st<bw;st+=u*.14){ c.fillStyle='#202020'; c.fillRect(bd+st,h*.42,u*.07,h*.08); }
       c.fillStyle='#d8d8d8'; c.fillRect(bd+u*.08,h*.52,bw*.55,h*.2);
-      OA.deliAt=[(bd+bw/2)/w,(h*.405)/h];   // where the little DELI sign sits (drawn in its own fine-dot canvas)
+      OA.deliAt=[(bd+bw/2)/w,(h*.405)/h];
+      // a little TV high in the bodega window plays RIN (drawn in its own fine-dot canvas)
+      // a small dark TV up in the right corner of the window, beside the cat (not over it); its screen is a fine-dot canvas
+      var tvX=bd+u*.6, tvY=h*.535, tvW=u*.15, tvH=u*.105;
+      c.fillStyle='#000'; c.fillRect(tvX,tvY,tvW,tvH); c.fillRect(tvX+tvW*.45,tvY+tvH,tvW*.1,u*.02);
+      OA.tvAt=[(tvX+u*.012)/w,(tvY+u*.012)/h,(tvW-u*.024)/w,(tvH-u*.024)/h];
+  // where the little DELI sign sits (drawn in its own fine-dot canvas)
       // door with a lit OPEN sign, and fruit crates under the window
       c.fillStyle='#111'; c.fillRect(bd+bw*.72,h*.52,bw*.22,curb-h*.52); c.fillStyle='#d8d8d8'; c.fillRect(bd+bw*.75,h*.55,bw*.16,h*.1);
       c.fillStyle='#000'; c.font='700 '+Math.round(u*.035)+'px monospace'; c.textAlign='center'; c.fillText('OPEN',bd+bw*.83,h*.615); c.textAlign='start';
@@ -144,8 +168,12 @@
       OA.catBox=[(cx-u*.1)/w,(cy-u*.16)/h,(u*.24)/w,(u*.2)/h];
       // bodega cat
       c.fillStyle='#000';
-      c.beginPath(); c.ellipse(cx,cy-u*.035,u*.07*(1+str*.35),u*.04,0,0,6.2832); c.fill(); c.beginPath(); c.arc(cx+u*.07,cy-u*.07,u*.035,0,6.2832); c.fill();
+      c.beginPath(); c.ellipse(cx,cy-u*.035,u*.07*(1+str*.35),u*.04,0,0,6.2832); c.fill();
+      // it's watching the RIN trailer on the TV above: head tipped up toward the screen, with a little tilt now and then
+      var lk=u*.03+Math.max(0,Math.sin(t*.9))*u*.008; c.save(); c.translate(0,-lk);
+      c.beginPath(); c.arc(cx+u*.07,cy-u*.07,u*.035,0,6.2832); c.fill(); c.fillRect(cx+u*.04,cy-u*.07,u*.05,lk+u*.02);   // head + neck
       c.beginPath(); c.moveTo(cx+u*.045,cy-u*.09); c.lineTo(cx+u*.055,cy-u*.13); c.lineTo(cx+u*.075,cy-u*.1); c.fill(); c.beginPath(); c.moveTo(cx+u*.08,cy-u*.1); c.lineTo(cx+u*.1,cy-u*.13); c.lineTo(cx+u*.105,cy-u*.09); c.fill();
+      c.restore();
       c.strokeStyle='#000'; c.lineWidth=u*.015; c.beginPath(); c.moveTo(cx-u*.06,cy-u*.03); c.quadraticCurveTo(cx-u*.12,cy-u*.1+tail,cx-u*.09,cy-u*.14+tail); c.stroke();
       c.fillStyle='#5a5a5a'; c.fillRect(bd+bw*.7,h*.52,u*.2,curb-h*.52);                                    // door
       // subway entrance: stair rail + two globe lamps
@@ -223,6 +251,8 @@
       c.fillStyle='#9a9a9a'; c.fillRect(tcx-tcw/2,plat-tch,tcw,tch); c.fillStyle='#000'; for(var rb=1;rb<4;rb++) c.fillRect(tcx-tcw/2+rb*tcw/4,plat-tch*.85,Math.max(1,tcw*.04),tch*.75);
       c.fillStyle='#bdbdbd'; c.fillRect(tcx-tcw*.6,plat-tch-h*.018-(up>0?up*h*.03:0),tcw*1.2,h*.02);
       OA.trashBox=[(tcx-tcw*.7)/w,(plat-tch*1.5)/h,(tcw*1.4)/w,(tch*1.5)/h];
+      // a d20 someone dropped on the platform, next to the trash can (drawn in its own fine-dot canvas; it opens the Netrun Deck)
+      var dS=h*.12; OA.d20At=[(tcx+tcw*.95)/w,(plat-dS)/h,dS/h];
       // dog walker
       var dx=loop(.08,22); person(c,dx,plat,ph,{phase:t*5,halo:true});
       var dogX=dx+ph*.42, dg=ph*.16; c.strokeStyle='#e6e6e6'; c.lineWidth=Math.max(1,ph*.012); c.beginPath(); c.moveTo(dx+ph*.09,plat-ph*.45); c.quadraticCurveTo(dx+ph*.25,plat-ph*.18,dogX-dg*.6,plat-dg*1.2); c.stroke();
@@ -250,6 +280,34 @@
     },
 
     stop:function(c,w,h,t,cv){ drawSign(c,w,h,cv.dataset.label); },
+    d20:function(c,w,h){
+      // icosahedron seen face-on: hexagon outline, inner triangle with the 20, spokes to the corners
+      var cx=w/2, cy=h/2, r=Math.min(w,h)*.47, P=[]; for(var i=0;i<6;i++){ var a=-Math.PI/2+i*Math.PI/3; P.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]); }
+      c.fillStyle='#000'; c.fillRect(0,0,w,h);
+      c.fillStyle='#b0b0b0'; c.beginPath(); P.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); }); c.closePath(); c.fill();
+      var T=[[cx,cy-r*.62],[cx+r*.56,cy+r*.36],[cx-r*.56,cy+r*.36]];
+      c.fillStyle='#e6e6e6'; c.beginPath(); c.moveTo(T[0][0],T[0][1]); c.lineTo(T[1][0],T[1][1]); c.lineTo(T[2][0],T[2][1]); c.closePath(); c.fill();
+      c.strokeStyle='#000'; c.lineWidth=Math.max(1,r*.07); c.beginPath(); c.moveTo(T[0][0],T[0][1]); c.lineTo(T[1][0],T[1][1]); c.lineTo(T[2][0],T[2][1]); c.closePath();
+      [[0,0],[0,5],[1,1],[1,2],[2,3],[2,4]].forEach(function(e){ c.moveTo(T[e[0]][0],T[e[0]][1]); c.lineTo(P[e[1]][0],P[e[1]][1]); }); c.stroke();
+      c.fillStyle='#000'; c.font='900 '+(r*.42)+'px '+FONT; c.textAlign='center'; c.textBaseline='middle'; c.fillText('20',cx,cy+r*.06); c.textAlign='left'; c.textBaseline='alphabetic';
+    },
+    tv:function(c,w,h,t){
+      // old CRT on a wall bracket: the screen cycles RIN's title card and Rin running across rooftops
+      var u=w/100, sx=0, sy=0, sw=w, sh=h; c.fillStyle='#111'; c.fillRect(0,0,w,h);   // just the screen: the case is drawn in the street scene
+      c.save(); c.beginPath(); c.rect(sx,sy,sw,sh); c.clip();
+      // a looping trailer, about 9s: SUSTAIN logo, Rin glitching into view, Rin running the rooftops, the RIN title
+      var tt=t%9; c.textAlign='center'; c.textBaseline='middle';
+      if(tt<2){ c.strokeStyle='#d0d0d0'; c.lineWidth=sh*.08; c.beginPath(); c.arc(sx+sw/2,sy+sh*.5,sh*.34,0,6.2832); c.stroke(); c.fillStyle='#e6e6e6'; c.font='900 '+(sh*.5)+'px '+FONT; c.fillText('S',sx+sw/2,sy+sh*.53); }   // SUSTAIN's logo
+      else if(tt<3.6){ var g=Math.sin(tt*40)*u*4*(1-(tt-2)/1.6); c.fillStyle='#f2f2f2';     // Rin's head and shoulders, tearing in
+        c.fillRect(sx+sw/2-u*7+g,sy+sh*.18,u*14,sh*.36); c.beginPath(); c.arc(sx+sw/2+g,sy+sh*.22,u*7,Math.PI,0); c.fill();
+        c.fillRect(sx+sw/2-u*14-g,sy+sh*.62,u*28,sh*.4); c.fillStyle='#3c3c3c'; c.fillRect(sx,sy+sh*(.3+((tt*7)%1)*.4),sw,sh*.06); }
+      else if(tt<6.6){ c.fillStyle='#6a6a6a'; for(var b=0;b<6;b++) c.fillRect(sx+b*sw/6,sy+sh*(.45+((b*37)%5)*.07),sw/6-1,sh);
+        var rx=sx+((tt-3.6)/3)*sw*1.1-u*5, ry=sy+sh*.45, k=Math.sin(t*14)*u*2; c.fillStyle='#f2f2f2';
+        c.fillRect(rx-u*3,ry-sh*.3,u*6,sh*.22); c.fillRect(rx-u*2,ry-sh*.1,u*4,sh*.18); c.fillRect(rx-u*2+k,ry+sh*.06,u*1.6,sh*.12); c.fillRect(rx+u*.6-k,ry+sh*.06,u*1.6,sh*.12); }
+      else { c.fillStyle='#f2f2f2'; c.font='900 '+(sh*.62)+'px '+FONT; c.fillText('RIN',sx+sw/2,sy+sh*.5); }
+      if(Math.floor(t*9)%23===0){ c.fillStyle='#f2f2f2'; c.fillRect(sx,sy+((t*97)%1)*sh,sw,sh*.05); }   // rolling glitch line
+      c.restore(); c.textAlign='left'; c.textBaseline='alphabetic';
+    },
     deli:function(c,w,h){ var k=h/100; c.fillStyle='#050505'; c.fillRect(0,0,w,h); c.fillStyle='#f4f4f4'; c.fillRect(0,h*.1,w,Math.max(2,h*.06));
       c.font='700 '+(62*k)+'px '+FONT; c.textAlign='center'; c.textBaseline='middle'; c.fillText('DELI',w/2,h*.6); c.textAlign='left'; },
     // surveys: a QR flyer on a wall, people stopping to scan it

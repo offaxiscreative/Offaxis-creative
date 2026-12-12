@@ -12,7 +12,9 @@
     code: 'Up, up, down, down…',
     bagel:'Meet Bagel Rat',
     morse:'Copy that',
-    xp:   'Express service'
+    xp:   'Express service',
+    rin:  'Press start',
+    nat20:'Natural 20'
   };
   // shown total is one more than what's built, so there's always one more to look for
   var TOTAL=Object.keys(LIST).length+1;
@@ -186,6 +188,37 @@
     })();
     hotspot(street,'cartBox','Get food from the halal cart',function(b,cv,host){floatText(host,b,'+1 HP'); try{SFX.cart();}catch(e){} unlock('cart');});
   }
+  // ---- RIN: Kevin's game, hidden on the TV in the bodega window and as a ghost stop on the line map ----
+  var GAME_URL='/play/rin-64def5/';   // where the web build of RIN lives on the site
+  function playRin(){
+    unlock('rin'); try{SFX.power();}catch(e){}
+    if(reduce){ location.href=GAME_URL; return; }
+    // boot screen, then the game
+    var boot=document.createElement('div'); boot.className='oa-boot'; boot.setAttribute('role','status');
+    boot.innerHTML='<div class="oa-boot-in"><b data-g="RIN">RIN</b><span>A GAME BY KEVIN CORNEJO · OFF/AXIS CREATIVE</span><i><u></u></i><em>LOADING SECTOR 1</em></div>';
+    document.body.appendChild(boot); setTimeout(function(){ location.href=GAME_URL; },1300);
+  }
+  window.OAplayRin=playRin;
+  var tvBtn=document.querySelector('.ht-tv'); if(tvBtn) tvBtn.addEventListener('click',playRin);
+  // ---- Netrun Deck: Kevin's cyberpunk D&D companion app, hidden as a d20 dropped on the subway platform ----
+  var DECK_URL='/deck/';   // where Netrun Deck lives on the site
+  var die=document.querySelector('.ht-d20');
+  if(die) die.addEventListener('click',function(){
+    if(die.classList.contains('rolling')) return;
+    unlock('nat20');
+    try{ var ac=SFX.ctx(); if(ac){ var t0=ac.currentTime;   // dice clatter: a few short clicks that slow down
+      [0,.07,.15,.26,.4].forEach(function(d,i){ var o=ac.createOscillator(), g=ac.createGain(); o.type='square'; o.frequency.value=900-i*90; g.gain.setValueAtTime(.12,t0+d); g.gain.exponentialRampToValueAtTime(.0001,t0+d+.04); o.connect(g).connect(ac.destination); o.start(t0+d); o.stop(t0+d+.05); }); } }catch(e){}
+    if(reduce){ location.href=DECK_URL; return; }
+    die.classList.add('rolling');
+    setTimeout(function(){ floatText(die.parentNode,die,'NAT 20!'); try{SFX.power();}catch(e){}
+      var boot=document.createElement('div'); boot.className='oa-boot oa-boot--deck'; boot.setAttribute('role','status');
+      boot.innerHTML='<div class="oa-boot-in"><b data-g="NETRUN DECK">NETRUN DECK</b><span>JACKING IN · CYBERPUNK D&amp;D COMPANION BY KEVIN CORNEJO</span><i><u></u></i><em>ROLL FOR INITIATIVE</em></div>';
+      setTimeout(function(){ document.body.appendChild(boot); setTimeout(function(){ location.href=DECK_URL; },1300); },500);
+    },650);
+  });
+
+  addEventListener('pageshow',function(e){ if(e.persisted){ var b=document.querySelector('.oa-boot'); if(b) b.remove(); } });   // coming back with the Back button
+
   var station=document.querySelector('canvas[data-scene="station"]');
   if(station){
     hotspot(station,'ratBox','Feed Pizza Rat',function(b){ if(performance.now()-OA.rat<1400) return; OA.rat=performance.now(); OA.ratBig=true; try{SFX.squeak();}catch(e){} unlock('rat'); });
