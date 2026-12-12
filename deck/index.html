@@ -441,6 +441,7 @@ select.in{width:100%}
 .rq-ch button[aria-pressed=true]{border-color:var(--pu)!important;background:rgba(118,87,255,.14);color:var(--ink)}
 .rq-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.rq-b .btn{flex:1 1 150px}
 .rq-n{color:var(--hot)}
+.rq-src[hidden]{display:none}.rq-res{margin-top:12px;min-height:24px}.rq-big{font-size:64px;font-weight:700;line-height:1;margin:0 0 4px;color:var(--cy);animation:rqPop 240ms cubic-bezier(.2,1.4,.4,1)}.rq-wait{animation:sBlink 1.2s steps(2) infinite}.rq-fail{border-color:var(--hot)!important;color:var(--hot)}.rq-b .btn:disabled{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.scan-fr.ready .sopt::after{display:none}}
 </style>
 <section class="scr" id="scan" aria-label="Optic scan">
@@ -1670,7 +1671,7 @@ function opticResult(kind,eff,xp){
   const tail=kind==='fail'?['i','> TELL THE GM. THEY KNOW.']:['i',`> ${xp?xp.toUpperCase()+' · ':''}TELL THE GM`];
   opticShow([[H[1],H[0]],...ef,tail],{hold:true,tint:kind,label:`${({full:'Full breach',partial:'Partial breach',fail:'Flatlined'})[kind]}. ${eff}`},()=>{location.hash='deck';route()})}
 let PUSHED=0;
-function checkPush(){scanReply();const P=WORLD.push;if(isOwner||!P||P.to!==uid||!D||D.v!==3||D.pending?.length)return;if(P.at<=(D.lastPush||0)||P.at===PUSHED||Date.now()-P.at>15*60e3)return;
+function checkPush(){scanReply();scanAsk();const P=WORLD.push;if(isOwner||!P||P.to!==uid||!D||D.v!==3||D.pending?.length)return;if(P.at<=(D.lastPush||0)||P.at===PUSHED||Date.now()-P.at>15*60e3)return;
   PUSHED=P.at;D.lastPush=P.at;touch();dlgClose();
   S.game=P.game;S.ice=ICE[P.ice]?.[0]||0;setRoll(P.roll);$('pname').value=D.handle;if($('crewSel'))$('crewSel').value='';
   document.querySelectorAll('.gm').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===S.game));document.querySelectorAll('#iceSel .chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ice===S.ice));
@@ -1898,6 +1899,21 @@ $('scanOpts').addEventListener('click',async e=>{
 });
 $('scanCancel').onclick=async()=>{REQ=null;scanStat(null);try{await db.doc('reqs/'+uid).delete()}catch(e){}};
 $('scanX').onclick=()=>{if(REQ){REQ=null;db&&uid&&db.doc('reqs/'+uid).delete().catch(()=>{})}clearTimeout(SCANT);location.hash='deck';route()};
+let ASEEN=0;try{ASEEN=+(localStorage.getItem('netrun-aseen')||0)}catch(e){}
+const RQSK={hack:['Netrunning','Hack roll'],key:['Investigation','Search for the key'],brute:['Athletics','Force the door']};
+async function scanAsk(){
+  const A=WORLD.rollAsk&&uid?WORLD.rollAsk[uid]:null;
+  if(isOwner||!A||!A.at||A.at<=ASEEN||Date.now()-A.at>10*60e3||!D||D.v!==3)return;
+  ASEEN=A.at;try{localStorage.setItem('netrun-aseen',String(A.at))}catch(e){}
+  const [sk,title]=RQSK[A.kind]||RQSK.hack,mod=skMod(D,sk);
+  const r=await diceAsk({title,sides:20,mod,adv:true,note:`d20 ${fm(mod)} (${sk}). Your total goes to the GM.`});
+  if(!r)return;
+  const total=r.v+mod;
+  try{await db.doc('reqs/'+uid).update({roll:{v:r.v,mod,total,src:r.src||'deck',at:Date.now()}});
+    if($('scan').classList.contains('on')){$('scanTx').innerHTML=`> ROLLED ${total} // SENT TO GM\n<b>> WAITING ON THE GM</b><i>_</i>`;$('scanStat').classList.add('on')}
+    toast(`Rolled ${total}. Sent to the GM.`)}
+  catch(e){toast('Could not send your roll. Tell the GM your total: '+total)}
+}
 let NSEEN=0;try{NSEEN=+(localStorage.getItem('netrun-nseen')||0)}catch(e){}
 function scanReply(){
   const N=WORLD.notices&&uid?WORLD.notices[uid]:null;
@@ -1907,7 +1923,7 @@ function scanReply(){
   const T={key:[['> KEY FOUND','> ACCESS GRANTED'],['> NO KEY FOUND','> STILL LOCKED']],brute:[['> FORCED OPEN','> ACCESS GRANTED'],['> IT HOLDS','> STILL LOCKED']],hack:[['> HACK APPROVED','> STAND BY'],['> HACK REFUSED','> STILL LOCKED']]};
   let lines,tint;
   if(N.ok==null){lines=[['y','> GM SAYS: NOT NOW'],['i','> TALK IT OUT AT THE TABLE']];tint='partial'}
-  else{const t=(T[N.kind]||T.key)[N.ok?0:1];lines=[[N.ok?'c':'b',t[0]],['',t[1]],['i','> TELL THE TABLE']];tint=N.ok?'full':'fail'}
+  else{const t=(T[N.kind]||T.key)[N.ok?0:1];lines=[[N.ok?'c':'b',(N.ok?'> PASS':'> FAIL')+(N.roll!=null?' // ROLL '+N.roll:'')],[N.ok?'c':'b',t[0]],['',t[1]]];tint=N.ok?'full':'fail'}
   opticShow(lines,{hold:true,tint,label:lines.map(x=>x[1]).join(' ')},()=>{location.hash='deck';route()});
 }
 /* GM: incoming scan requests pop up wherever you are */
@@ -1919,9 +1935,9 @@ function renderReq(){
   let w=$('reqDlg');
   if(!ids.length){if(w)w.remove();return}
   const id=ids[0],r=REQS[id],c=SCANS[r.target]||{n:String(r.target||'Scan'),place:'',ice:'street'},more=ids.length>1?` · ${ids.length-1} more waiting`:'';
-  if(w&&w.dataset.id===id&&w.dataset.at===String(r.at)){w.querySelector('.rq-n').textContent=more;return}
+  if(w&&w.dataset.id===id&&w.dataset.at===String(r.at)){w.querySelector('.rq-n').textContent=more;rqRoll(w,r);return}
   if(w)w.remove();
-  RQSEL={g:'breach',i:c.ice||'street',r:10};
+  RQSEL={g:'breach',i:c.ice||'street',r:10,src:'gm',ask:0};
   const chips=(k,list)=>`<div class="rq-ch" data-k="${k}">${list.map(([v,l])=>`<button data-v="${v}" aria-pressed="${RQSEL[k]===v}">${l}</button>`).join('')}</div>`;
   const hack=r.action==='hack',who=esc(r.handle||'A runner');
   w=document.createElement('div');w.className='rq';w.id='reqDlg';w.dataset.id=id;w.dataset.at=String(r.at);
@@ -1930,29 +1946,48 @@ function renderReq(){
     <h2 id="rqT">${who} wants to ${ACTN[r.action]||'act'}</h2>
     <p class="info">${esc(c.n)}${c.place?' · '+esc(c.place):''}</p>
     ${hack?`<p class="lab">Minigame</p>${chips('g',[['breach','Breach grid'],['slip','Firewall slip'],['run','Data run'],['any','Random']])}
-    <p class="lab">ICE</p>${chips('i',[['street','Street'],['corp','Corp'],['military','Military'],['black','Black ICE']])}
-    <p class="lab">Their roll (d20 + Int + proficiency)</p>
-    <div class="roll"><button class="step" data-rs="-1" aria-label="Lower roll">−</button><span class="n mono" id="rqRoll">10</span><button class="step" data-rs="1" aria-label="Raise roll">+</button></div>
-    <div class="rq-b"><button class="btn go" data-rq="send">Send hack to ${who}</button><button class="btn" data-rq="no">Not now</button></div>`
-    :`<p style="margin:0;color:var(--gray)">Resolve it at the table, then tell their deck how it went.</p>
-    <div class="rq-b"><button class="btn go" data-rq="ok">It works</button><button class="btn" data-rq="fail">It fails</button><button class="btn" data-rq="no">Not now</button></div>`}
+    <p class="lab">ICE</p>${chips('i',[['street','Street'],['corp','Corp'],['military','Military'],['black','Black ICE']])}`:''}
+    <p class="lab">${RQLAB[r.action]||'Roll'}</p>${chips('src',[['gm','Enter their roll'],['phone','Roll on their phone']])}
+    <div class="rq-src" data-src="gm"><div class="roll"><button class="step" data-rs="-1" aria-label="Lower roll">−</button><span class="n mono" id="rqRoll">10</span><button class="step" data-rs="1" aria-label="Raise roll">+</button></div></div>
+    <div class="rq-src" data-src="phone" hidden><button class="btn" data-rq="ask" style="width:100%">Ask ${who} to roll</button><div class="rq-res" id="rqRes" aria-live="polite"></div></div>
+    <div class="rq-b">${hack?`<button class="btn go" data-rq="send">Send hack to ${who}</button><button class="btn" data-rq="no">Not now</button>`
+      :`<button class="btn go" data-rq="ok">Pass</button><button class="btn rq-fail" data-rq="fail">Fail</button><button class="btn" data-rq="no">Not now</button>`}</div>
   </div>`;
   document.body.appendChild(w);
   setTimeout(()=>w.querySelector('.btn.go')?.focus(),50);
+  rqRoll(w,r);
   w.addEventListener('click',async e=>{
     const ch=e.target.closest('.rq-ch button');
-    if(ch){const k=ch.parentNode.dataset.k;RQSEL[k]=ch.dataset.v;ch.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ch));return}
+    if(ch){const k=ch.parentNode.dataset.k;RQSEL[k]=ch.dataset.v;ch.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ch));if(k==='src')rqRoll(w,REQS[id]||r);return}
     const st=e.target.closest('[data-rs]');
-    if(st){RQSEL.r=Math.max(1,Math.min(30,RQSEL.r+ +st.dataset.rs));$('rqRoll').textContent=RQSEL.r;return}
+    if(st){RQSEL.r=Math.max(1,Math.min(40,RQSEL.r+ +st.dataset.rs));$('rqRoll').textContent=RQSEL.r;return}
     const b=e.target.closest('[data-rq]');if(!b||b.disabled)return;
-    const act=b.dataset.rq,now=Date.now();w.querySelectorAll('[data-rq]').forEach(x=>x.disabled=true);
-    if(act==='send'){const g=RQSEL.g==='any'?['breach','slip','run'][rnd(3)]:RQSEL.g;WORLD.push={to:id,game:g,ice:RQSEL.i,roll:RQSEL.r,at:now}}
-    else{WORLD.notices=WORLD.notices||{};WORLD.notices[id]={kind:r.action,ok:act==='ok'?true:act==='fail'?false:null,at:now}}
+    const act=b.dataset.rq,now=Date.now();
+    if(act==='ask'){RQSEL.ask=now;WORLD.rollAsk=WORLD.rollAsk||{};WORLD.rollAsk[id]={kind:r.action,at:now};b.disabled=true;rqRoll(w,REQS[id]||r);
+      try{await db.doc('world/state').set(JSON.parse(JSON.stringify(WORLD)))}catch(err){RQSEL.ask=0;toast('Could not reach their phone. Try again.')}
+      b.disabled=false;rqRoll(w,REQS[id]||r);return}
+    const cur=REQS[id]||r,roll=RQSEL.src==='phone'?(cur.roll&&cur.roll.at>=RQSEL.ask&&RQSEL.ask?cur.roll.total:null):RQSEL.r;
+    if(act==='send'&&roll==null)return toast(`Waiting for ${cur.handle}'s roll`);
+    w.querySelectorAll('[data-rq]').forEach(x=>x.disabled=true);
+    if(WORLD.rollAsk)delete WORLD.rollAsk[id];
+    if(act==='send'){const g=RQSEL.g==='any'?['breach','slip','run'][rnd(3)]:RQSEL.g;WORLD.push={to:id,game:g,ice:RQSEL.i,roll:Math.max(1,Math.min(30,roll)),at:now}}
+    else{WORLD.notices=WORLD.notices||{};WORLD.notices[id]={kind:r.action,ok:act==='ok'?true:act==='fail'?false:null,roll:roll??null,at:now}}
     try{await db.doc('world/state').set(JSON.parse(JSON.stringify(WORLD)));await db.doc('reqs/'+id).delete().catch(()=>{});
-      toast(act==='send'?`Hack sent to ${r.handle}`:act==='no'?`Told ${r.handle}: not now`:`Told ${r.handle} it ${act==='ok'?'works':'fails'}`);
+      toast(act==='send'?`Hack sent to ${r.handle}`:act==='no'?`Told ${r.handle}: not now`:`${r.handle}: ${act==='ok'?'pass':'fail'}`);
       delete REQS[id];w.remove();renderReq()}
     catch(err){w.querySelectorAll('[data-rq]').forEach(x=>x.disabled=false);toast('Could not send. Try again.')}
   });
+}
+const RQLAB={hack:'Hack roll (d20 + Netrunning)',key:'Search roll (d20 + Investigation)',brute:'Force roll (d20 + Athletics)'};
+function rqRoll(w,r){
+  w.querySelectorAll('.rq-src').forEach(x=>x.hidden=x.dataset.src!==RQSEL.src);
+  const box=w.querySelector('#rqRes'),send=w.querySelector('[data-rq="send"]');if(!box)return;
+  const got=r&&r.roll&&RQSEL.ask&&r.roll.at>=RQSEL.ask?r.roll:null,who=esc(r.handle||'They');
+  if(RQSEL.src==='phone'){
+    box.innerHTML=got?`<p class="rq-big mono">${got.total}</p><p class="lab" style="margin:0">${who} rolled ${got.v} ${fm(got.mod)}${got.v===20?' · natural 20':got.v===1?' · natural 1':''}</p>`
+      :RQSEL.ask?`<p class="lab rq-wait" style="margin:0">Waiting for ${who}'s roll…</p>`:`<p class="lab" style="margin:0">Their phone rolls a d20 and adds their bonus. The total shows up here.</p>`;
+    if(send)send.disabled=!got;
+  }else if(send)send.disabled=false;
 }
 
 function route(){const h=location.hash.slice(1),t=parseTag(h),sc=parseScan(h);if(sc)return showScan(sc);if(t){TAG=t;return showTag()}const v=h==='deck'?'deck':h==='crew'&&isOwner?'crew':'home';show(v==='home'&&!isOwner?'deck':v)}
