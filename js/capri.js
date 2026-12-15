@@ -89,7 +89,7 @@
     var a=e.target.closest('a[href]'); if(!a||a.target==='_blank'||a.hasAttribute('download')) return;
     if(a.closest('.subway-map')) return;                                     // the subway ride has its own show
     var url; try{ url=new URL(a.href,location.href); }catch(err){ return; }
-    if(url.origin!==location.origin||!/(\.html|\/)$/.test(url.pathname)) return;
+    if(url.origin!==location.origin||!/(\.html|\/|\/[^\/.]+)$/.test(url.pathname)) return;   // pages: /, /work, /work.html (not files like .pdf)
     if(url.pathname===location.pathname&&url.hash) return;                   // same-page jump
     var key=url.pathname.split('/').pop().replace('.html','');
     e.preventDefault();

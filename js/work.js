@@ -77,7 +77,7 @@
     if (trigger) trigger.addEventListener("click", () => open(item));
   });
 
-  // deep links from the home page, e.g. work.html#lifeline
+  // deep links from the home page, e.g. /work#lifeline
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target && target.classList.contains("work-item")) {
     const link = target.querySelector("a.work-open");
