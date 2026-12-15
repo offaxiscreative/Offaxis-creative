@@ -146,6 +146,18 @@
       for(var bx=0;bx<w;bx+=u*1.3){ c.fillStyle='#000'; c.fillRect(bx,h*.08,u*.03,curb-h*.08);
         for(var wy=h*.14;wy<h*.42;wy+=u*.12) for(var wx=bx+u*.12;wx<bx+u*1.2;wx+=u*.26){ var lit=isNight()&&((Math.sin(wx*12.9898+wy*78.233)*43758.5453)%1+1)%1>.45;
           c.fillStyle=lit?'#a8a8a8':'#2c2c2c'; c.fillRect(wx,wy,u*.14,u*.07); if(lit) glow(c,wx+u*.07,wy+u*.035,u*.1,u*.06,.05); } }
+      // fire escape on the building next to the bodega (CAPRI hangs out here)
+      var fx=w*.355, fw=u*.42, fy=h*.335; c.fillStyle='#c4c4c4';
+      c.fillRect(fx,fy,fw,u*.025);                                   // platform
+      c.fillRect(fx,fy-u*.1,fw,u*.018);                              // top rail
+      for(var fb=0;fb<=fw;fb+=u*.05) c.fillRect(fx+fb,fy-u*.1,u*.012,u*.1);   // balusters
+      c.fillRect(fx+fw*.15,h*.09,u*.008,fy-h*.09);                   // ladder up to the roof
+      c.fillRect(fx+fw*.15+u*.05,h*.09,u*.008,fy-h*.09);
+      for(var rg=h*.1;rg<fy;rg+=u*.035) c.fillRect(fx+fw*.15,rg,u*.058,u*.006);
+      c.save(); c.translate(fx+fw*.75,fy); c.rotate(.5); c.fillRect(0,0,u*.008,u*.11); c.fillRect(u*.045,0,u*.008,u*.11); c.restore();   // drop ladder
+      OA.escapeAt=[(fx+fw*.4)/w,fy/h,(u*.44)/h];
+      // she's drawn into the scene itself, so she turns into the same coarse dots as everything else (easy to miss)
+      // CAPRI herself is the crisp overlay button (drawing her into the dots turned her into a blob)
       // bodega: awning, lit window, cat on the sill
       var bd=w*.16, bw=u*1.25;
       c.fillStyle='#bdbdbd'; c.beginPath(); c.moveTo(bd,h*.42); c.lineTo(bd+bw,h*.42); c.lineTo(bd+bw+u*.05,h*.5); c.lineTo(bd-u*.05,h*.5); c.fill();

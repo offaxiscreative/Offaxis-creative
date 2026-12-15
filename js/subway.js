@@ -77,6 +77,7 @@
     var swipe=document.createElement('div'); swipe.className='metrocard'; swipe.setAttribute('role','status');
     swipe.innerHTML='<span class="reader" aria-hidden="true"><span class="card">OFF/AXIS</span></span><b>SWIPE CARD…</b>';
     map.appendChild(swipe);
+    if(window.OAcapriRide) try{ OAcapriRide(swipe,b.querySelector('span')?b.querySelector('span').textContent:''); }catch(err){}
     setTimeout(function(){ swipe.querySelector('b').textContent='GO · STAND CLEAR'; swipe.classList.add('ok'); },650);
     setTimeout(function(){ var train=document.createElement('div'); train.className='express'; band.appendChild(train); band.style.opacity='1'; },850);
     setTimeout(function(){location.href=href;},1950);

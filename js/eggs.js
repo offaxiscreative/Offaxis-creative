@@ -29,6 +29,7 @@
     toast.innerHTML='<i aria-hidden="true"></i><span><small>ACHIEVEMENT UNLOCKED · '+n+'/'+TOTAL+'</small><b>'+name+'</b><span class="oa-meter" aria-hidden="true">'+m+'</span></span>';
     toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on');
     clearTimeout(tTimer); tTimer=setTimeout(function(){toast.classList.remove('on');},3400);
+    try{ dispatchEvent(new CustomEvent('oa:unlock',{detail:{name:name,n:n,total:TOTAL}})); }catch(e){}   // CAPRI pops up beside it (capri.js)
   }
   // tiny found counter in the footer: says there's something to find, not what or where
   var counter=null, foot=document.querySelector('footer p:last-child');
@@ -157,8 +158,8 @@
   function floatText(host,b,text,kind){
     // lives on <body>, not inside the faded scene, so it pops at full contrast
     var f=document.createElement('span'); f.className='oa-float'+(kind?' oa-float--'+kind:''); f.textContent=text; f.setAttribute('aria-hidden','true');
-    var r=b.getBoundingClientRect();
-    f.style.left=(r.left+scrollX+r.width/2)+'px'; f.style.top=(r.top+scrollY-8)+'px';
+    var r=b.getBoundingClientRect(), br=document.body.getBoundingClientRect();   // body is position:relative
+    f.style.left=(r.left-br.left+document.body.scrollLeft+r.width/2)+'px'; f.style.top=(r.top-br.top+document.body.scrollTop-8)+'px';
     document.body.appendChild(f); setTimeout(function(){f.remove();},1300);
   }
 
@@ -233,7 +234,7 @@
   // Every page dresses its people for it (umbrellas, beanies; a snowman on the home street).
   // The falling rain or snow itself only plays on the home page.
   (function(){
-    var hero=document.querySelector('.hero'), q=new URLSearchParams(location.search).get('weather');
+    var hero=document.querySelector('.hero'), q=new URLSearchParams(location.search).get('weather')||(/^#(rain|snow|clear)$/.test(location.hash)?location.hash.slice(1):null);   // ?weather=rain or #rain to preview
     function code2(k){ if(k>=71&&k<=77||k===85||k===86) return 'snow'; if(k>=51&&k<=67||k>=80&&k<=82||k>=95) return 'rain'; return 'clear'; }
     function start(kind){
       OA.weather=kind; document.documentElement.classList.toggle('oa-rain',kind==='rain'); document.documentElement.classList.toggle('oa-snow',kind==='snow');
