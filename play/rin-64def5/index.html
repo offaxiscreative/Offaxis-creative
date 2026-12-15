@@ -2,9 +2,58 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+		<meta name="theme-color" content="#120d2a">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 		<title>RIN</title>
+		<script>
+/* Phones and tablets get the handheld layout (screen on top, d-pad and buttons under it).
+   A computer gets the game filling the window, as before.
+   ?touch=1 or ?touch=0 at the end of the link forces one or the other. */
+(function () {
+	var q = new URLSearchParams(location.search).get('touch');
+	var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+	window.RIN_TOUCH = q === '1' || (q !== '0' && coarse);
+	if (window.RIN_TOUCH) {
+		document.documentElement.classList.add('touch');
+	}
+	// iPhone: play like a music app, so the ring switch on silent does not mute the game
+	try {
+		if (navigator.audioSession) {
+			navigator.audioSession.type = 'playback';
+		}
+	} catch (e) { /* older Safari: nothing to set */ }
+}());
+		</script>
 		<style>
+@font-face {
+	font-family: 'RIN Pixel';
+	src: url(data:font/woff2;base64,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) format('woff2');
+	font-display: block;
+}
+
+:root {
+	--ink: #05040f;
+	--shell: #120d2a;
+	--key: #241a48;
+	--key-down: #33287a;
+	--key-lip: #0a0720;
+	--line: #3a2c6e;
+	--pink: #ff5fa2;
+	--pink-lip: #a8336a;
+	--cyan: #49e6ff;
+	--soft: #e4e2ff;
+	--muted: #9a93d0;
+	--s: 1;                       /* spacing of the deck */
+	--b: 1;                       /* size of its buttons (never below a comfortable thumb target) */
+	--d: 1;                       /* size of the d-pad */
+	--u: calc(1px * var(--s));
+	--v: calc(1px * var(--b));
+	--w: calc(1px * var(--d));
+}
+
 html, body, #canvas {
 	margin: 0;
 	padding: 0;
@@ -26,13 +75,16 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
+.brand, .deck {
+	display: none;
+}
+
+/* ---- loading screen (both layouts) ---- */
+
+#status, #status-splash {
 	position: absolute;
 	left: 0;
 	right: 0;
-}
-
-#status, #status-splash {
 	top: 0;
 	bottom: 0;
 }
@@ -66,28 +118,350 @@ body {
 	image-rendering: pixelated;
 }
 
-#status-progress, #status-notice {
+#status-load, #status-notice {
 	display: none;
 }
 
+#status-load {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 9%;
+	text-align: center;
+	font: 12px/1 'RIN Pixel', monospace;
+	letter-spacing: 0.08em;
+	color: var(--soft);
+}
+
 #status-progress {
-	bottom: 10%;
+	display: block;
 	width: 50%;
-	margin: 0 auto;
+	max-width: 320px;
+	height: 6px;
+	margin: 0 auto 10px;
+	border: 0;
+	border-radius: 3px;
+	overflow: hidden;
+	background: var(--key);
+	appearance: none;
+	-webkit-appearance: none;
+	accent-color: var(--pink);
+}
+
+#status-progress::-webkit-progress-bar {
+	background: var(--key);
+}
+
+#status-progress::-webkit-progress-value {
+	background: var(--pink);
+}
+
+#status-progress::-moz-progress-bar {
+	background: var(--pink);
 }
 
 #status-notice {
 	background-color: #5b3943;
-	border-radius: 0.5rem;
+	border-radius: 8px;
 	border: 1px solid #9b3943;
 	color: #e0e0e0;
 	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
 	line-height: 1.3;
-	margin: 0 2rem;
+	margin: 0 16px;
 	overflow: hidden;
-	padding: 1rem;
+	padding: 16px;
 	text-align: center;
 	z-index: 1;
+}
+
+/* ---- handheld layout (phones and tablets) ---- */
+
+html.touch, html.touch body {
+	position: fixed;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--shell);
+}
+
+html.touch body {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html.touch .rin {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	box-sizing: border-box;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	touch-action: none;
+}
+
+html.touch .stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+	min-height: 0;
+	padding: 12px 12px 0;
+}
+
+html.touch .bezel {
+	position: relative;
+	box-sizing: content-box;
+	width: 100%;
+	max-width: 100%;
+	padding: 8px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--ink);
+}
+
+html.touch #canvas {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 2px;
+	background: #000;
+}
+
+html.touch #canvas.crisp {
+	image-rendering: pixelated;
+}
+
+html.touch #status {
+	left: 8px;
+	right: 8px;
+	top: 8px;
+	bottom: 8px;
+	border-radius: 2px;
+}
+
+html.touch #status-progress {
+	width: 62%;
+}
+
+html.touch .brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 8px 4px 0;
+	font: 10px/1 'RIN Pixel', monospace;
+	letter-spacing: 0.1em;
+	color: var(--muted);
+}
+
+.brand-led {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--cyan);
+}
+
+.brand-name {
+	font-size: 12px;
+	color: var(--soft);
+}
+
+.brand-maker {
+	margin-left: auto;
+}
+
+html.touch .deck {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas: "dpad . face" "pills pills pills";
+	align-content: center;
+	align-items: center;
+	row-gap: calc(var(--u) * 16);
+	min-height: 0;
+	padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 16);
+}
+
+.deck button {
+	position: absolute;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--soft);
+	background: var(--key);
+	font: calc(var(--v) * 16)/1 'RIN Pixel', monospace;
+	-webkit-appearance: none;
+	appearance: none;
+	touch-action: none;
+	transition: transform 90ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 90ms cubic-bezier(0.32, 0.72, 0, 1), background-color 90ms ease;
+}
+
+.deck button:focus {
+	outline: none;
+}
+
+.deck button:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+
+/* a press shows on the same frame; only the release eases back */
+.deck button.is-down {
+	transition: none;
+}
+
+/* d-pad: one cross, five squares of 48 */
+.dpad {
+	grid-area: dpad;
+	position: relative;
+	width: calc(var(--w) * 144);
+	height: calc(var(--w) * 144);
+	filter: drop-shadow(0 calc(var(--w) * 4) 0 var(--key-lip));
+}
+
+.dpad::before {
+	content: "";
+	position: absolute;
+	left: calc(var(--w) * 48);
+	top: calc(var(--w) * 48);
+	width: calc(var(--w) * 48);
+	height: calc(var(--w) * 48);
+	background: var(--key);
+}
+
+.dpad button {
+	width: calc(var(--w) * 48);
+	height: calc(var(--w) * 48);
+}
+
+.dpad .d-up { left: calc(var(--w) * 48); top: 0; border-radius: calc(var(--w) * 8) calc(var(--w) * 8) 0 0; }
+.dpad .d-left { left: 0; top: calc(var(--w) * 48); border-radius: calc(var(--w) * 8) 0 0 calc(var(--w) * 8); }
+.dpad .d-right { left: calc(var(--w) * 96); top: calc(var(--w) * 48); border-radius: 0 calc(var(--w) * 8) calc(var(--w) * 8) 0; }
+.dpad .d-down { left: calc(var(--w) * 48); top: calc(var(--w) * 96); border-radius: 0 0 calc(var(--w) * 8) calc(var(--w) * 8); }
+
+/* arrow heads, pointing away from the middle */
+.dpad button::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: calc(var(--w) * 14);
+	height: calc(var(--w) * 14);
+	margin: calc(var(--w) * -7) 0 0 calc(var(--w) * -7);
+	background: var(--muted);
+	transition: transform 90ms cubic-bezier(0.32, 0.72, 0, 1), background-color 90ms ease;
+}
+
+.dpad .d-up::after { clip-path: polygon(50% 10%, 95% 80%, 5% 80%); }
+.dpad .d-down::after { clip-path: polygon(50% 90%, 95% 20%, 5% 20%); }
+.dpad .d-left::after { clip-path: polygon(10% 50%, 80% 5%, 80% 95%); }
+.dpad .d-right::after { clip-path: polygon(90% 50%, 20% 5%, 20% 95%); }
+
+.dpad button.is-down { background: var(--key-down); }
+.dpad button.is-down::after { background: var(--cyan); transition: none; }
+.dpad .d-up.is-down::after { transform: translateY(calc(var(--w) * -3)); }
+.dpad .d-down.is-down::after { transform: translateY(calc(var(--w) * 3)); }
+.dpad .d-left.is-down::after { transform: translateX(calc(var(--w) * -3)); }
+.dpad .d-right.is-down::after { transform: translateX(calc(var(--w) * 3)); }
+
+/* A B X Y: A is the biggest, nearest the thumb, and the only pink one */
+.face {
+	grid-area: face;
+	position: relative;
+	width: calc(var(--u) * 184);
+	height: calc(var(--u) * 188);
+}
+
+.face button {
+	border-radius: 50%;
+	box-shadow: 0 calc(var(--u) * 4) 0 var(--key-lip);
+	transform: translate(-50%, -50%);
+}
+
+.face .b-y { left: calc(var(--u) * 92); top: calc(var(--u) * 28); width: calc(var(--v) * 52); height: calc(var(--v) * 52); }
+.face .b-x { left: calc(var(--u) * 32); top: calc(var(--u) * 90); width: calc(var(--v) * 60); height: calc(var(--v) * 60); }
+.face .b-b { left: calc(var(--u) * 152); top: calc(var(--u) * 90); width: calc(var(--v) * 60); height: calc(var(--v) * 60); }
+.face .b-a { left: calc(var(--u) * 92); top: calc(var(--u) * 148); width: calc(var(--v) * 68); height: calc(var(--v) * 68); font-size: calc(var(--v) * 20); color: var(--ink); background: var(--pink); box-shadow: 0 calc(var(--u) * 4) 0 var(--pink-lip); }
+
+.face button.is-down {
+	transform: translate(-50%, calc(-50% + var(--u) * 3));
+	box-shadow: 0 calc(var(--u) * 1) 0 var(--key-lip);
+	background: var(--key-down);
+}
+
+.face .b-a.is-down {
+	box-shadow: 0 calc(var(--u) * 1) 0 var(--pink-lip);
+	background: #ff8cbc;
+}
+
+/* MIX and START */
+.pills {
+	grid-area: pills;
+	justify-self: center;
+	display: flex;
+	gap: calc(var(--u) * 20);
+}
+
+.pills button {
+	position: relative;
+	min-width: calc(var(--v) * 84);
+	height: calc(var(--v) * 32);
+	padding: 0 calc(var(--v) * 16);
+	border-radius: calc(var(--v) * 16);
+	font-size: calc(var(--v) * 11);
+	letter-spacing: 0.08em;
+	box-shadow: 0 calc(var(--u) * 3) 0 var(--key-lip);
+}
+
+.pills button.is-down {
+	transform: translateY(calc(var(--u) * 2));
+	box-shadow: 0 calc(var(--u) * 1) 0 var(--key-lip);
+	background: var(--key-down);
+}
+
+/* wide screens (a phone on its side): d-pad left, screen in the middle, buttons right */
+html.touch.wide .rin {
+	--col: clamp(148px, 20.5vw, 196px);
+	grid-template-columns: var(--col) minmax(0, 1fr) var(--col);
+	grid-template-rows: minmax(0, 1fr) auto;
+	grid-template-areas: "dpad stage face" "dpad pills face";
+}
+
+html.touch.wide .stage {
+	grid-area: stage;
+	justify-content: center;
+	padding: 8px 0 0;
+}
+
+html.touch.wide .brand {
+	display: none;
+}
+
+html.touch.wide .deck {
+	display: contents;
+}
+
+html.touch.wide .dpad, html.touch.wide .face {
+	justify-self: center;
+	align-self: center;
+}
+
+html.touch.wide .pills {
+	padding: 8px 0 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.deck button, .dpad button::after {
+		transition: none;
+	}
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -96,29 +470,454 @@ body {
 <style>body{background:#0e0a16}</style>
 	</head>
 	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
+		<div class="rin" id="rin">
+			<div class="stage" id="stage">
+				<div class="bezel" id="bezel">
+					<canvas id="canvas">
+						Your browser does not support the canvas tag.
+					</canvas>
 
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
+					<noscript>
+						Your browser does not support JavaScript.
+					</noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--false" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+					<div id="status">
+						<img id="status-splash" class="show-image--true fullsize--true use-filter--false" src="index.png" alt="">
+						<div id="status-load">
+							<progress id="status-progress" aria-label="Loading RIN"></progress>
+							<span id="status-text" aria-hidden="true">LOADING</span>
+						</div>
+						<div id="status-notice"></div>
+					</div>
+				</div>
+				<div class="brand" id="brand" aria-hidden="true">
+					<span class="brand-led"></span>
+					<span class="brand-name">RIN</span>
+					<span class="brand-maker">OFF/AXIS CREATIVE</span>
+				</div>
+			</div>
+
+			<div class="deck" id="deck">
+				<div class="dpad" id="dpad" role="group" aria-label="Direction pad">
+					<button type="button" tabindex="-1" class="d-up" data-key="ArrowUp" aria-label="Up"></button>
+					<button type="button" tabindex="-1" class="d-left" data-key="ArrowLeft" aria-label="Left"></button>
+					<button type="button" tabindex="-1" class="d-right" data-key="ArrowRight" aria-label="Right"></button>
+					<button type="button" tabindex="-1" class="d-down" data-key="ArrowDown" aria-label="Down"></button>
+				</div>
+				<div class="face" id="face" role="group" aria-label="Action buttons">
+					<button type="button" tabindex="-1" class="b-y" data-key="KeyL" aria-label="Y: photo">Y</button>
+					<button type="button" tabindex="-1" class="b-x" data-key="KeyJ" aria-label="X: pulse">X</button>
+					<button type="button" tabindex="-1" class="b-b" data-key="KeyK" aria-label="B: dash, or back in menus">B</button>
+					<button type="button" tabindex="-1" class="b-a" data-key="Space" aria-label="A: jump, or OK in menus">A</button>
+				</div>
+				<div class="pills" id="pills">
+					<button type="button" tabindex="-1" data-key="KeyU" aria-label="MIX: drop the mix">MIX</button>
+					<button type="button" tabindex="-1" data-key="Escape" aria-label="START: pause">START</button>
+				</div>
+			</div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27229116,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27196796,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+const RIN_TOUCH = window.RIN_TOUCH === true;
+if (RIN_TOUCH) {
+	// the page sizes the screen itself; the game adopts whatever size the canvas has
+	GODOT_CONFIG.canvasResizePolicy = 0;
+}
+
+/* ---- sound: remember the game's audio context so real taps can wake it ---- */
+const rinAudio = [];
+(function () {
+	const Native = window.AudioContext || window.webkitAudioContext;
+	if (!Native) {
+		return;
+	}
+	function Wrapped(...args) {
+		const ctx = new Native(...args);
+		rinAudio.push(ctx);
+		return ctx;
+	}
+	Wrapped.prototype = Native.prototype;
+	Object.setPrototypeOf(Wrapped, Native);
+	window.AudioContext = Wrapped;
+	if (window.webkitAudioContext) {
+		window.webkitAudioContext = Wrapped;
+	}
+}());
+
+function rinWakeAudio() {
+	rinAudio.forEach((ctx) => {
+		if (ctx.state !== 'running' && ctx.state !== 'closed') {
+			ctx.resume().catch(() => {});
+		}
+	});
+}
+['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((type) => {
+	window.addEventListener(type, rinWakeAudio, { capture: true, passive: true });
+});
+
+/* ---- keys: the handheld's buttons press ordinary keyboard keys on the game ---- */
+const rinCanvas = document.getElementById('canvas');
+const RIN_KEYS = {
+	ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight', ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown',
+	Space: ' ', KeyJ: 'j', KeyK: 'k', KeyL: 'l', KeyU: 'u', Escape: 'Escape', F8: 'F8',
+};
+let rinStarted = false;
+
+function rinSend(type, code) {
+	if (!rinStarted) {
+		return;
+	}
+	rinCanvas.dispatchEvent(new KeyboardEvent(type, {
+		code: code, key: RIN_KEYS[code], bubbles: true, cancelable: true,
+	}));
+}
+
+const rinDeck = (function () {
+	const root = document.getElementById('rin');
+	const stage = document.getElementById('stage');
+	const bezel = document.getElementById('bezel');
+	const brand = document.getElementById('brand');
+	const deck = document.getElementById('deck');
+	const dpadEl = document.getElementById('dpad');
+	const faceEl = document.getElementById('face');
+	const buttons = {};
+	deck.querySelectorAll('[data-key]').forEach((el) => {
+		buttons[el.dataset.key] = el;
+	});
+
+	const held = new Map();      // key code -> how many fingers hold it
+	const pointers = new Map();  // pointer id -> { zone, keys:Set }
+	let zones = null;
+	let lastPress = 0;
+
+	function press(code) {
+		const n = held.get(code) || 0;
+		held.set(code, n + 1);
+		if (n === 0) {
+			buttons[code].classList.add('is-down');
+			rinSend('keydown', code);
+		}
+	}
+
+	function release(code) {
+		const n = held.get(code) || 0;
+		if (n <= 1) {
+			held.delete(code);
+			if (n === 1) {
+				buttons[code].classList.remove('is-down');
+				rinSend('keyup', code);
+			}
+		} else {
+			held.set(code, n - 1);
+		}
+	}
+
+	function setKeys(p, next) {
+		p.keys.forEach((code) => {
+			if (!next.has(code)) {
+				release(code);
+			}
+		});
+		next.forEach((code) => {
+			if (!p.keys.has(code)) {
+				press(code);
+			}
+		});
+		p.keys = next;
+	}
+
+	function releaseAll() {
+		pointers.forEach((p) => setKeys(p, new Set()));
+		pointers.clear();
+	}
+
+	// d-pad: eight directions from the angle; left and right get the wider slices
+	function dpadKeys(x, y) {
+		const z = zones.dpad;
+		const dx = x - z.x;
+		const dy = y - z.y;
+		const d = Math.hypot(dx, dy);
+		const out = new Set();
+		if (d < z.r * 0.14) {
+			return out;
+		}
+		if (Math.abs(dx) > d * 0.34) {
+			out.add(dx < 0 ? 'ArrowLeft' : 'ArrowRight');
+		}
+		if (Math.abs(dy) > d * 0.56) {
+			out.add(dy < 0 ? 'ArrowUp' : 'ArrowDown');
+		}
+		return out;
+	}
+
+	// A B X Y: the nearest button, with room for a miss. A thumb that slides from one
+	// button toward the next keeps the first held until it has clearly left it, so
+	// rocking between two buttons can hold both (jump held, then pulse).
+	function faceKeys(x, y, prev) {
+		const out = new Set();
+		let best = null;
+		let bestD = Infinity;
+		zones.face.forEach((b) => {
+			const d = Math.hypot(x - b.x, y - b.y);
+			if (d < bestD) {
+				bestD = d;
+				best = b;
+			}
+			if (prev.has(b.code) && d <= b.r * 1.75) {
+				out.add(b.code);
+			}
+		});
+		if (best && bestD <= best.r + zones.slop) {
+			out.add(best.code);
+		}
+		return out;
+	}
+
+	function keysFor(p, x, y) {
+		if (p.zone === 'dpad') {
+			return dpadKeys(x, y);
+		}
+		if (p.zone === 'face') {
+			return faceKeys(x, y, p.keys);
+		}
+		return new Set([p.zone]);   // a pill: held until the finger lifts
+	}
+
+	function zoneAt(x, y) {
+		for (const pill of zones.pills) {
+			if (x >= pill.l && x <= pill.r && y >= pill.t && y <= pill.b) {
+				return pill.code;
+			}
+		}
+		const inBox = (b) => x >= b.l && x <= b.r && y >= b.t && y <= b.b;
+		const inD = inBox(zones.dpadBox);
+		const inF = inBox(zones.faceBox);
+		if (inD && inF) {
+			return Math.hypot(x - zones.dpad.x, y - zones.dpad.y) < Math.hypot(x - zones.faceMid.x, y - zones.faceMid.y) ? 'dpad' : 'face';
+		}
+		return inD ? 'dpad' : (inF ? 'face' : null);
+	}
+
+	function measure() {
+		const s = parseFloat(document.documentElement.style.getPropertyValue('--s')) || 1;
+		const grow = (r, by) => ({ l: r.left - by, r: r.right + by, t: r.top - by, b: r.bottom + by });
+		const d = dpadEl.getBoundingClientRect();
+		const f = faceEl.getBoundingClientRect();
+		const face = [];
+		faceEl.querySelectorAll('[data-key]').forEach((el) => {
+			const r = el.getBoundingClientRect();
+			face.push({ code: el.dataset.key, x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 });
+		});
+		const pills = [];
+		document.querySelectorAll('#pills [data-key]').forEach((el) => {
+			const r = el.getBoundingClientRect();
+			const padY = Math.max(6, (44 - r.height) / 2);
+			pills.push({ code: el.dataset.key, l: r.left - 8, r: r.right + 8, t: r.top - padY, b: r.bottom + padY });
+		});
+		zones = {
+			slop: 14 * s,
+			dpad: { x: d.left + d.width / 2, y: d.top + d.height / 2, r: d.width / 2 },
+			dpadBox: grow(d, 24 * s),
+			face: face,
+			faceBox: grow(f, 20 * s),
+			faceMid: { x: f.left + f.width / 2, y: f.top + f.height / 2 },
+			pills: pills,
+		};
+	}
+
+	// the screen: as big as its space allows, always 16:9, drawn at a whole multiple
+	// of the game's 320x180 so every game pixel comes out the same size
+	function layout() {
+		const vw = window.innerWidth;
+		const vh = window.innerHeight;
+		const wide = vw / vh > 1.45;
+		document.documentElement.classList.toggle('wide', wide);
+
+		const cell = stage.getBoundingClientRect();
+		const cs = getComputedStyle(stage);
+		const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+		const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+		const frame = 18;   // the bezel: 8 padding + 1 border, both sides
+		let w = cell.width - padX - frame;
+		if (wide) {
+			w = Math.min(w, (cell.height - padY - frame) * 16 / 9);
+		} else {
+			w = Math.min(w, vh * 0.46 * 16 / 9);   // leave the lower half for the thumbs
+		}
+		w = Math.max(160, Math.floor(w));
+		// if a whole multiple of 320 real pixels nearly fills the space, use exactly that
+		// (perfectly sharp); otherwise fill the space and scale down smoothly from the next multiple
+		const dpr = window.devicePixelRatio || 1;
+		const whole = Math.floor(w * dpr / 320);
+		let k;
+		let crisp = false;
+		if (whole >= 1 && whole * 320 / dpr >= w * 0.94) {
+			k = whole;
+			w = k * 320 / dpr;
+			crisp = true;
+		} else {
+			k = Math.ceil(w * dpr / 320);
+		}
+		k = Math.min(6, Math.max(2, k));
+		const h = w * 9 / 16;
+		bezel.style.width = w + 'px';
+		rinCanvas.style.width = w + 'px';
+		rinCanvas.style.height = h + 'px';
+		if (rinCanvas.width !== 320 * k || rinCanvas.height !== 180 * k) {
+			rinCanvas.width = 320 * k;
+			rinCanvas.height = 180 * k;
+		}
+		rinCanvas.classList.toggle('crisp', crisp && k === whole);
+
+		// the buttons: one size knob for the whole deck
+		let s;
+		if (wide) {
+			const colW = Math.min(196, Math.max(148, vw * 0.205));   // same sum as --col in the style sheet
+			s = Math.min((colW - 12) / 188, (root.clientHeight - 24) / 196);
+		} else {
+			const box = deck.getBoundingClientRect();
+			s = Math.min(box.width / 360, box.height / 262);
+		}
+		s = Math.min(1.25, Math.max(0.7, s));
+		// on a short, wide phone the buttons move closer together before they get smaller
+		const b = wide ? Math.max(s, 0.86) : s;
+		const d = wide ? Math.max(s, 0.82) : s;
+		document.documentElement.style.setProperty('--s', s.toFixed(3));
+		document.documentElement.style.setProperty('--b', b.toFixed(3));
+		document.documentElement.style.setProperty('--d', d.toFixed(3));
+		measure();
+	}
+
+	let queued = false;
+	function queueLayout() {
+		if (queued) {
+			return;
+		}
+		queued = true;
+		requestAnimationFrame(() => {
+			queued = false;
+			layout();
+		});
+	}
+
+	function onDown(e) {
+		if (!zones || e.target === rinCanvas || (e.pointerType === 'mouse' && e.button !== 0)) {
+			return;
+		}
+		if (e.cancelable) {
+			e.preventDefault();
+		}
+		const zone = zoneAt(e.clientX, e.clientY);
+		if (!zone) {
+			return;
+		}
+		lastPress = performance.now();
+		const p = { zone: zone, keys: new Set() };
+		pointers.set(e.pointerId, p);
+		setKeys(p, keysFor(p, e.clientX, e.clientY));
+	}
+
+	function onMove(e) {
+		const p = pointers.get(e.pointerId);
+		if (p && p.zone !== 'KeyU' && p.zone !== 'Escape') {
+			setKeys(p, keysFor(p, e.clientX, e.clientY));
+		}
+	}
+
+	function onUp(e) {
+		const p = pointers.get(e.pointerId);
+		if (p) {
+			setKeys(p, new Set());
+			pointers.delete(e.pointerId);
+			lastPress = performance.now();
+			if (document.activeElement !== rinCanvas) {
+				rinCanvas.focus({ preventScroll: true });
+			}
+		}
+	}
+
+	// a button reached another way (a screen reader's double tap): one short press
+	function onClick(e) {
+		const el = e.target.closest ? e.target.closest('[data-key]') : null;
+		if (!el || performance.now() - lastPress < 700) {
+			return;
+		}
+		const code = el.dataset.key;
+		press(code);
+		setTimeout(() => release(code), 90);
+	}
+
+	function start() {
+		layout();
+		root.addEventListener('pointerdown', onDown, { passive: false });
+		window.addEventListener('pointermove', onMove, { passive: true });
+		window.addEventListener('pointerup', onUp, { passive: true });
+		window.addEventListener('pointercancel', onUp, { passive: true });
+		deck.addEventListener('click', onClick);
+
+		// no scrolling, zooming, text selection or long-press menus on the handheld
+		const stop = (e) => {
+			if (e.cancelable && e.target !== rinCanvas) {
+				e.preventDefault();
+			}
+		};
+		['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu', 'selectstart'].forEach((type) => {
+			document.addEventListener(type, stop, { passive: false });
+		});
+
+		window.addEventListener('resize', queueLayout);
+		window.addEventListener('orientationchange', queueLayout);
+		if (window.visualViewport) {
+			window.visualViewport.addEventListener('resize', queueLayout);
+		}
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(queueLayout);
+		}
+	}
+
+	return { start: start, releaseAll: releaseAll, layout: queueLayout };
+}());
+
+if (RIN_TOUCH) {
+	rinDeck.start();
+}
+
+/* ---- leaving the page (another tab, another app, a call): let go of every button,
+        pause the sector, and stop the sound until the player comes back ---- */
+(function () {
+	let f8Timer = 0;
+	function away() {
+		rinDeck.releaseAll();
+		rinSend('keydown', 'F8');
+		clearTimeout(f8Timer);
+		f8Timer = setTimeout(() => rinSend('keyup', 'F8'), 150);
+	}
+	window.addEventListener('blur', away);
+	window.addEventListener('pagehide', away);
+	document.addEventListener('visibilitychange', () => {
+		if (document.hidden) {
+			away();
+			rinAudio.forEach((ctx) => {
+				if (ctx.state === 'running') {
+					ctx.suspend().catch(() => {});
+				}
+			});
+		} else {
+			rinWakeAudio();
+		}
+	});
+}());
+
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
+	const statusLoad = document.getElementById('status-load');
 	const statusProgress = document.getElementById('status-progress');
+	const statusText = document.getElementById('status-text');
 	const statusNotice = document.getElementById('status-notice');
 
 	let initializing = true;
@@ -134,7 +933,7 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusLoad.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -205,13 +1004,19 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					statusText.textContent = 'LOADING ' + Math.min(100, Math.floor(current / total * 100)) + '%';
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
+					statusText.textContent = 'LOADING';
 				}
 			},
 		}).then(() => {
+			rinStarted = true;
 			setStatusMode('hidden');
+			if (RIN_TOUCH) {
+				rinDeck.layout();
+			}
 		}, displayFailureNotice);
 	}
 }());
