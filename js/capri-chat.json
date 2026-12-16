@@ -1,0 +1,49 @@
+{
+  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
+
+  "hello": {
+    "default": { "pose": "bye", "title": "HI, I'M CAPRI.", "text": "Kevin's mascot. Welcome to OFF/AXIS." },
+    "work": { "pose": "present", "title": "HI, I'M CAPRI.", "text": "You found the archive. Four case studies, zero filler." },
+    "resume": { "pose": "salute", "title": "HI, I'M CAPRI.", "text": "Straight to the resume? Efficient. I respect it." },
+    "contact": { "pose": "oncall", "title": "HI, I'M CAPRI.", "text": "Here to say hi to Kevin? Good call. The form goes right to him." },
+    "bubble-keyboard": { "pose": "point", "title": "HI, I'M CAPRI.", "text": "Ever fat-fingered a watch reply? This one's for you." },
+    "campusconnect": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Navigation you can play. Yes, it's pinball. Yes, on purpose." },
+    "lifeline": { "pose": "search", "title": "HI, I'M CAPRI.", "text": "Relax, it's speculative. Nobody is scoring your commute. Yet." },
+    "mw4-menu": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Fixing a game lobby. Kevin had opinions, clearly." }
+  },
+
+  "peeks": {
+    "end": {
+      "home": { "pose": "point", "text": "Bottom of the page already? The station sign down there goes somewhere.", "links": [ { "label": "SEE THE WORK", "href": "/work" } ] },
+      "work": { "pose": "present", "text": "Can't pick? Start with the pinball one. I'm not biased.", "links": [ { "label": "CAMPUSCONNECT", "href": "/campusconnect" } ] },
+      "resume": { "pose": "search", "text": "Want it for later? Same thing, as a PDF.", "links": [ { "label": "DOWNLOAD PDF", "href": "/Kevin-Cornejo-Resume.pdf", "download": true } ] },
+      "bubble-keyboard": { "pose": "thumbs-up", "text": "You read the whole thing. Next one's a pinball campus app.", "links": [ { "label": "NEXT: CAMPUSCONNECT", "href": "/campusconnect" } ] },
+      "campusconnect": { "pose": "thumbs-up", "text": "Made it to the end. Next up, the creepy one.", "links": [ { "label": "NEXT: LIFELINE", "href": "/lifeline" } ] },
+      "lifeline": { "pose": "thumbs-up", "text": "Still compliant? Good. Next one is a game lobby.", "links": [ { "label": "NEXT: MENU ZERO", "href": "/mw4-menu" } ] },
+      "mw4-menu": { "pose": "thumbs-up", "text": "That's all four. Want to tell Kevin which one won?", "links": [ { "label": "MESSAGE KEVIN", "href": "/contact" } ] }
+    }
+  },
+
+  "panel": {
+    "title": "ASK CAPRI",
+    "note": "Pre-written answers. Nothing you click is sent anywhere.",
+    "open": {
+      "default": "Hey. Ask me anything. Well, anything on this list."
+    },
+    "thinking": "...",
+    "chips": 3,
+    "handoff": {
+      "label": "MESSAGE KEVIN",
+      "text": "Handing you to the human. The form goes straight to Kevin.",
+      "pose": "oncall",
+      "href": "/contact"
+    },
+    "done": "That's all my material for now. Kevin's still writing me new bits."
+  },
+
+  "questions": [
+    {"id": "who", "q": "Who are you?", "pose": "salute", "a": "CAPRI. Cybernetic Assistant for Portable Research & Intel. I'm the OFF/AXIS mascot, and I float. Professionally.", "pages": ["*"]},
+    {"id": "hint", "q": "Give me a hint.", "repeat": true, "pose": "search", "pages": ["*"], "a": "Hints? Me? Okay, one. Maybe.", "hints": {"cat": "Someone on this block purrs. That's all I'm saying.", "rat": "Pizza is a love language. Even underground.", "cart": "Something out there smells amazing. Follow your nose.", "map": "Not every sign is just a sign."}, "allFound": "You found everything I'm allowed to talk about. Kevin says there's always one more. I'm not saying he's right. I'm not saying he's wrong.", "max": 2, "noMore": ["Two hints per visit. A girl's got to keep some secrets.", "Nope. I've said too much already. Kevin's watching.", "You've had your hints. The rest you earn."]},
+    {"id": "joke", "q": "Tell me a joke.", "repeat": true, "pose": "celebrate", "a": ["Why did the designer break up with the grid? She felt boxed in.", "I'd tell you a UDP joke, but you might not get it.", "A UX designer walks into a bar. Then a second one walks in, because the first door wasn't clearly labeled.", "How many designers does it take to change a light bulb? Does it have to be a light bulb?"], "pages": ["*"]}
+  ]
+}
