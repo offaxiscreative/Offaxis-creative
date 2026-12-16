@@ -36,11 +36,6 @@
   });
 
   // accept stray spaces and capitals in the email
-  // "ask CAPRI" can link here with a subject ready (/contact?subject=...)
-  const subject = form.querySelector("#subject");
-  const preset = new URLSearchParams(location.search).get("subject");
-  if (subject && preset && !subject.value) subject.value = preset.slice(0, 120);
-
   const email = form.querySelector("#email");
   email.addEventListener("blur", () => { email.value = email.value.trim().toLowerCase(); });
 

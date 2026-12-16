@@ -7,9 +7,6 @@
    - a quick loading screen between pages
    - sits on the fire escape in rain or snow (scenes.js + eggs.js)
    - rarely glitches a headline into "CAPRI WAS HERE."
-   - hello on the first page of a visit, in words that fit the page
-   - "ask CAPRI": the corner button opens a scripted helper (js/capri-chat.json) that ends at the contact form
-   - one peek per page: reaching the end of a page, scrolling very fast, or sitting idle
    - changes the tab title and icon when you leave the tab
    - says hi in the developer console */
 (function(){
@@ -128,125 +125,26 @@
   }catch(e){}
 
 
-  // ---- her script: page lines, peeks and the "ask CAPRI" questions live in js/capri-chat.json,
-  // so the words can change without touching this file. If it fails to load she still says hi.
-  var PAGE=location.pathname.split('/').pop().replace(/\.html$/,'')||'home'; if(PAGE==='index') PAGE='home';
-  var SCRIPT={hello:{'default':{pose:'bye',title:'HI, I\'M CAPRI.',text:'Kevin\'s mascot. Welcome to OFF/AXIS.'}},peeks:{end:{}},panel:null,questions:[]};
-  var scriptUrl=me?new URL('capri-chat.json'+new URL(me).search,me).href:'js/capri-chat.json';
-  var ready=(window.fetch?fetch(scriptUrl).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j) SCRIPT=j; }):Promise.resolve()).catch(function(){});
-  function ss(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){ return null; } }
-  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
-  function linkEl(l,cls){ var a=el('a',cls||'capri-link',l.label); a.href=l.href; if(l.download) a.setAttribute('download',''); return a; }
-
+  // ---- hello: on the first page of a visit she glitches in at the bottom left and says hi.
+  // she stays about 9s (longer while you hover or tab onto her), click her to send her off.
+  // after she leaves, a small CAPRI button stays in the corner so anyone can call her back.
   if(!document.body.classList.contains('capri-404')){
-    // ---- the corner button: calls her back and opens "ask CAPRI" ----
-    var call=el('button','capri-call'); call.type='button'; call.setAttribute('aria-label','Ask CAPRI'); call.setAttribute('aria-expanded','false'); call.setAttribute('aria-controls','capri-chat');
-    call.appendChild(pose('tab-icon','','')); var tip=el('span','capri-call-tip','ASK CAPRI'); tip.setAttribute('aria-hidden','true'); call.appendChild(tip);
-    document.body.appendChild(call);
-
-    // ---- speech bubble: hello, plus the one-off peeks (end of page, speed reading, idle) ----
-    var hi=null, hiT=null, panelOpen=false, peeked=false;
-    var hideHi=function(){ if(!hi) return; var b=hi; hi=null; clearTimeout(hiT); b.classList.add('out'); setTimeout(function(){ b.remove(); },reduce?0:320); if(!panelOpen) call.classList.add('on'); };
+    try{ var seenHi=sessionStorage.getItem('oa-capri-hi'); }catch(e){ seenHi=null; }
+    if(location.hash==='#hi') seenHi=null;   // #hi replays the hello (for testing)
+    var call=document.createElement('button'); call.type='button'; call.className='capri-call'; call.setAttribute('aria-label','Say hi to CAPRI');
+    call.appendChild(pose('tab-icon','','')); document.body.appendChild(call);
+    var hi=null, hiT=null;
+    var hideHi=function(){ if(!hi) return; var el=hi; hi=null; clearTimeout(hiT); el.classList.add('out'); setTimeout(function(){ el.remove(); },reduce?0:320); call.classList.add('on'); };
     var arm=function(ms){ clearTimeout(hiT); hiT=setTimeout(hideHi,ms); };
-    var say=function(line,ms){ if(!line||panelOpen) return; if(hi){ hi.remove(); hi=null; } call.classList.remove('on');
-      hi=el('div','capri-hi'); hi.setAttribute('role','status'); hi.title='Click to dismiss';
-      hi.appendChild(pose(line.pose||'bye','',''));
-      var tx=el('div','capri-say'); if(line.title) tx.appendChild(el('b',null,line.title)); tx.appendChild(el('span',null,line.text));
-      if(line.ask||line.links){ var act=el('span','capri-acts');
-        (line.links||[]).forEach(function(l){ act.appendChild(linkEl(l)); });
-        if(line.ask&&SCRIPT.panel){ var ask=el('button','capri-link','ASK CAPRI'); ask.type='button'; ask.addEventListener('click',function(e){ e.stopPropagation(); openChat(); }); act.appendChild(ask); }
-        tx.appendChild(act); }
-      hi.appendChild(tx);
-      hi.addEventListener('click',function(e){ if(!e.target.closest('a,button')) hideHi(); });
+    var showHi=function(again){ if(hi) return; call.classList.remove('on');
+      hi=document.createElement('div'); hi.className='capri-hi'; hi.setAttribute('role','status'); hi.title='Click to dismiss';
+      hi.appendChild(pose(again?'point':'bye','',''));
+      var tx=document.createElement('p'); tx.innerHTML=again?'<b>BACK AGAIN!</b>I\'m CAPRI, Kevin\'s agentic AI. Look around, there are secrets in the dots.':'<b>HI, I\'M CAPRI.</b>Kevin\'s agentic AI. Welcome to OFF/AXIS.'; hi.appendChild(tx);
+      hi.addEventListener('click',hideHi);
       hi.addEventListener('mouseenter',function(){ clearTimeout(hiT); }); hi.addEventListener('mouseleave',function(){ arm(3000); });
-      hi.addEventListener('focusin',function(){ clearTimeout(hiT); }); hi.addEventListener('focusout',function(){ arm(3000); });
-      document.body.appendChild(hi); glitch(hi.firstChild); arm(ms||9000); };
-    // a peek happens at most once per page, and each kind only once per visit (per page for "end")
-    var peek=function(kind,line,key){ if(!line||peeked||hi||panelOpen||ss(key)) return; peeked=true; ss(key,'1'); say(line,8000); };
-
-    // ---- hello: first page of a visit, in words that fit the page. #hi replays it ----
-    var seenHi=location.hash==='#hi'?null:ss('oa-capri-hi');
-    if(!seenHi){ ss('oa-capri-hi','1');
-      var go=function(){ var h=SCRIPT.hello||{}, line=h[PAGE]||h['default']; if(line){ line=Object.assign({},line); if(SCRIPT.panel) line.ask=true; } say(line,9000); };
-      Promise.race([ready,new Promise(function(r){ setTimeout(r,1500); })]).then(function(){ setTimeout(go,300); });
-    } else call.classList.add('on');
-
-    // ---- reacting while you read ----
-    ready.then(function(){
-      var P=SCRIPT.peeks||{}, end=P.end&&P.end[PAGE], foot=document.querySelector('footer');
-      // reached the end of the page (only after actually scrolling, so short pages stay quiet)
-      if(end&&foot&&'IntersectionObserver' in window){
-        var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting&&scrollY>innerHeight*.6){ io.disconnect(); peek('end',end,'oa-capri-end-'+PAGE); } });
-        io.observe(foot);
-      }
-      // scrolling really fast through a long page
-      if(P.fast&&document.documentElement.scrollHeight>innerHeight*3){
-        var lastY=scrollY, lastT=performance.now(), fastHits=0, flick=0;   // only wheel or finger scrolling counts, not the End key or a jump link
-        addEventListener('wheel',function(){ flick=performance.now(); },{passive:true}); addEventListener('touchmove',function(){ flick=performance.now(); },{passive:true});
-        var onScroll=function(){ var t=performance.now(), dt=t-lastT; if(dt<120) return; if(t-flick>250){ fastHits=0; lastY=scrollY; lastT=t; return; }
-          var v=Math.abs(scrollY-lastY)/dt*1000; lastY=scrollY; lastT=t;
-          fastHits=v>5000?fastHits+1:0;
-          if(fastHits>=3){ removeEventListener('scroll',onScroll); peek('fast',P.fast,'oa-capri-fast'); } };
-        addEventListener('scroll',onScroll,{passive:true});
-      }
-      // nobody has touched anything for a while
-      if(P.idle){ var idleT, idleMs=(P.idle.after||75)*1000;
-        var nudge=function(){ clearTimeout(idleT); idleT=setTimeout(function(){ if(!document.hidden) peek('idle',P.idle,'oa-capri-idle'); },idleMs); };
-        ['pointerdown','keydown','scroll','touchstart'].forEach(function(t){ addEventListener(t,nudge,{passive:true}); }); nudge(); }
-    });
-
-    // ---- ask CAPRI: a scripted helper. Pre-written answers only, nothing is sent anywhere ----
-    var box=null, log, chips, face, asked={};
-    var mine=function(q){ var p=q.pages||['*']; return p.indexOf('*')>-1||p.indexOf(PAGE)>-1; };
-    var line=function(who,text,links){ var m=el('div','capri-msg '+who); m.appendChild(el('p',null,text));
-      if(links&&links.length){ var a=el('span','capri-acts'); links.forEach(function(l){ a.appendChild(linkEl(l)); }); m.appendChild(a); }
-      log.appendChild(m); log.scrollTop=log.scrollHeight; return m; };
-    var setFace=function(name){ var want=IMG+'capri-'+name+'.png'; if(face.src!==want){ face.src=want; glitch(face); } };
-    var drawChips=function(focus){ chips.innerHTML='';
-      var qs=SCRIPT.questions.filter(function(q){ return !asked[q.id]&&mine(q); });
-      qs.sort(function(a,b){ var rank=function(q){ return (q.pin?2:0)+((q.pages||[]).indexOf(PAGE)>-1?1:0); }; return rank(b)-rank(a); });   // pinned questions ("pin": true) first, then this page's
-      qs.slice(0,4).forEach(function(q){ var b=el('button','capri-chip',q.q); b.type='button'; b.addEventListener('click',function(){ ask(q); }); chips.appendChild(b); });
-      var H=SCRIPT.panel.handoff; if(H){ var h=el('button','capri-chip hand',H.label); h.type='button'; h.addEventListener('click',handoff); chips.appendChild(h); }
-      if(!qs.length&&SCRIPT.panel.done&&!asked._done){ asked._done=1; line('capri',SCRIPT.panel.done); }
-      if(focus&&chips.firstChild) chips.firstChild.focus({preventScroll:true}); };
-    var think=function(then){ chips.setAttribute('aria-busy','true'); [].forEach.call(chips.children,function(b){ b.disabled=true; });
-      var dots=line('capri thinking',SCRIPT.panel.thinking||'...'); dots.setAttribute('aria-hidden','true');
-      setTimeout(function(){ dots.remove(); chips.removeAttribute('aria-busy'); then(); },reduce?60:360); };   // under 400ms: feels quick, still reads as a reply
-    var hinted={};
-    var hintFor=function(q){   // an easter egg hint, only for achievements this browser hasn't found yet (eggs.js keeps them)
-      var got={}; try{ got=JSON.parse(localStorage.getItem('oa-achievements')||'{}'); }catch(e){}
-      var open=Object.keys(q.hints).filter(function(k){ return !got[k]; }); if(!open.length) return q.allFound||q.a;
-      var fresh=open.filter(function(k){ return !hinted[k]; }); if(!fresh.length){ hinted={}; fresh=open; }
-      var k=fresh[Math.floor(Math.random()*fresh.length)]; hinted[k]=1; return q.hints[k]; };
-    var ask=function(q){ if(!q.repeat) asked[q.id]=1; line('you',q.q);
-      var ans=q.hints?hintFor(q):Array.isArray(q.a)?q.a[Math.floor(Math.random()*q.a.length)]:q.a;   // hints, or a list of answers she picks from
-      think(function(){ setFace(q.pose||'point'); line('capri',ans,q.links); drawChips(true); });
-      var tot=(+ss('oa-capri-asked')||0)+1; ss('oa-capri-asked',tot);
-      if(tot>=3&&window.OAunlock) setTimeout(function(){ OAunlock('chat'); },700); };
-    var handoff=function(){ var H=SCRIPT.panel.handoff; line('you',H.label);
-      think(function(){ setFace(H.pose||'oncall');
-        if(PAGE==='contact'){ line('capri',H.text); closeChat(true); var f=document.getElementById('name'); if(f) f.focus(); }
-        else { line('capri',H.text,[{label:'OPEN THE FORM',href:H.href||'/contact'}]); drawChips(false); log.lastChild.querySelector('a').focus(); } }); };
-    var build=function(){ var P=SCRIPT.panel;
-      box=el('div','capri-chat'); box.id='capri-chat'; box.setAttribute('role','dialog'); box.setAttribute('aria-labelledby','capri-chat-title'); box.hidden=true;
-      var head=el('div','capri-chat-head'); face=pose('point','capri-chat-face',''); head.appendChild(face);
-      var hd=el('div'); var t=el('b',null,P.title||'ASK CAPRI'); t.id='capri-chat-title'; hd.appendChild(t); if(P.note) hd.appendChild(el('small',null,P.note)); head.appendChild(hd);
-      var x=el('button','capri-chat-x'); x.type='button'; x.setAttribute('aria-label','Close CAPRI'); x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
-      x.addEventListener('click',function(){ closeChat(); }); head.appendChild(x);
-      log=el('div','capri-chat-log'); log.setAttribute('aria-live','polite'); log.tabIndex=0; log.setAttribute('aria-label','Conversation');
-      chips=el('div','capri-chat-chips'); chips.setAttribute('role','group'); chips.setAttribute('aria-label','Questions for CAPRI');
-      box.appendChild(head); box.appendChild(log); box.appendChild(chips); document.body.appendChild(box);
-      box.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); closeChat(); } });
-      var O=P.open||{}; line('capri',O[PAGE]||O['default']||'Ask me something.'); drawChips(false); };
-    var openChat=function(){ ready.then(function(){ if(!SCRIPT.panel||!SCRIPT.questions.length) return say({pose:'point',title:'BACK AGAIN!',text:'Look around, there are secrets in the dots.'});
-      if(!box) build(); if(panelOpen) return; panelOpen=true; if(hi){ var b=hi; hi=null; clearTimeout(hiT); b.remove(); }
-      box.hidden=false; call.classList.remove('on'); call.setAttribute('aria-expanded','true');
-      box.classList.remove('out'); void box.offsetWidth; box.classList.add('on'); glitch(face);
-      (chips.firstChild||box.querySelector('.capri-chat-x')).focus({preventScroll:true}); }); };
-    var closeChat=function(quiet){ if(!panelOpen) return; panelOpen=false; box.classList.remove('on'); box.classList.add('out'); call.setAttribute('aria-expanded','false'); call.classList.add('on');
-      setTimeout(function(){ if(!panelOpen) box.hidden=true; },reduce?0:200); if(!quiet) call.focus({preventScroll:true}); };
-    call.addEventListener('click',function(){ panelOpen?closeChat():openChat(); });
-    // clicking anywhere else on the page closes the panel, like a menu
-    document.addEventListener('pointerdown',function(e){ if(panelOpen&&!box.contains(e.target)&&!call.contains(e.target)) closeChat(true); });
+      document.body.appendChild(hi); glitch(hi.firstChild); arm(9000); };
+    call.addEventListener('click',function(){ showHi(true); });
+    if(!seenHi){ try{ sessionStorage.setItem('oa-capri-hi','1'); }catch(e){} setTimeout(function(){ showHi(false); },900); }
+    else call.classList.add('on');
   }
 })();

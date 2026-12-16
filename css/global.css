@@ -418,14 +418,13 @@ html.oa-glitch .hero h1 span::after{color:#3cdcff;mix-blend-mode:screen;animatio
 /* CAPRI says hi on the first page of a visit (js/capri.js), then glitches out; .capri-call brings her back */
 .capri-hi{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:flex-end;gap:10px;cursor:pointer;pointer-events:auto}
 .capri-hi img{height:120px;width:auto;filter:drop-shadow(0 0 8px rgba(118,87,255,.45))}
-.capri-say{margin:0 0 18px;padding:9px 12px;max-width:210px;background:rgba(12,12,18,.94);border:1px solid rgba(255,255,255,.12);border-radius:10px;font:11px/1.45 monospace;letter-spacing:.5px;color:#cfcfcf;animation:capriHiTx 200ms 260ms cubic-bezier(.32,.72,0,1) both}
-.capri-say b{display:block;color:#9a85ff;letter-spacing:1.5px}
-.capri-say>span{display:block}
+.capri-hi p{margin:0 0 18px;padding:9px 12px;max-width:190px;background:rgba(12,12,18,.94);border:1px solid rgba(255,255,255,.12);border-radius:10px;font:11px/1.45 monospace;letter-spacing:.5px;color:#cfcfcf;animation:capriHiTx 200ms 260ms cubic-bezier(.32,.72,0,1) both}
+.capri-hi p b{display:block;color:#9a85ff;letter-spacing:1.5px}
 .capri-hi.out{animation:capriOut 300ms steps(1) both;pointer-events:none}
 @keyframes capriHiTx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes capriOut{0%{clip-path:inset(0);transform:translateX(3px)}25%{clip-path:inset(24% 0 0 0);transform:translateX(-6px)}50%{clip-path:inset(50% 0 0 0);transform:translateX(8px)}75%{clip-path:inset(78% 0 0 0);transform:translateX(-10px)}100%{clip-path:inset(100% 0 0 0);opacity:0}}
-@media(max-width:760px){.capri-hi{left:10px;bottom:10px}.capri-hi img{height:84px}.capri-say{font-size:10px;max-width:180px;margin-bottom:10px}}
-@media (prefers-reduced-motion:reduce){.capri-say,.capri-hi.out{animation:none}}
+@media(max-width:760px){.capri-hi{left:10px;bottom:10px}.capri-hi img{height:84px}.capri-hi p{font-size:10px;max-width:160px;margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.capri-hi p,.capri-hi.out{animation:none}}
 
 .capri-call{position:fixed;left:18px;bottom:18px;z-index:59;width:44px;height:44px;padding:0;display:grid;place-items:center;background:rgba(12,12,18,.9);border:1px solid rgba(118,87,255,.45);border-radius:50%;cursor:pointer;opacity:0;pointer-events:none;transform:scale(.9);transition:opacity 200ms cubic-bezier(.32,.72,0,1),transform 200ms cubic-bezier(.32,.72,0,1),border-color 150ms ease}
 .capri-call.on{opacity:1;pointer-events:auto;transform:none}
@@ -435,42 +434,3 @@ html.oa-glitch .hero h1 span::after{color:#3cdcff;mix-blend-mode:screen;animatio
 @media (hover:hover) and (pointer:fine){.capri-call:hover{border-color:#9a85ff;box-shadow:0 0 12px rgba(118,87,255,.5)}}
 @media(max-width:760px){.capri-call{left:10px;bottom:10px;width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.capri-call{transition:none}}
-
-/* "ask CAPRI" (js/capri.js + js/capri-chat.json): a scripted helper that opens from .capri-call */
-.capri-call-tip{position:absolute;left:calc(100% + 10px);top:50%;padding:6px 9px;white-space:nowrap;background:rgba(12,12,18,.94);border:1px solid rgba(118,87,255,.45);border-radius:6px;font:10px monospace;letter-spacing:1.5px;color:#c9b8ff;opacity:0;transform:translate(-4px,-50%);transition:opacity 150ms ease,transform 200ms cubic-bezier(.32,.72,0,1);pointer-events:none}
-.capri-call:focus-visible .capri-call-tip{opacity:1;transform:translate(0,-50%)}
-@media (hover:hover) and (pointer:fine){.capri-call:hover .capri-call-tip{opacity:1;transform:translate(0,-50%)}}
-.capri-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.capri-link{display:inline-flex;align-items:center;min-height:32px;padding:6px 10px;background:none;border:1px solid rgba(118,87,255,.6);border-radius:6px;color:#f1f1ef;font:10px monospace;letter-spacing:1.2px;text-decoration:none;cursor:pointer;transition:border-color 150ms ease,background-color 150ms ease,transform 150ms cubic-bezier(.32,.72,0,1)}
-.capri-link:active,.capri-chip:active{transform:scale(.96)}
-.capri-link:focus-visible,.capri-chip:focus-visible,.capri-chat-x:focus-visible,.capri-chat-log:focus-visible{outline:2px solid #9a85ff;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){.capri-link:hover{border-color:#9a85ff;background:rgba(118,87,255,.16)}}
-.capri-chat{position:fixed;left:20px;bottom:20px;z-index:62;display:flex;flex-direction:column;width:360px;max-height:min(560px,calc(100vh - 110px));background:rgba(10,10,14,.97);border:1px solid rgba(118,87,255,.45);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.6),0 0 24px rgba(118,87,255,.18);overflow:hidden;opacity:0;transform:translateY(10px) scale(.98);transform-origin:bottom left}
-.capri-chat::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5}
-.capri-chat[hidden]{display:none}
-.capri-chat.on{opacity:1;transform:none;transition:opacity 200ms ease,transform 250ms cubic-bezier(.32,.72,0,1)}
-.capri-chat.out{opacity:0;transform:translateY(8px);transition:opacity 180ms cubic-bezier(.55,0,1,.45),transform 180ms cubic-bezier(.55,0,1,.45)}
-.capri-chat-head{position:relative;display:flex;align-items:flex-end;gap:12px;padding:12px 10px 10px 14px;border-bottom:1px solid #29292f}
-.capri-chat-face{height:92px;width:auto;margin-top:-4px;filter:drop-shadow(0 0 8px rgba(118,87,255,.45))}
-.capri-chat-head div{flex:1;min-width:0;padding-bottom:4px}
-.capri-chat-head b{display:block;font:700 22px/1 Arial,sans-serif;letter-spacing:-.02em;color:#f1f1ef}
-.capri-chat-head small{display:block;margin-top:6px;font:10px/1.4 monospace;letter-spacing:.5px;color:#a3a3ac}
-.capri-chat-x{align-self:flex-start;display:grid;place-items:center;width:44px;height:44px;margin:-6px -4px 0 0;background:none;border:0;border-radius:8px;color:#b3b3bb;cursor:pointer;transition:color 150ms ease,background-color 150ms ease}
-@media (hover:hover) and (pointer:fine){.capri-chat-x:hover{color:#f1f1ef;background:rgba(255,255,255,.06)}}
-.capri-chat-log{position:relative;flex:1;min-height:90px;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
-.capri-msg{max-width:88%}
-.capri-msg p{padding:9px 12px;border-radius:10px;font:12px/1.5 monospace;letter-spacing:.3px}
-.capri-msg.capri{align-self:flex-start}
-.capri-msg.capri p{background:#16141f;border:1px solid rgba(118,87,255,.35);color:#dcdce0;border-bottom-left-radius:3px}
-.capri-msg.you{align-self:flex-end}
-.capri-msg.you p{background:#6a4cf5;color:#f1f1ef;border-bottom-right-radius:3px}
-.capri-msg.thinking p{color:#9a85ff;letter-spacing:3px;animation:capriDots 600ms steps(2) infinite}
-@keyframes capriDots{50%{opacity:.4}}
-.capri-msg .capri-acts{margin-top:6px}
-.capri-chat-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px;border-top:1px solid #29292f}
-.capri-chip{min-height:36px;padding:7px 11px;background:none;border:1px solid #3a3a44;border-radius:18px;color:#dcdce0;font:11px/1.3 monospace;letter-spacing:.3px;text-align:left;cursor:pointer;transition:border-color 150ms ease,color 150ms ease,transform 150ms cubic-bezier(.32,.72,0,1)}
-.capri-chip.hand{border-color:rgba(118,87,255,.7);color:#c9b8ff}
-.capri-chip:disabled{opacity:.45;cursor:default}
-@media (hover:hover) and (pointer:fine){.capri-chip:not(:disabled):hover{border-color:#9a85ff;color:#f1f1ef}}
-@media(max-width:760px){.capri-chat{left:10px;right:10px;bottom:10px;width:auto;max-height:min(75vh,calc(100vh - 90px))}.capri-chat-face{height:72px}.capri-chat-head b{font-size:19px}}
-@media (prefers-reduced-motion:reduce){.capri-chat.on,.capri-chat.out,.capri-call-tip{transition:none}.capri-chat{transform:none!important}.capri-msg.thinking p{animation:none}}

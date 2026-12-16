@@ -14,8 +14,7 @@
     morse:'Copy that',
     xp:   'Express service',
     rin:  'Press start',
-    nat20:'Natural 20',
-    chat: 'Small talk'
+    nat20:'Natural 20'
   };
   // shown total is one more than what's built, so there's always one more to look for
   var TOTAL=Object.keys(LIST).length+1;
