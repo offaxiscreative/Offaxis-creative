@@ -2,7 +2,7 @@
    Kevin Cornejo · OFF/AXIS. Her art is pre-dithered into the site purple (images/capri/).
    - pops up next to achievement toasts (eggs.js fires "oa:unlock")
    - holds the progress bar on the subway map ride (subway.js calls OAcapriRide)
-   - footer status line that follows NYC time
+   - footer call to action: TALK TO CAPRI ON DISCORD
    - pops out from under the big buttons (resume, work, contact, send...)
    - a quick loading screen between pages
    - sits on the fire escape in rain or snow (scenes.js + eggs.js)
@@ -40,24 +40,14 @@
     swipe.parentNode.insertBefore(box,swipe.nextSibling); glitch(box.firstChild);
   };
 
-  // ---- footer status line, on NYC time ----
+  // ---- footer: a call to action to chat with the real CAPRI on Kevin's Discord server ----
+  // Paste the server's permanent invite link here. While it's empty, no Discord link shows anywhere.
+  var DISCORD='';
   var foot=document.querySelector('footer p:last-child');
-  if(foot){
-    var STATES=[[0,6,'sleeping','ASLEEP'],[6,10,'loading','BOOTING UP'],[10,18,'coding','CODING'],[18,22,'gaming','GAMING'],[22,24,'latenight','UP LATE']];
-    var nyHour=function(){ try{ return +new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(new Date())%24; }catch(e){ return new Date().getHours(); } };
-    var cur=function(){ var h=nyHour(); return STATES.filter(function(s){ return h>=s[0]&&h<s[1]; })[0]; };
-    var st=document.createElement('button'); st.type='button'; st.className='capri-status'; st.setAttribute('aria-expanded','false');
-    var pop=document.createElement('div'); pop.className='capri-pop'; pop.setAttribute('role','status');
-    var paint=function(){ var s=cur(); st.textContent='CAPRI: '+s[3]; st.setAttribute('aria-label','CAPRI is '+s[3].toLowerCase()+'. Show her'); return s; };
-    paint(); setInterval(paint,60000);
-    foot.appendChild(document.createTextNode(' / ')); foot.appendChild(st); document.body.appendChild(pop);
-    var popT;
-    st.addEventListener('click',function(){
-      var s=paint(); pop.innerHTML=''; pop.appendChild(pose(s[2],'',"CAPRI, "+s[3].toLowerCase()));
-      var cap=document.createElement('span'); cap.textContent='CAPRI · '+s[3]; pop.appendChild(cap);
-      pop.classList.add('on'); st.setAttribute('aria-expanded','true'); glitch(pop.firstChild);
-      clearTimeout(popT); popT=setTimeout(function(){ pop.classList.remove('on'); st.setAttribute('aria-expanded','false'); },3200);
-    });
+  if(foot&&DISCORD){
+    var cta=document.createElement('a'); cta.className='capri-status'; cta.href=DISCORD; cta.target='_blank'; cta.rel='noopener noreferrer';
+    cta.textContent='TALK TO CAPRI ON DISCORD';
+    foot.appendChild(document.createTextNode(' / ')); foot.appendChild(cta);
   }
 
   // ---- buttons: she pops out from under the big buttons, with a pose that fits each one ----
@@ -206,6 +196,7 @@
       var qs=SCRIPT.questions.filter(function(q){ return !asked[q.id]&&mine(q); });
       qs.sort(function(a,b){ var rank=function(q){ return (q.pin?2:0)+((q.pages||[]).indexOf(PAGE)>-1?1:0); }; return rank(b)-rank(a); });   // pinned questions ("pin": true) first, then this page's
       qs.slice(0,SCRIPT.panel.chips||4).forEach(function(q){ var b=el('button','capri-chip',q.q); b.type='button'; b.addEventListener('click',function(){ ask(q); }); chips.appendChild(b); });
+      if(DISCORD){ var V=linkEl({label:(SCRIPT.panel.discord||'CHAT ON DISCORD'),href:DISCORD},'capri-chip hand'); V.target='_blank'; V.rel='noopener noreferrer'; chips.appendChild(V); }
       var H=SCRIPT.panel.handoff; if(H){ var h=el('button','capri-chip hand',H.label); h.type='button'; h.addEventListener('click',handoff); chips.appendChild(h); }
       if(!qs.length&&SCRIPT.panel.done&&!asked._done){ asked._done=1; line('capri',SCRIPT.panel.done); }
       if(focus&&chips.firstChild) chips.firstChild.focus({preventScroll:true}); };
