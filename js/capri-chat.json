@@ -1,0 +1,59 @@
+{
+  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
+
+  "hello": {
+    "default": { "pose": "bye", "title": "HI, I'M CAPRI.", "text": "Kevin's mascot. Welcome to OFF/AXIS." },
+    "work": { "pose": "present", "title": "HI, I'M CAPRI.", "text": "You found the archive. Four case studies, zero filler." },
+    "resume": { "pose": "salute", "title": "HI, I'M CAPRI.", "text": "Straight to the resume? Efficient. I respect it." },
+    "contact": { "pose": "oncall", "title": "HI, I'M CAPRI.", "text": "Here to say hi to Kevin? Good call. The form goes right to him." },
+    "bubble-keyboard": { "pose": "point", "title": "HI, I'M CAPRI.", "text": "Ever fat-fingered a watch reply? This one's for you." },
+    "campusconnect": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Navigation you can play. Yes, it's pinball. Yes, on purpose." },
+    "lifeline": { "pose": "search", "title": "HI, I'M CAPRI.", "text": "Relax, it's speculative. Nobody is scoring your commute. Yet." },
+    "mw4-menu": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Fixing a game lobby. Kevin had opinions, clearly." }
+  },
+
+  "peeks": {
+    "end": {
+      "home": { "pose": "point", "text": "Bottom of the page already? The station sign down there goes somewhere.", "links": [ { "label": "SEE THE WORK", "href": "/work" } ] },
+      "work": { "pose": "present", "text": "Can't pick? Start with the pinball one. I'm not biased.", "links": [ { "label": "CAMPUSCONNECT", "href": "/campusconnect" } ] },
+      "resume": { "pose": "search", "text": "Want it for later? Same thing, as a PDF.", "links": [ { "label": "DOWNLOAD PDF", "href": "/Kevin-Cornejo-Resume.pdf", "download": true } ] },
+      "bubble-keyboard": { "pose": "thumbs-up", "text": "You read the whole thing. Next one's a pinball campus app.", "links": [ { "label": "NEXT: CAMPUSCONNECT", "href": "/campusconnect" } ] },
+      "campusconnect": { "pose": "thumbs-up", "text": "Made it to the end. Next up, the creepy one.", "links": [ { "label": "NEXT: LIFELINE", "href": "/lifeline" } ] },
+      "lifeline": { "pose": "thumbs-up", "text": "Still compliant? Good. Next one is a game lobby.", "links": [ { "label": "NEXT: MENU ZERO", "href": "/mw4-menu" } ] },
+      "mw4-menu": { "pose": "thumbs-up", "text": "That's all four. Want to tell Kevin which one won?", "links": [ { "label": "MESSAGE KEVIN", "href": "/contact" } ] }
+    }
+  },
+
+  "panel": {
+    "title": "ASK CAPRI",
+    "note": "Pre-written answers. Nothing you click is sent anywhere.",
+    "open": {
+      "default": "Hey. Ask me anything. Well, anything on this list."
+    },
+    "thinking": "...",
+    "handoff": {
+      "label": "MESSAGE KEVIN",
+      "text": "Handing you to the human. The form goes straight to Kevin.",
+      "pose": "oncall",
+      "href": "/contact"
+    },
+    "done": "That's all my material for now. Kevin's still writing me new bits."
+  },
+
+  "questions": [
+    {"id": "who", "q": "Wait, who are you?", "pin": true, "pose": "salute", "a": "CAPRI. Cybernetic Assistant for Portable Research & Intel. Yes, I came up with the acronym first and the job second. I'm the OFF/AXIS mascot, and I float. Professionally.", "pages": ["*"]},
+    {"id": "hire", "q": "Can I hire you instead?", "pin": true, "pose": "heart", "a": "Flattered. But I'm not on the market, I'm a mascot. Kevin is, though, and he built me, so think about what he could do for you.", "links": [{"label": "HIRE KEVIN", "href": "/contact?subject=Work%20opportunity"}], "pages": ["*"]},
+    {"id": "hint", "q": "Give me a hint.", "pin": true, "repeat": true, "pose": "search", "pages": ["*"], "a": "I only hint at stuff you haven't found yet. Ask again, I've got more.", "hints": {"cat": "The bodega cat runs this block. Pay your respects. She accepts payment in pets.", "rat": "Somebody on the platform is hungry. He's not picky, as long as it's a slice.", "cart": "Low on health? The halal cart heals better than any potion I know.", "map": "The station sign in the footer is clickable. I know. Wild. Nobody reads signs.", "ride": "Open the map and take a ride. It's the only train in New York that's on time.", "code": "Old-school gamers know a certain button combo. If you know, you know. If you don't, ask your uncle.", "bagel": "Pizza Rat has a cousin who's more of a breakfast guy. Check the trash. Respectfully.", "morse": "The radio tower keeps beeping at me. I think it's flirting. Tune in and find out.", "xp": "Trains have feelings too. Wave at one. It's free.", "rin": "The bodega TV gets one channel and it's a game. Press start.", "nat20": "Somebody dropped a die on the platform. Roll for initiative."}, "allFound": "You found everything I know about. Kevin says there's always one more. I think he's bluffing. Probably. Maybe."},
+    {"id": "sleep", "q": "Do you ever sleep?", "pose": "sleeping", "a": "Midnight to 6 AM, New York time. The footer tells you what I'm up to right now. Please don't wake me for a resume download.", "pages": ["*"]},
+    {"id": "dog", "q": "Is that a dog following you?", "pose": "heart", "a": "That's my cyber-shiba drone. He floats, he boops me awake from naps, and he has never once fetched anything useful. Very good boy. Terrible alarm clock.", "pages": ["*"]},
+    {"id": "day", "q": "What do you do all day?", "pose": "coding", "a": "Code, play games, and quietly judge font choices. Mostly the last one.", "pages": ["*"]},
+    {"id": "purple", "q": "Why is everything purple?", "pose": "present", "a": "Brand rules. Three colors, no exceptions. I asked for orange once. We don't talk about it.", "pages": ["*"]},
+    {"id": "joke", "q": "Tell me a joke.", "pose": "celebrate", "a": ["Why did the designer break up with the grid? She felt boxed in.", "I'd tell you a UDP joke, but you might not get it.", "A UX designer walks into a bar. Then a second one walks in, because the first door wasn't clearly labeled.", "How many designers does it take to change a light bulb? Does it have to be a light bulb?"], "pages": ["*"]},
+    {"id": "float", "q": "Don't your legs get tired?", "pose": "latenight", "a": "My feet haven't touched the ground since launch. Zero complaints. Stairs are a myth to me.", "pages": ["*"]},
+    {"id": "ai", "q": "Are you a real AI?", "pose": "search", "a": "Here? I'm reading from a script, like a very charming phone tree. The full version of me lives on a cyberdeck Kevin is building. This is my day job.", "pages": ["*"]},
+    {"id": "gamer", "q": "Are you any good at games?", "pose": "gaming", "a": "Undefeated. Mostly because I only play against Kevin. Mostly.", "pages": ["*"]},
+    {"id": "subway", "q": "Why is there a subway down there?", "pose": "point", "pages": ["*"], "a": "Kevin's from Brooklyn, so every page ends at a station. Some stations go places. Just saying."},
+    {"id": "built", "q": "Who built this place?", "pose": "coding", "pages": ["*"], "a": "Kevin, by hand. HTML, CSS and JavaScript, no framework. The skyline is code printed as dots. I helped. Emotionally."},
+    {"id": "secret", "q": "Can you keep a secret?", "pose": "point", "a": "Obviously. That's why I'm not telling you where the cat is. Or the rat. Or the other rat.", "pages": ["*"]}
+  ]
+}
