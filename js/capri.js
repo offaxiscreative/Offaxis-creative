@@ -72,7 +72,7 @@
   });
 
   // ---- loading screen between pages: she holds the bar while the next page loads ----
-  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO'};
+  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO','netrun-deck':'NETRUN DECK'};
   var load=document.createElement('div'); load.className='capri-load'; load.setAttribute('role','status'); load.setAttribute('aria-live','polite');
   load.innerHTML='<div><img class="capri-img" alt="" src="'+IMG+'capri-loading-lg.png"><small>LOADING</small><b></b><i><u></u></i></div>';
   document.body.appendChild(load);

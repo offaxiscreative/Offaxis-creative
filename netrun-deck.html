@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netrun Deck | OFF/AXIS</title>
+  <meta name="description" content="Case study: Netrun Deck, a phone companion for in-person tabletop role-playing games, designed from a 110-person survey and a literature review. By Kevin Cornejo.">
+  <meta property="og:title" content="Netrun Deck | OFF/AXIS">
+  <meta property="og:description" content="Keep the table. Lose the paperwork. A research-led companion app by Kevin Cornejo.">
+  <meta property="og:image" content="https://offaxis-creative.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OFF/AXIS logo, Kevin Cornejo, interaction designer">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OFF/AXIS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://offaxis-creative.com/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="canonical" href="https://offaxis-creative.com/netrun-deck">
+  <meta property="og:url" content="https://offaxis-creative.com/netrun-deck">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/global.css?v=20261218e">
+  <link rel="stylesheet" href="css/case.css?v=20261219a">
+  <link rel="stylesheet" href="css/nd.css?v=20261219a">
+  <link rel="stylesheet" href="css/type.css?v=20261218e">
+  <script src="js/motion.js?v=20261218e"></script>
+</head>
+<body data-ht="rooftop,train,drones,crossing">
+<a class="skip-link" href="#main">SKIP TO CONTENT</a>
+<header>
+  <a class="logo" href="./" aria-label="OFF/AXIS home"><img src="images/offaxis-wordmark.svg" alt="" width="135" height="24"></a>
+  <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="./">HOME</a>
+    <a href="/work" aria-current="page">WORK</a>
+    <a href="./#about">ABOUT</a>
+    <a href="/resume">RESUME</a>
+    <a href="/contact">CONTACT</a>
+  </nav>
+</header>
+<main id="main" class="case">
+
+<div class="case-wrap">
+  <a class="back-link" href="/work"><svg class="icon icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> ALL WORK</a>
+  <section class="case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="label purple">CASE STUDY / RESEARCH-LED PRODUCT DESIGN</p>
+      <h1 id="case-title">NETRUN<br>DECK.</h1>
+      <p class="tagline">Keep the table. Lose the paperwork.</p>
+      <p class="lede">A phone companion for in-person tabletop role-playing games. It takes over the bookkeeping, like health, money and gear, and turns big moments into a quick tap on the game board, so players can keep their eyes on each other instead of their sheets.</p>
+      <a class="button" href="#research">SEE THE RESEARCH <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <dl class="facts">
+        <div><dt>TYPE</dt><dd>Research Methods final, IXD 312</dd></div>
+        <div><dt>ROLE</dt><dd>Solo · research to prototype</dd></div>
+        <div><dt>TOOLS</dt><dd>Qualtrics, NotebookLM, Figma</dd></div>
+      </dl>
+    </div>
+    <figure class="case-photo hero-photo"><div class="frame"><img fetchpriority="high" src="images/netrun/hero-1600.webp" srcset="images/netrun/hero-800.webp 800w, images/netrun/hero-1600.webp 1600w" sizes="(max-width:900px) 90vw, 45vw" width="1600" height="1067" alt="A hand holding a phone over a dim neon table, the screen showing Netrun Deck's optic scan of a door terminal"></div><figcaption>FIG. 01 · TAP A GAME PIECE, THE PHONE WAKES UP</figcaption></figure>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s1">
+    <p class="label purple">001 / OVERVIEW</p>
+    <h2 id="s1">A game about stories, slowed down by paperwork.</h2>
+    <p class="lede">Netrun Deck started as a tool for the in-person cyberpunk Dungeons &amp; Dragons campaign I run. The goals lined up with my Research Methods final, so I used the class to test the idea on people outside my own table. If you’ve never played, here is the game in one minute.</p>
+    <div class="cards">
+      <article class="card"><span class="label">THE GAME MASTER</span><h3>One person runs the world</h3><p>The Game Master (GM) describes each scene, plays everyone the players meet, and decides what happens next.</p></article>
+      <article class="card alt"><span class="label">THE PLAYERS</span><h3>Everyone else plays a character</h3><p>Each character lives on a paper sheet: health, money, gear and skills, erased and rewritten in pencil all night.</p></article>
+      <article class="card dim"><span class="label">THE DICE</span><h3>Dice decide what works</h3><p>Players say what they try, roll, and the number decides. A tense break-in often ends with one roll and “okay, it opens.”</p></article>
+    </div>
+    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/physical-poster.webp" width="1920" height="1080" aria-label="Video: how a session plays at a real table, with figures on a printed map, paper sheets and dice"><source src="images/netrun/physical-game.mp4" type="video/mp4"></video></div><figcaption>FIG. 02 · HOW A SESSION PLAYS TODAY, ON PAPER (1:27)</figcaption></figure>
+    <div class="hmw"><p class="label purple">HOW MIGHT WE</p><p>Take the bookkeeping off the table without pulling anyone’s eyes off it?</p></div>
+  </section>
+
+  <section class="case-section reveal" id="research" aria-labelledby="s2">
+    <p class="label purple">002 / RESEARCH</p>
+    <h2 id="s2">Players want the table, not a screen.</h2>
+    <p class="lede">I ran a 10-question Qualtrics survey on r/SampleSize and D&amp;D communities and got 110 responses, 66 of them from people who run games. Then I used CAPRI, my research assistant in NotebookLM, to score 8 ACM papers for fit. Four scored 8 or 9 out of 10, and they agreed with the survey.</p>
+    <div class="nd-stats">
+      <div class="nd-stat"><b>4.44<small>/ 5</small></b><p>“Playing in person is better than online.”</p><span>The room is the product. The app has to support it.</span></div>
+      <div class="nd-stat"><b>4.25<small>/ 5</small></b><p>“Rolling physical dice is an important part of the experience.”</p><span>Dice stay physical. The app never rolls for you by default.</span></div>
+      <div class="nd-stat risk"><b>4.05<small>/ 5</small></b><p>Phones at the table feel distracting.</p><span>The biggest risk. Every screen has to be quick, then let the phone go back down.</span></div>
+      <div class="nd-stat"><b>3.76<small>/ 5</small></b><p>“I’d want my sheet, inventory and upgrades in one place.”</p><span>The clearest opening: one live sheet per player.</span></div>
+      <div class="nd-stat"><b>3.83<small>/ 5</small></b><p>GMs want control over what players can see.</p><span>The GM decides when shops and loot appear.</span></div>
+      <div class="nd-stat risk"><b>1.80<small>/ 5</small></b><p>“Passing one device around would feel fun.”</p><span>My first idea, and the lowest score in the survey. It ended the shared tablet.</span></div>
+    </div>
+    <p class="nd-note">AVERAGE AGREEMENT, 1 = STRONGLY DISAGREE, 5 = STRONGLY AGREE. 104 TO 105 ANSWERS PER QUESTION.</p>
+    <div class="cards two">
+      <article class="card"><span class="label">WHAT THE PAPERS SAID</span><h3>Physical first, GM in charge</h3><p>Tech feels like a gimmick when it adds friction (Rogerson et al., 2021). Players picture physical objects as inputs (Farkas et al., 2024). GMs hold authority over the table’s tools (Tchernavskij et al., 2022).</p></article>
+      <article class="card alt"><span class="label">THE GAP</span><h3>Nobody had tested this</h3><p>The papers covered fixed game boards, VR rooms and online tables. None tested a handheld companion that starts when you tap a piece on a real map.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s3">
+    <p class="label purple">003 / DESIGN PILLARS</p>
+    <h2 id="s3">Five rules every screen had to pass.</h2>
+    <p class="lede">I turned the research into five pillars. When I wasn’t sure about a screen, I checked it against these.</p>
+    <div class="nd-pillars">
+      <div><b>Dice Stay King</b><span>Real dice decide. Mini games only add a bonus.</span></div>
+      <div><b>Eyes Up</b><span>Short interactions, then the phone goes back down.</span></div>
+      <div><b>Touch the World</b><span>The physical map starts the action, not a menu.</span></div>
+      <div><b>My Deck, My Gear</b><span>Your character, gear and upgrades in one place.</span></div>
+      <div><b>GM Holds the Keys</b><span>Nothing reaches a phone without the GM’s say.</span></div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s4">
+    <p class="label purple">004 / KEY DECISIONS</p>
+    <h2 id="s4">What the data ruled in and out.</h2>
+    <div class="nd-decisions">
+      <article class="card"><span class="label">DECISION 01</span><h3>Each player’s own phone, not a shared tablet</h3><p>A passed-around device was my first concept. It scored lowest of anything I asked, so every player uses the phone they already own, joined with a table code.</p><p class="why">SHARED DEVICE: 1.80 / 5</p></article>
+      <article class="card alt"><span class="label">DECISION 02</span><h3>NFC only for hacking, not for shopping</h3><p>At first, players tapped NFC stickers for shops and loot too. That made the phone the center of the table, so I cut it back to hacks. Shops open when the GM opens them.</p><p class="why">PILLAR: EYES UP</p></article>
+      <article class="card dim"><span class="label">DECISION 03</span><h3>Mini games add to a roll, never replace it</h3><p>Players were skeptical of mini games, so they’re short and optional. Real dice decide, a puzzle adds a bonus, and rolling on the phone is optional.</p><p class="why">MINI GAMES: 2.34 / 5 · DICE: 4.25 / 5</p></article>
+      <article class="card"><span class="label">DECISION 04</span><h3>Chips are pre-made, not armed by the GM</h3><p>Early on, the GM set up each hack chip during play. I moved that before the session: chips are made ahead of time and stuck to tokens, which takes a job off the GM.</p><p class="why">PILLAR: GM HOLDS THE KEYS</p></article>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s5">
+    <p class="label purple">005 / HOW IT WORKS</p>
+    <h2 id="s5">A sticker, a phone and a GM with the keys.</h2>
+    <p class="lede">The figures and the map stay. An NFC sticker in the base of a door or terminal token, the same tech as contactless pay, wakes the player’s phone. The GM’s laptop approves what happens next.</p>
+    <div class="flow">
+      <div class="flow-row main"><span class="label">THE HACK</span><div class="flow-steps"><span>Tap the token</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>GM picks a mini game or a plain roll</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Roll real dice</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Play the hack</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Result saves to your deck</span></div></div>
+      <div class="flow-row"><span class="label">JOINING</span><div class="flow-steps"><span>Table code or QR</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Pick a character</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Set stats and skills</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Live sheet, no app store</span></div></div>
+      <div class="flow-row"><span class="label">SHOPPING</span><div class="flow-steps"><span>GM opens a shop</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Banner on every phone</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Buy, gear updates</span></div></div>
+    </div>
+    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/product-poster.webp" width="1920" height="1080" aria-label="Narrated product video: the GM opens the table on a laptop, players join on their phones, tap a terminal token to hack it and trade gear"><source src="images/netrun/product-video.mp4" type="video/mp4"></video></div><figcaption>FIG. 03 · THE SAME SCENE WITH NETRUN DECK, NARRATED (2:55)</figcaption></figure>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s6">
+    <p class="label purple">006 / KEY SCREENS</p>
+    <h2 id="s6">From character pick to clean hack.</h2>
+    <p class="lede">Five moments on the player’s phone. Each of the 8 character types gets its own version of these screens.</p>
+    <div class="nd-phones">
+      <figure><img src="images/netrun/s1.webp" width="390" height="844" loading="lazy" alt="Pick a role screen with the Netrunner card selected"><figcaption><b>01 Pick a character</b>Eight roles, swipe to choose.</figcaption></figure>
+      <figure><img src="images/netrun/s2.webp" width="390" height="844" loading="lazy" alt="Vex's Cyberdeck sheet with hit points, stats, gear and a hack prompt"><figcaption><b>02 Live sheet</b>Health, money and gear in one place.</figcaption></figure>
+      <figure><img src="images/netrun/s3.webp" width="390" height="844" loading="lazy" alt="Optic scan of the back-room door terminal with HACK selected"><figcaption><b>03 Tap to scan</b>The token opens the scene.</figcaption></figure>
+      <figure><img src="images/netrun/s4.webp" width="390" height="844" loading="lazy" alt="Firewall Slip mini game: a moving needle, a highlighted port and a Slip button"><figcaption><b>04 Mini game</b>Firewall Slip: tap in the port.</figcaption></figure>
+      <figure><img src="images/netrun/s5.webp" width="390" height="844" loading="lazy" alt="Breach result with two effects and XP earned"><figcaption><b>05 Result</b>Saved to your deck, no erasing.</figcaption></figure>
+    </div>
+    <p class="label purple" style="margin-top:56px">THREE MINI GAMES, ALL UNDER A MINUTE</p>
+    <div class="nd-phones three">
+      <figure><img src="images/netrun/s6.webp" width="390" height="844" loading="lazy" alt="Breach Grid mini game: pick codes from rows and columns to match daemon sequences"><figcaption><b>Breach Grid</b>Match code sequences.</figcaption></figure>
+      <figure><img src="images/netrun/s4.webp" width="390" height="844" loading="lazy" alt="Firewall Slip mini game"><figcaption><b>Firewall Slip</b>Timing through three layers.</figcaption></figure>
+      <figure><img src="images/netrun/s7.webp" width="390" height="844" loading="lazy" alt="Data Run mini game: steer a packet through lanes with Up, Down and Phase"><figcaption><b>Data Run</b>Dodge ICE, grab packets.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s7">
+    <p class="label purple">007 / THE GM SIDE AND THE SYSTEM</p>
+    <h2 id="s7">The Game Master holds the master keys.</h2>
+    <p class="lede">The GM runs the table from a laptop: opening the table with one code, seeing every player’s health, money and progress, making the call on each hack, and opening shops and dropping loot on cue.</p>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/gm-crew-1024.webp" srcset="images/netrun/gm-crew-800.webp 800w, images/netrun/gm-crew-1024.webp 1024w" sizes="(max-width:1240px) 90vw, 1024px" width="1024" height="768" loading="lazy" alt="GM Crew Decks screen with party controls and a card for each player showing HP, money, XP and trace"></div><figcaption>FIG. 04 · GM CREW DECKS</figcaption></figure>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/role-cards-1600.webp" srcset="images/netrun/role-cards-800.webp 800w, images/netrun/role-cards-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="324" loading="lazy" alt="The eight Netrun Deck role cards, each with a portrait, a name and its own color"></div><figcaption>FIG. 05 · EIGHT ROLES, ONE DESIGN SYSTEM</figcaption></figure>
+    <div class="cards">
+      <article class="card"><span class="label">ONE SYSTEM</span><h3>Built once, eight times over</h3><p>Every role screen comes from one set of Figma components and tokens, so a ninth role is new content, not a new design.</p></article>
+      <article class="card alt"><span class="label">MOTION</span><h3>Every screen change animates</h3><p>Smart Animate and slides on all 89 screens, kept under 300ms, so the prototype feels like one app instead of a slideshow.</p></article>
+      <article class="card dim"><span class="label">STATE</span><h3>The prototype remembers you</h3><p>Prototype variables carry your chosen character from onboarding through hacks, shops and back to your own deck.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s8">
+    <p class="label purple">008 / PROTOTYPE</p>
+    <h2 id="s8">89 screens, 8 paths, no dead ends.</h2>
+    <p class="lede">Before the final presentation, I audited every link in the Figma file. Figma’s conditional logic only allows one “if” and one “else,” so my role routing only worked for two characters and sent the other six to the wrong screens. I rebuilt each of those 20 links with a separate check for every character.</p>
+    <div class="nd-proto">
+      <div class="nd-stat"><b>89</b><p>Screens across player and GM</p></div>
+      <div class="nd-stat"><b>8</b><p>Character paths, each with its own screens</p></div>
+      <div class="nd-stat"><b>0</b><p>Broken links or dead ends after the audit</p></div>
+    </div>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/access-1600.webp" srcset="images/netrun/access-800.webp 800w, images/netrun/access-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="1067" loading="lazy" alt="Two hands holding a phone showing Access Granted after a hack"></div><figcaption>FIG. 06 · ACCESS GRANTED</figcaption></figure>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="s9">
+    <p class="label purple">009 / REFLECTION</p>
+    <h2 id="s9">The research was most useful when it said no.</h2>
+    <p class="lede">The shared tablet and NFC shopping were both ideas I liked, and the data said no to both. It also changed what success means here: most apps want more screen time, but a good result for Netrun Deck is the phone going back down and everyone talking again.</p>
+    <div class="cards">
+      <article class="card"><span class="label">NEXT TEST 01</span><h3>Paper vs. app, timed</h3><p>Run the same scene twice, once on paper and once with the app, and time the bookkeeping instead of only asking which was more fun.</p></article>
+      <article class="card alt"><span class="label">NEXT TEST 02</span><h3>Outside my own table</h3><p>Test with players who don’t know me, including at least one who doesn’t want phones at the table.</p></article>
+      <article class="card dim"><span class="label">NEXT BUILD</span><h3>A deeper GM side</h3><p>The GM side has 4 screens against 85 for players, and the GM is the person who would run this every week.</p></article>
+    </div>
+    <div class="nd-credits">
+      <p class="label purple">CREDITS</p>
+      <p><b>Wizards of the Coast:</b> Dungeons &amp; Dragons is their trademark. Netrun Deck is an independent student project, not affiliated with or endorsed by Wizards of the Coast.</p>
+      <p><b>Research:</b> survey respondents from r/SampleSize and D&amp;D communities; papers by Rogerson, Sparrow &amp; Gibbs (CHI PLAY 2021), Farkas, Hughes &amp; Fiebrink (CHI PLAY 2024) and Tchernavskij et al. (C&amp;C 2022).</p>
+      <p><b>My work:</b> the research, design pillars, flows, UI, design system and Figma prototype. Character portraits, terminal art and some video clips were generated with AI tools (ChatGPT and Gemini) from my direction, then edited and placed by me.</p>
+    </div>
+    <nav class="case-nav" aria-label="Case studies">
+      <a class="case-nextlink" href="/bubble-keyboard"><small>NEXT STOP · 01 / 05</small><b>Bubble Keyboard</b><i>OFF/AXIS LINE · CASE STUDIES</i><svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <ol class="case-line"><li><a href="/bubble-keyboard" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Bubble Keyboard</span><em>Next</em></a></li><li><a href="/campusconnect" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Campus<wbr>Connect</span></a></li><li><a href="/lifeline" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Lifeline</span></a></li><li><a href="/mw4-menu" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">MW4 Menu</span></a></li><li><a href="/netrun-deck" class="stop on" aria-current="page"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Netrun Deck</span><em>You are here</em></a></li></ol>
+    </nav>
+  </section>
+</div>
+</main>
+
+<div class="ht-band"><canvas aria-hidden="true" data-scene="station" data-anim="1" data-step="4" data-stop="Netrun"></canvas></div>
+<footer>
+  <p>OFF/AXIS · KEVIN CORNEJO © 2026</p>
+  <p>OUTSIDE THE EXPECTED.</p>
+  <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
+</footer>
+  <script src="js/background.js?v=20261218e"></script>
+  <script src="js/navigation.js?v=20261218e"></script>
+  <script src="js/nyc.js?v=20261218e"></script>
+  <script src="js/scenes.js?v=20261218e"></script>
+  <script src="js/subway.js?v=20261219a"></script>
+  <script src="js/eggs.js?v=20261218e"></script>
+  <script src="js/capri.js?v=20261219a"></script>
+  <script src="js/case.js?v=20261218e"></script>
+</body>
+</html>
