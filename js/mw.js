@@ -84,12 +84,13 @@
     raf=requestAnimationFrame(tick);
   }
   function stop(){cancelAnimationFrame(raf);raf=0;p.classList.remove('playing');}
-  function run(){stop();if(userPaused||!visible)return;p.classList.add('playing');last=performance.now();raf=requestAnimationFrame(tick);}
+  function run(){stop();if(userPaused||!visible||(window.OA&&OA.motionOff))return;p.classList.add('playing');last=performance.now();raf=requestAnimationFrame(tick);}
   function setBtn(){btn.setAttribute('aria-pressed',String(!userPaused));btn.setAttribute('aria-label',userPaused?'Play animation':'Pause animation');}
   steps.forEach(function(st,k){st.addEventListener('click',function(){t=start[k];userPaused=true;setBtn();stop();render();});});
   btn.addEventListener('click',function(){userPaused=!userPaused;setBtn();run();});
   frames.forEach(function(f){f.querySelector('img').loading='eager';});
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;run();},{threshold:.35}).observe(p);
+  addEventListener('oa:motion',run);   // footer pause control
   setBtn(); render();
 })();
 

@@ -259,7 +259,7 @@
       var n=Math.round(W*H/(kind==='snow'?5200:3600)); P=[]; for(var i=0;i<n;i++) P.push([Math.random()*W,Math.random()*H,.5+Math.random()]);}
     size(); new ResizeObserver(size).observe(cv);
     new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);
-    (function loop(now){ requestAnimationFrame(loop); if(!vis||document.hidden) return; var dt=Math.min((now-last)/1000,.05); last=now;
+    (function loop(now){ requestAnimationFrame(loop); if(!vis||document.hidden||OA.motionOff){ last=now; return; } var dt=Math.min((now-last)/1000,.05); last=now;
       ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
       P.forEach(function(p){
         if(kind==='snow'){ p[1]+=dt*28*p[2]; p[0]+=Math.sin(now/900+p[2]*9)*dt*10; ctx.fillStyle='rgba(220,230,255,'+(.35+.3*p[2])+')'; ctx.beginPath(); ctx.arc(p[0],p[1],1.2+p[2],0,6.2832); ctx.fill(); }

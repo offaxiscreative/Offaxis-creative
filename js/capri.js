@@ -4,8 +4,7 @@
    - holds the progress bar on the subway map ride (subway.js calls OAcapriRide)
    - footer call to action: TALK TO CAPRI ON DISCORD
    - pops out from under the big buttons (resume, work, contact, send...)
-   - a quick loading screen between pages
-   - sits on the fire escape in rain or snow (scenes.js + eggs.js)
+   - holds a loading bar, only when the next page takes longer than 300ms
    - rarely glitches a headline into "CAPRI WAS HERE."
    - hello on the first page of a visit, in words that fit the page
    - "ask CAPRI": the corner button opens a scripted helper (js/capri-chat.json) that ends at the contact form
@@ -77,6 +76,9 @@
   var load=document.createElement('div'); load.className='capri-load'; load.setAttribute('role','status'); load.setAttribute('aria-live','polite');
   load.innerHTML='<div><img class="capri-img" alt="" src="'+IMG+'capri-loading-lg.png"><small>LOADING</small><b></b><i><u></u></i></div>';
   document.body.appendChild(load);
+  // She only steps in when the next page is slow: the link works right away, and if the page
+  // hasn't arrived after 300ms she shows up to hold the bar. Fast loads never see her here.
+  var loadT=0;
   document.addEventListener('click',function(e){
     if(reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     var a=e.target.closest('a[href]'); if(!a||a.target==='_blank'||a.hasAttribute('download')) return;
@@ -85,12 +87,13 @@
     if(url.origin!==location.origin||!/(\.html|\/|\/[^\/.]+)$/.test(url.pathname)) return;   // pages: /, /work, /work.html (not files like .pdf)
     if(url.pathname===location.pathname&&url.hash) return;                   // same-page jump
     var key=url.pathname.split('/').pop().replace('.html','');
-    e.preventDefault();
-    load.querySelector('b').textContent=NAMES[key]||key.toUpperCase().replace(/-/g,' ');
-    load.classList.add('on'); glitch(load.querySelector('img'));
-    setTimeout(function(){ location.href=url.href; },320);                     // short: the bar is a beat, not a wait
+    clearTimeout(loadT);
+    loadT=setTimeout(function(){
+      load.querySelector('b').textContent=NAMES[key]||key.toUpperCase().replace(/-/g,' ');
+      load.classList.add('on'); glitch(load.querySelector('img'));
+    },300);
   });
-  addEventListener('pageshow',function(e){ if(e.persisted) load.classList.remove('on'); });   // back button
+  addEventListener('pageshow',function(e){ clearTimeout(loadT); if(e.persisted) load.classList.remove('on'); });   // back button
 
   // ---- glitch takeover: about 1 in 50 page loads, a headline becomes hers for 2s ----
   var h1=document.querySelector('main h1, h1');
@@ -106,7 +109,7 @@
   // ---- tab tug: when you leave, she notices ----
   var icon=document.querySelector('link[rel~="icon"]'), title=document.title, oldIcon=icon&&icon.href;
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden){ title=document.title; document.title='CAPRI misses you'; if(icon){ icon.type='image/png'; icon.href=IMG+'capri-tab-icon.png'; } }
+    if(document.hidden){ title=document.title; document.title='OFF/AXIS: CAPRI misses you'; if(icon){ icon.type='image/png'; icon.href=IMG+'capri-tab-icon.png'; } }
     else { document.title=title; if(icon){ icon.type='image/svg+xml'; icon.href=oldIcon; } }
   });
 

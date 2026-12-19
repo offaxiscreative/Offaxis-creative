@@ -1,7 +1,7 @@
 // Home hero: cyberpunk glitch-split halftone.
 // Source: an original procedural night skyline (or any photo via data-src on the canvas).
 // Two dot layers (purple + cyan) offset like a misregistered print/signal; a short glitch every few
-// seconds slices bands sideways. Draws only on resize and during a glitch — idle cost is zero.
+// seconds slices bands sideways. Draws only on resize and during a glitch, so idle cost is zero.
 // Reduced motion: static image, no glitch.
 (function(){
   var cv=document.querySelector('.hero-halftone'); if(!cv) return;
@@ -88,7 +88,7 @@
     cv.width=W*DPR; cv.height=H*DPR; STEP=W<600?6:7; sample(); draw(false);
   }
   function glitchBurst(){
-    if(reduce||!visible||document.hidden){ schedule(); return; }
+    if(reduce||!visible||document.hidden||(window.OA&&OA.motionOff)){ schedule(); return; }
     var n=0; (function f(){ draw(true); if(++n<5){ setTimeout(f,45+Math.random()*40); } else { draw(false); schedule(); } })();
   }
   function schedule(){ clearTimeout(timer); timer=setTimeout(glitchBurst,3500+Math.random()*3500); }

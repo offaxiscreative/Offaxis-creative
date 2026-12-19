@@ -79,7 +79,14 @@
     map.appendChild(swipe);
     if(window.OAcapriRide) try{ OAcapriRide(swipe,b.querySelector('span')?b.querySelector('span').textContent:''); }catch(err){}
     setTimeout(function(){ swipe.querySelector('b').textContent='GO · STAND CLEAR'; swipe.classList.add('ok'); },650);
-    setTimeout(function(){ var train=document.createElement('div'); train.className='express'; band.appendChild(train); band.style.opacity='1'; },850);
+    setTimeout(function(){ band.style.opacity='1'; map.classList.add('riding');
+      if(window.OA&&OA.stationArt&&!OA.motionOff) OA.express=performance.now();   // the platform's own train does the ride (scenes.js)
+      else { var train=document.createElement('div'); train.className='express'; band.appendChild(train); } },850);
     setTimeout(function(){location.href=href;},1950);
   });
+  // coming back with the Back button: the page is restored mid-ride, so put the platform and the map back as they were
+  addEventListener('pageshow',function(e){ if(!e.persisted) return;
+    [].forEach.call(document.querySelectorAll('.metrocard,.capri-ride,.express'),function(n){ n.remove(); });
+    map.classList.remove('departing'); map.classList.remove('riding'); [].forEach.call(map.querySelectorAll('.picked'),function(n){ n.classList.remove('picked'); });
+    band.style.opacity=''; if(window.OA) OA.express=0; open(false); });
 })();

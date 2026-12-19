@@ -53,17 +53,17 @@
 
 /* interaction methods */
 .methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.methods figure{display:grid;gap:18px;justify-items:center;padding:28px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(16,16,18,.88)}
+.methods figure{display:grid;gap:18px;justify-items:center;padding:28px 20px;border:1px solid var(--line);border-radius:0;background:rgba(16,16,18,.88)}
 .methods figcaption{display:grid;gap:6px;text-align:center;color:var(--gray);line-height:1.6;font-size:15px}
 .methods figcaption .label{color:var(--purple-text)}
 .methods figcaption b{color:var(--white);font-size:19px}
 
 /* swatches */
 .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
-.swatches div{display:grid;gap:6px;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(16,16,18,.88)}
-.sw{display:block;height:90px;border-radius:12px;margin-bottom:8px}
+.swatches div{display:grid;gap:6px;padding:20px;border:1px solid var(--line);border-radius:0;background:rgba(16,16,18,.88)}
+.sw{display:block;height:90px;border-radius:0;margin-bottom:8px}
 .glass-sw{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2)}
-.swatches small{color:var(--gray);font:14px/1.5 Arial,Helvetica,sans-serif;letter-spacing:0}
+.swatches small{color:var(--gray);font:14px/1.5 var(--sans);letter-spacing:0}
 
 /* journeys */
 .cc-journeys{display:grid;gap:64px;margin-top:56px}
@@ -93,7 +93,7 @@
 @media(max-width:900px){.duo-pair{grid-template-columns:1fr;gap:0}}
 
 /* mobile carousels: swipe sideways instead of a very long scroll */
-.swipe-hint{display:none;margin-top:12px;font:11px monospace;letter-spacing:1.4px;color:var(--dim)}
+.swipe-hint{display:none;margin-top:12px;font:.75rem var(--mono);letter-spacing:1.4px;color:var(--dim)}
 .phones{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .phones .phone{scroll-snap-align:start}
 @media(max-width:900px){
@@ -163,7 +163,7 @@
 
 /* journey steps: each screen carries its own step caption */
 .jstep{display:grid;gap:10px;justify-items:start;margin:0;scroll-snap-align:start}
-.jstep figcaption{font:11px monospace;letter-spacing:1.4px;color:var(--gray)}
+.jstep figcaption{font:11px var(--mono);letter-spacing:1.4px;color:var(--gray)}
 .jstep figcaption span{color:var(--purple-text)}
 @media(max-width:900px){
   .cc-journeys{gap:56px;margin-top:36px}

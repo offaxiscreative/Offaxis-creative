@@ -5,6 +5,7 @@
   if(!els.length) return;
   var t=299, base='Return within {t} to avoid −20 REP.';
   setInterval(function(){
+    if(window.OA&&OA.motionOff) return;   // paused from the footer
     t = t<=0 ? 299 : t-1;
     var s=('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2);
     els.forEach(function(e){ e.textContent=base.replace('{t}',s); });

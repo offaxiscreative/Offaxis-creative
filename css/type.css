@@ -4,7 +4,9 @@
    Loaded last on every page so it settles the type sizes in one place.
    Seven sans sizes and three mono label sizes, each with one job:
 
-   SANS (Arial, bold for headings)
+   DISPLAY (Archivo): h1 and h2
+   SANS (Inter): everything else that is read
+   MONO (IBM Plex Mono): uppercase labels
      Title      page and case-study h1 ............ 52 to 120px
      Section    h2 ................................ 30 to 50px
      Statement  problem / how-might-we / big lines  22 to 32px
@@ -17,20 +19,20 @@
    MONO (uppercase labels)
      Eyebrow    section number (001 / OVERVIEW) ... 14px
      Tag        card labels, field names .......... 12px
-     Meta       figure captions, sources .......... 11px
+     Meta       figure captions, sources .......... 12px
    ========================================================================== */
 :root{
-  --t-title:clamp(52px,8vw,120px);
-  --t-section:clamp(30px,3.6vw,50px);
-  --t-statement:clamp(22px,2.3vw,32px);
-  --t-card:22px;
-  --t-minor:18px;
-  --t-lede:18px;
-  --t-body:16px;
-  --t-small:15px;
-  --t-eyebrow:14px;
-  --t-tag:12px;
-  --t-meta:11px;
+  --t-title:clamp(3.25rem,8vw,7.5rem);
+  --t-section:clamp(1.875rem,3.6vw,3.125rem);
+  --t-statement:clamp(1.375rem,2.3vw,2rem);
+  --t-card:1.375rem;
+  --t-minor:1.125rem;
+  --t-lede:1.125rem;
+  --t-body:1rem;
+  --t-small:.9375rem;
+  --t-eyebrow:.875rem;
+  --t-tag:.75rem;
+  --t-meta:.75rem;
 }
 
 /* ---------- base rhythm for case-study text (set first so the specific rules below can override it) ---------- */
@@ -40,7 +42,7 @@
 /* ---------- titles ---------- */
 .page-title,.resume>h1,.contact h1{font-size:var(--t-title);line-height:.9;letter-spacing:-.04em}
 /* case-study titles share the hero with a photo, so they scale with their half of the screen */
-.case-hero h1{font-size:clamp(46px,7.1vw,104px);line-height:.9;letter-spacing:-.04em}
+.case-hero h1{font-size:clamp(2.875rem,7.1vw,6.5rem);line-height:.9;letter-spacing:-.04em}
 .case h2{font-size:var(--t-section);line-height:1.04}
 
 /* ---------- statements: one size for every big bold line inside a case study ---------- */
@@ -53,7 +55,7 @@
 
 /* ---------- card titles (h3) ---------- */
 .card h3,.person h3,.scenario h3,.cc-journey h3,.proto-side h3,.ll-pair-text h3,.resume-main h3{font-size:var(--t-card);line-height:1.25;letter-spacing:-.01em}
-.ll-id h3{font-size:28px;line-height:1.15}   /* the one featured subject card */
+.ll-id h3{font-size:1.75rem;line-height:1.15}   /* the one featured subject card */
 
 /* ---------- minor bold titles ---------- */
 .methods figcaption b,.ll-journey li b,.ll-flow .node b,.mw-pillars b{font-size:var(--t-minor);line-height:1.3}
@@ -72,3 +74,7 @@
 .facts dt,.person dt,.case .person dt,.ll-id dt{font-size:var(--t-tag);letter-spacing:1.5px}
 .case-photo figcaption,.jstep figcaption,.case .jstep figcaption,.sizes figcaption,
 .person .meta,.case .person .meta,.person .tag,.mw-evidence figcaption,.mw-src,.mw-credit{font-size:var(--t-meta);letter-spacing:1.4px;line-height:1.5}
+
+/* ---------- families: Archivo for the two headline levels, tuned a little looser than Arial was ---------- */
+h1,h2{font-family:var(--display)}
+.hero h1{letter-spacing:-.04em}

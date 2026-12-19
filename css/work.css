@@ -1,15 +1,15 @@
-.intro{max-width:560px;color:var(--gray);font-size:18px;line-height:1.7;margin:25px 0 50px}
+.intro{max-width:560px;color:var(--gray);font-size:1.125rem;line-height:1.7;margin:25px 0 50px}
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 30px}
 .work-item{min-width:0}
 
 /* the whole card is one button */
 .work-open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
-.work-image{display:block;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color var(--dur-press) ease}
+.work-image{display:block;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);border-radius:0;background:var(--surface);transition:border-color var(--dur-press) ease}
 .work-image img{width:100%;height:100%;object-fit:cover;transition:transform 300ms var(--ease-out)}
 .work-info{display:block;padding-top:16px}
-.work-meta{display:block;margin-bottom:10px;color:var(--purple-text);font:12px monospace;letter-spacing:1.4px}
-.work-title{display:block;font-size:25px;font-weight:700;margin-bottom:6px}
-.work-type{display:block;color:var(--gray);font-size:15px}
+.work-meta{display:block;margin-bottom:10px;color:var(--purple-text);font:.75rem var(--mono);letter-spacing:1.4px}
+.work-title{display:block;font-size:1.5625rem;font-weight:700;margin-bottom:6px}
+.work-type{display:block;color:var(--gray);font-size:.9375rem}
 .work-open:focus-visible{outline:none}
 .work-open:focus-visible .work-image{outline:2px solid var(--purple);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){
@@ -33,19 +33,19 @@
 .project-dialog.closing::backdrop{background:rgba(0,0,0,0);transition-duration:var(--dur-exit)}
 
 .dialog-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;min-height:60px;border-bottom:1px solid var(--line);background:rgba(8,8,10,.96)}
-.dialog-close{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;border:0;background:none;color:var(--gray);font:13px monospace;letter-spacing:1.5px;cursor:pointer;transition:color var(--dur-press) ease}
+.dialog-close{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;border:0;background:none;color:var(--gray);font:.8125rem var(--mono);letter-spacing:1.5px;cursor:pointer;transition:color var(--dur-press) ease}
 .dialog-close:hover{color:var(--white)}
 .dialog-body{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr);gap:0 44px;padding:36px 28px 40px}
 .dialog-body .detail-text{position:sticky;top:96px;align-self:start}
 .dialog-body .detail-images{display:grid;gap:20px}
-.detail-meta{color:var(--purple-text);font:12px monospace;letter-spacing:1.4px;margin-bottom:14px}
-.dialog-body h2{font-size:clamp(32px,3.4vw,48px);line-height:.95;letter-spacing:-.03em;margin-bottom:22px}
+.detail-meta{color:var(--purple-text);font:.75rem var(--mono);letter-spacing:1.4px;margin-bottom:14px}
+.dialog-body h2{font-size:clamp(2rem,3.4vw,3rem);line-height:.95;letter-spacing:-.03em;margin-bottom:22px}
 .dialog-body .detail-text>p{color:var(--gray);line-height:1.7;margin-bottom:16px}
 .detail-facts{display:grid;gap:14px;margin:26px 0 30px;padding-top:20px;border-top:1px solid var(--line)}
-.detail-facts dt{color:var(--purple-text);font:11px monospace;letter-spacing:1.4px;margin-bottom:4px}
-.detail-facts dd{color:var(--white);font-size:15px}
-.dialog-body .detail-text>p.detail-note{color:var(--dim);font:11px/1.6 monospace;letter-spacing:.5px;margin-top:20px}
-.detail-media{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.detail-facts dt{color:var(--purple-text);font:.75rem var(--mono);letter-spacing:1.4px;margin-bottom:4px}
+.detail-facts dd{color:var(--white);font-size:.9375rem}
+.dialog-body .detail-text>p.detail-note{color:var(--dim);font:.75rem/1.6 var(--mono);letter-spacing:.5px;margin-top:20px}
+.detail-media{border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--surface)}
 .detail-media img{width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body.dialog-open{overflow:hidden}
@@ -59,5 +59,8 @@ body.dialog-open{overflow:hidden}
   .work-grid{grid-template-columns:1fr;gap:44px}
   .project-dialog{width:100vw;max-height:100dvh;height:100dvh;border:0}
 }
-.work-cta{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--purple-text);font:12px monospace;letter-spacing:1.4px}
+.work-cta{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--purple-text);font:.75rem var(--mono);letter-spacing:1.4px}
 @media(hover:hover) and (pointer:fine){.work-open:hover .work-cta .icon{transform:translateX(3px)}}
+
+/* project titles are real headings now; they keep the card look */
+.work-title{font-family:var(--sans);letter-spacing:0;line-height:1.3}

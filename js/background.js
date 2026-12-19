@@ -35,6 +35,7 @@
   }, {passive: true});
 
   function animate(now) {
+    if (window.OA && OA.motionOff) { requestAnimationFrame(animate); return; }   // paused from the footer
     const time = (now - start) / 1000;
 
     // wrap at 288px (the large purple tile) so neither grid layer ever jumps
