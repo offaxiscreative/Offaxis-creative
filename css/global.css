@@ -299,6 +299,7 @@ button.ht-stop:focus-visible{outline:2px solid var(--purple-text);outline-offset
 .ht-stop{filter:drop-shadow(0 0 calc(var(--uv) * 6px) rgba(190,90,255,calc(var(--uv) * .5)))}
 /* CAPRI on the platform: a silhouette until the cursor is on her. Her button ignores the nearby glow the other secrets get. */
 .capri-uv{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.capri-uv.under{z-index:-1}
 .capri-hot{--uv:0!important;z-index:3}   /* she is in front: where her button overlaps another secret's, hers wins */
 .capri-hot:focus-visible{--uv:1!important}
 @media (hover:hover) and (pointer:fine){.capri-hot:hover{--uv:1!important}}
@@ -547,3 +548,20 @@ button.ht-stop::after,.ht-tv::after{content:"";position:absolute;left:50%;top:50
   .capri-call{left:auto;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .capri-chat{left:10px;right:10px}
 }
+
+/* nav logo: the O/A mark */
+.logo .logo-mark{display:block;width:auto;height:40px}
+@media(max-width:760px){.logo .logo-mark{height:36px}}
+
+/* studio sign: a lit box like the ON AIR light outside a recording room, in the site's own purple.
+   It flickers on once when the page loads, then stays lit. */
+.onair{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid var(--purple);background:linear-gradient(180deg,rgba(118,87,255,.30),rgba(118,87,255,.16));color:var(--white);font:500 .8125rem var(--mono);letter-spacing:2.4px;white-space:nowrap;text-shadow:0 0 12px rgba(154,133,255,.95),0 0 2px rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(118,87,255,.25),0 0 28px rgba(118,87,255,.45),inset 0 0 18px rgba(118,87,255,.35);animation:onair-on 900ms steps(1,end) 1 both}
+.onair::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(241,241,239,.16) 1px,transparent 1.2px);background-size:5px 5px;mix-blend-mode:screen;opacity:.5}
+.onair-lamp{flex:none;width:8px;height:8px;border-radius:50%;background:var(--white);box-shadow:0 0 10px 2px rgba(154,133,255,.95)}
+@keyframes onair-on{0%{opacity:.15}18%{opacity:1}26%{opacity:.25}40%{opacity:1}48%{opacity:.5}60%,100%{opacity:1}}
+html.motion-off .onair{animation:none}
+@media (prefers-reduced-motion:reduce){.onair{animation:none}}
+@media(max-width:360px){.onair{letter-spacing:1.4px;padding:0 16px}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.case-hero .button+.button{margin-left:10px}
+@media(max-width:560px){.case-hero .button+.button{margin:10px 0 0}}

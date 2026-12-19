@@ -35,11 +35,13 @@
   // tiny found counter in the footer: says there's something to find, not what or where
   var counter=null, foot=document.querySelector('footer p:last-child');
   if(foot){ counter=document.createElement('span'); counter.className='oa-found'; foot.appendChild(document.createTextNode(' / ')); foot.appendChild(counter); }
-  function count(){ if(!counter) return; var n=Object.keys(load()).length; counter.textContent='\u25C7 '+n+'/'+TOTAL+' FOUND'; counter.classList.toggle('all',n>=TOTAL); }
+  // only secrets that exist today count, so an old save can never push the number past what is built
+  function found(){ var g=load(), n=0; for(var k in LIST) if(g[k]) n++; return n; }
+  function count(){ if(!counter) return; var n=found(); counter.textContent='\u25C7 '+n+'/'+TOTAL+' FOUND'; counter.classList.toggle('all',n>=TOTAL-1); }
   count();
   function unlock(id){
-    var got=load(); if(got[id]) return; got[id]=1; save(got);
-    show(LIST[id],Object.keys(got).length); count();
+    if(!LIST[id]) return; var got=load(); if(got[id]) return; got[id]=1; save(got);
+    show(LIST[id],found()); count();
     if(counter){ counter.classList.remove('tick'); void counter.offsetWidth; counter.classList.add('tick'); }
   }
   window.OAunlock=unlock;

@@ -8,3 +8,8 @@
 .lost .page-title span{color:var(--purple)}
 .lost p:not(.label){max-width:440px;margin:28px 0 40px;color:var(--gray);line-height:1.7}
 .lost-actions{display:flex;flex-wrap:wrap;gap:16px}
+
+.legal-body ul{margin:12px 0 14px;padding-left:20px;color:var(--gray);font-size:1rem;line-height:1.7}
+.legal-body li{margin:6px 0}
+.legal-body p+p{margin-top:12px}
+.legal-body strong{color:var(--white);font-weight:600}

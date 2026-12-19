@@ -75,3 +75,20 @@
   for (let img = first.closest('[role="img"]'); img; img = img.parentElement && img.parentElement.closest('[role="img"]')) first = img;
   first.parentNode.insertBefore(kb, first);
 })();
+
+// Page nav: mark the section in view, and keep its link visible in the row.
+(() => {
+  const links = [...document.querySelectorAll(".case-toc a")];
+  if (!links.length) return;
+  const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  const row = document.querySelector(".case-toc ol");
+  let cur = -1, t = 0;
+  const set = i => {
+    if (i === cur) return; cur = i;
+    links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    if (i >= 0) row.scrollTo({left: links[i].offsetLeft - row.offsetLeft - 40, behavior: "auto"});
+  };
+  const pick = () => { let best = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= innerHeight * 0.4) best = i; }); set(best); };
+  addEventListener("scroll", () => { if (t) return; t = setTimeout(() => { t = 0; pick(); }, 80); }, {passive: true});
+  pick();
+})();

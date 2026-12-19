@@ -72,7 +72,7 @@
   });
 
   // ---- loading screen between pages: she holds the bar while the next page loads ----
-  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO'};
+  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','brand':'BRAND','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO','netrun-deck':'NETRUN DECK','rin':'RIN'};
   var load=document.createElement('div'); load.className='capri-load'; load.setAttribute('role','status'); load.setAttribute('aria-live','polite');
   load.innerHTML='<div><img class="capri-img" alt="" src="'+IMG+'capri-loading-lg.png"><small>LOADING</small><b></b><i><u></u></i></div>';
   document.body.appendChild(load);
@@ -160,7 +160,7 @@
     // ---- hello: first page of a visit, in words that fit the page. #hi replays it ----
     var seenHi=location.hash==='#hi'?null:ss('oa-capri-hi');
     if(!seenHi){ ss('oa-capri-hi','1');
-      var go=function(){ var h=SCRIPT.hello||{}, line=h[PAGE]||h['default']; if(line){ line=Object.assign({},line); if(SCRIPT.panel) line.ask=true; } say(line,9000); };
+      var go=function(){ var h=SCRIPT.hello||{}, line=h[PAGE]||h['default']; if(line){ line=Object.assign({},line); if(SCRIPT.panel) line.ask=true; if(!line.links) line.links=[{label:'COME MEET ME',href:PAGE==='brand'?'#capri':'/brand#capri'}]; } say(line,9000); };
       Promise.race([ready,new Promise(function(r){ setTimeout(r,1500); })]).then(function(){ setTimeout(go,300); });
     } else call.classList.add('on');
 

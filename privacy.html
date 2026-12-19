@@ -24,20 +24,21 @@
   <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/global.css?v=20261218e">
-  <link rel="stylesheet" href="css/legal.css?v=20261218e">
-  <link rel="stylesheet" href="css/type.css?v=20261218e">
-  <script src="js/motion.js?v=20261218e"></script>
+  <link rel="stylesheet" href="css/global.css?v=20261219u">
+  <link rel="stylesheet" href="css/legal.css?v=20261219u">
+  <link rel="stylesheet" href="css/type.css?v=20261219u">
+  <script src="js/motion.js?v=20261219u"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
 <header>
-  <a class="logo" href="./" aria-label="OFF/AXIS home"><img src="images/offaxis-wordmark.svg" alt="" width="135" height="24"></a>
+  <a class="logo" href="./" aria-label="OFF/AXIS home"><img class="logo-mark" src="images/offaxis-mark-on-dark.svg" alt="" width="61" height="40"></a>
   <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span></button>
   <nav id="site-nav" aria-label="Main">
     <a href="./">HOME</a>
     <a href="/work">WORK</a>
     <a href="./#about">ABOUT</a>
+    <a href="/brand">BRAND</a>
     <a href="/resume">RESUME</a>
     <a href="/contact">CONTACT</a>
   </nav>
@@ -47,20 +48,46 @@
   <div class="ht-slot sl-privacy" aria-hidden="true"><canvas data-scene="cams" data-anim="1"></canvas></div>
   <p class="label purple">PRIVACY</p>
   <h1 class="page-title">PRIVACY.</h1>
-  <p class="legal-date">Effective November 24, 2026</p>
+  <p class="legal-date">Effective December 19, 2026</p>
 
   <div class="legal-body">
     <h2>Who runs this site</h2>
-    <p>offaxis-creative.com is the personal portfolio of Kevin Cornejo (OFF/AXIS), based in New York. Questions about this policy can be sent through the <a href="/contact">contact form</a>.</p>
+    <p>offaxis-creative.com is the personal portfolio of Kevin Cornejo (OFF/AXIS), based in New York. Questions about this policy can be sent through the <a href="/contact">contact form</a> or to <a href="mailto:offaxiscreative@gmail.com">offaxiscreative@gmail.com</a>.</p>
 
-    <h2>What I collect</h2>
-    <p>Only what you type into the contact form: your name, email address, an optional subject, and your message. I use it to read and reply to your message, and for nothing else. I don’t sell it, share it for marketing, or add you to a mailing list.</p>
+    <h2>The short version</h2>
+    <p>No ads, no analytics, no tracking cookies. The only personal details I receive are the ones you send me yourself. A few settings are saved in your own browser so the site remembers them, and they never leave it.</p>
 
-    <h2>Who handles it</h2>
+    <h2>What you send me</h2>
+    <p><strong>Contact form:</strong> your name, email address, an optional subject, and your message. I use them to read and reply to you, and for nothing else. I don’t sell them, share them for marketing, or add you to a mailing list.</p>
     <p>Form messages are delivered by <a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">Formspree</a>, which stores the submission and forwards it to my email. Formspree handles it under its own privacy policy, linked from its website.</p>
+    <p><strong>Email:</strong> if you write to me directly, I get your address and whatever you put in the message, the same as any email.</p>
 
-    <h2>Cookies and tracking</h2>
-    <p>This site doesn’t use cookies, analytics, ad pixels or other tracking. Links to LinkedIn take you to that site, which has its own policy. The site asks <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo</a> for the current New York weather so the scenes can show rain or snow; that request comes from your browser, so Open-Meteo sees your IP address, but nothing about you is sent with it. Hidden achievements you find on the site are saved only in your own browser and never sent anywhere.</p>
+    <h2>What stays in your browser</h2>
+    <p>This site doesn’t set cookies. It does save a few small things in your browser’s own storage, and none of them are sent to me or anyone else:</p>
+    <ul>
+      <li>Your motion setting, if you turn the animations off in the footer.</li>
+      <li>Which hidden achievements you have found.</li>
+      <li>Short notes that last until you close the tab, such as whether CAPRI has already said hello and the last weather reading.</li>
+      <li>If you play <a href="/rin">RIN</a>, your progress and game settings.</li>
+    </ul>
+    <p>Clearing your browser’s site data removes all of it.</p>
+
+    <h2>Other services your browser contacts</h2>
+    <p><strong>Weather:</strong> the site asks <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo</a> for the current New York weather so the scenes can show rain or snow. That request comes from your browser, so Open-Meteo sees your IP address, but nothing else about you is sent with it.</p>
+    <p><strong>Hosting:</strong> the site’s files are stored on GitHub Pages and delivered through Cloudflare. Like any web host, they see your IP address and basic technical details of each request, and may keep short-term logs to run the service and block abuse. I don’t use those logs to identify visitors.</p>
+    <p>Fonts, images, video and sound are all served from this site. CAPRI’s voice and the videos only play when you press play.</p>
+
+    <h2>The Netrun Deck app</h2>
+    <p><a href="/netrun-deck">Netrun Deck</a> is a separate web app, built for my own tabletop group. If you open it and join a table, it works differently from the rest of this site:</p>
+    <ul>
+      <li>It uses Google’s Firebase service to sign you in and keep everyone at the table in sync. You can join without an account, or choose to sign in with Google, in which case Google tells the app your basic account details so it can recognize you.</li>
+      <li>It stores what you enter while playing, such as your character, gear, messages and trades, so the game master and other players at your table can see them.</li>
+      <li>It saves a few notes in your browser, such as which alerts you have already seen.</li>
+    </ul>
+    <p>If you joined a table and want your data removed, ask me and I’ll delete it.</p>
+
+    <h2>Links to other sites</h2>
+    <p>Links to LinkedIn, Discord, research papers and other sites take you off this one. Each has its own privacy policy.</p>
 
     <h2>How long I keep it</h2>
     <p>I keep messages as long as needed to reply and follow up, and delete them when they’re no longer needed. You can ask me to delete your message at any time.</p>
@@ -80,12 +107,12 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy" aria-current="page">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/background.js?v=20261218e"></script>
-  <script src="js/navigation.js?v=20261218e"></script>
-  <script src="js/nyc.js?v=20261218e"></script>
-  <script src="js/scenes.js?v=20261218e"></script>
-  <script src="js/subway.js?v=20261218e"></script>
-  <script src="js/eggs.js?v=20261218e"></script>
-  <script src="js/capri.js?v=20261218e"></script>
+  <script src="js/background.js?v=20261219u"></script>
+  <script src="js/navigation.js?v=20261219u"></script>
+  <script src="js/nyc.js?v=20261219u"></script>
+  <script src="js/scenes.js?v=20261219u"></script>
+  <script src="js/subway.js?v=20261219u"></script>
+  <script src="js/eggs.js?v=20261219u"></script>
+  <script src="js/capri.js?v=20261219u"></script>
 </body>
 </html>

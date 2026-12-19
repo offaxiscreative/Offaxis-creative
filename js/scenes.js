@@ -978,7 +978,8 @@
     var sm=it.sm||(it.sm=document.createElement('canvas')); if(sm.width!==cols||sm.height!==rows){ sm.width=cols; sm.height=rows; }
     var mc=it.mc||(it.mc=sm.getContext('2d',{willReadFrequently:true})); mc.drawImage(s,0,0,cols,rows);
     var d=mc.getImageData(0,0,cols,rows).data, c=it.ctx, max=it.step*.5, step=it.step, i, x, y;
-    var cur=(it.cur&&it.cur.length===n)?it.cur:(it.cur=new Uint8Array(n)), prev=(it.prev&&it.prev.length===n)?it.prev:null, need=null;   // prev = the brightness each cell was last printed at
+    var cur=(it.cur&&it.cur.length===n)?it.cur:(it.cur=new Uint8Array(n)), prev=(it.prev&&it.prev.length===n)?it.prev:null, need=null, nowp=performance.now();   // prev = the brightness each cell was last printed at
+    if(prev&&nowp-(it.fullAt||0)>1200) prev=null;   // and about once a second print everything anyway: a phone can throw a canvas's picture away (page in the background, low memory) without telling the page, and the scene has to heal
     for(i=0;i<n;i++) cur[i]=d[i*4];
     if(prev){ var TW=12, TH=6, tc=Math.ceil(cols/TW), tr=Math.ceil(rows/TH), dirty=[], cw=it.cv.width, chh=it.cv.height, td=(it.td&&it.td.length===tc*tr)?it.td:(it.td=new Uint8Array(tc*tr)); td.fill(0);
       for(y=0;y<rows;y++){ var o=y*cols; for(x=0;x<cols;x++){ var df=cur[o+x]-prev[o+x]; if(df>1||df<-1){       // a dot spills a little into the cells around it, so a changed cell also wakes the tiles its dot reaches
@@ -1001,7 +1002,7 @@
       for(var y=0;y<rows;y++){ var ro=(y&1)*step*.5, o=y*cols; for(var x=0;x<cols;x++){ if(need&&!need[o+x]) continue; var v=cur[o+x]/255; if(v<.12) continue; v=(v-.12)/.88;
         var rad=Math.min(max,Math.sqrt(v)*max*L[3]); if(rad<.45) continue; var px=x*step+ro+L[1], py=y*step+L[2]; c.moveTo(px+rad,py); c.arc(px,py,rad,0,6.2832); } }
       c.fill(); });
-    c.globalCompositeOperation='source-over'; if(need) c.restore(); else { if(!prev) prev=it.prev=new Uint8Array(n); prev.set(cur); }
+    c.globalCompositeOperation='source-over'; if(need) c.restore(); else { var pv=(it.prev&&it.prev.length===n)?it.prev:(it.prev=new Uint8Array(n)); pv.set(cur); it.fullAt=nowp; }
     if(it.cv._stamps) drawUV(it);
     if(OA.panning&&it.cv.dataset.scene==='station') placeStop();
   }
@@ -1015,7 +1016,7 @@
       if(uvPt){ var lx=uvPt[0]-cr.left, ly=uvPt[1]-cr.top; on=lx>=bx&&lx<=bx+bw&&ly>=by&&ly<=by+bh; }
       if(now<(it.cv._capShow||0)||capBtn.matches(':focus-visible')) on=true; }
     else if(!capBtn.matches(':focus-visible')) capBtn.style.display='none';   // off stage: hide her button, unless a keyboard user is on it (hiding it would throw their focus away)
-    var uvc=it.cv._uvc; if(!uvc){ if(!on) return; uvc=it.cv._uvc=document.createElement('canvas'); uvc.className='capri-uv'; uvc.setAttribute('aria-hidden','true'); document.body.appendChild(uvc); }
+    var uvc=it.cv._uvc; if(!uvc){ if(!on) return; uvc=it.cv._uvc=document.createElement('canvas'); uvc.className='capri-uv'+(it.cv.closest('.ht-slot')?' under':''); uvc.setAttribute('aria-hidden','true'); document.body.appendChild(uvc); }   // in a slot behind the page content she stays behind the text
     var dt=Math.min(.25,(now-(uvc._t||now))/1000), lit=uvc._lit||0; uvc._t=now;
     lit=(reduce||OA.motionOff)?(on?1:0):lit+((on?1:0)-lit)*Math.min(1,dt/(on?.07:.14)); if(lit<.03) lit=0; if(lit>.97) lit=1; uvc._lit=lit;
     if(!lit&&!uvc._ink) return;
@@ -1063,7 +1064,11 @@
   var ro=new ResizeObserver(function(){measureStop(); items.forEach(function(it){size(it);render(it);}); placeStop();}); items.forEach(function(it){ro.observe(it.cv.parentNode);});
 
   // reveal + animate while visible
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){var it=items.filter(function(i){return i.cv===e.target;})[0]; it.vis=e.isIntersecting; if(e.isIntersecting) e.target.classList.add('in');});},{rootMargin:'0px 0px -10% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var it=items.filter(function(i){return i.cv===e.target;})[0]; if(e.isIntersecting&&!it.vis) it.prev=null; it.vis=e.isIntersecting; if(e.isIntersecting) e.target.classList.add('in');});},{rootMargin:'0px 0px -10% 0px'});
+  // coming back to the page (another tab or app, the Back button) or getting a lost canvas back: print every scene in full again, the still ones too
+  function reprint(){ items.forEach(function(it){ it.prev=null; if(it.W) render(it); }); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) reprint(); }); addEventListener('pageshow',reprint);
+  items.forEach(function(it){ it.cv.addEventListener('contextrestored',function(){ it.prev=null; if(it.W) render(it); }); });
   items.forEach(function(it){io.observe(it.cv);});
   if(reduce){ items.forEach(function(it){it.cv.classList.add('in');}); return; }
   var last=0, acc=0;

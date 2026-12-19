@@ -1,34 +1,179 @@
 {
-  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
-
+  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, brand, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu, netrun-deck, rin. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
   "hello": {
-    "default": { "pose": "bye", "title": "HI, I'M CAPRI.", "text": "Kevin's mascot. Welcome to OFF/AXIS." },
-    "work": { "pose": "present", "title": "HI, I'M CAPRI.", "text": "You found the archive. Four case studies, zero filler." },
-    "resume": { "pose": "salute", "title": "HI, I'M CAPRI.", "text": "Straight to the resume? Efficient. I respect it." },
-    "contact": { "pose": "oncall", "title": "HI, I'M CAPRI.", "text": "Here to say hi to Kevin? Good call. The form goes right to him." },
-    "bubble-keyboard": { "pose": "point", "title": "HI, I'M CAPRI.", "text": "Ever fat-fingered a watch reply? This one's for you." },
-    "campusconnect": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Navigation you can play. Yes, it's pinball. Yes, on purpose." },
-    "lifeline": { "pose": "search", "title": "HI, I'M CAPRI.", "text": "Relax, it's speculative. Nobody is scoring your commute. Yet." },
-    "mw4-menu": { "pose": "gaming", "title": "HI, I'M CAPRI.", "text": "Fixing a game lobby. Kevin had opinions, clearly." }
-  },
-
-  "peeks": {
-    "end": {
-      "home": { "pose": "point", "text": "Bottom of the page already? The station sign down there goes somewhere.", "links": [ { "label": "SEE THE WORK", "href": "/work" } ] },
-      "work": { "pose": "present", "text": "Can't pick? Start with the pinball one. I'm not biased.", "links": [ { "label": "CAMPUSCONNECT", "href": "/campusconnect" } ] },
-      "resume": { "pose": "search", "text": "Want it for later? Same thing, as a PDF.", "links": [ { "label": "DOWNLOAD PDF", "href": "/Kevin-Cornejo-Resume.pdf", "download": true } ] },
-      "bubble-keyboard": { "pose": "thumbs-up", "text": "You read the whole thing. Next one's a pinball campus app.", "links": [ { "label": "NEXT: CAMPUSCONNECT", "href": "/campusconnect" } ] },
-      "campusconnect": { "pose": "thumbs-up", "text": "Made it to the end. Next up, the creepy one.", "links": [ { "label": "NEXT: LIFELINE", "href": "/lifeline" } ] },
-      "lifeline": { "pose": "thumbs-up", "text": "Still compliant? Good. Next one is a game lobby.", "links": [ { "label": "NEXT: MENU ZERO", "href": "/mw4-menu" } ] },
-      "mw4-menu": { "pose": "thumbs-up", "text": "That's all four. Want to tell Kevin which one won?", "links": [ { "label": "MESSAGE KEVIN", "href": "/contact" } ] }
+    "default": {
+      "pose": "bye",
+      "title": "HI, I'M CAPRI.",
+      "text": "Kevin's mascot. Welcome to OFF/AXIS."
+    },
+    "work": {
+      "pose": "present",
+      "title": "HI, I'M CAPRI.",
+      "text": "You found the archive. Six case studies, zero filler."
+    },
+    "resume": {
+      "pose": "salute",
+      "title": "HI, I'M CAPRI.",
+      "text": "Straight to the resume? Efficient. I respect it."
+    },
+    "brand": {
+      "pose": "present",
+      "title": "HI, I'M CAPRI.",
+      "text": "This page explains me. Section 006. I checked."
+    },
+    "contact": {
+      "pose": "oncall",
+      "title": "HI, I'M CAPRI.",
+      "text": "Here to say hi to Kevin? Good call. The form goes right to him."
+    },
+    "bubble-keyboard": {
+      "pose": "point",
+      "title": "HI, I'M CAPRI.",
+      "text": "Ever fat-fingered a watch reply? This one's for you."
+    },
+    "campusconnect": {
+      "pose": "gaming",
+      "title": "HI, I'M CAPRI.",
+      "text": "Navigation you can play. Yes, it's pinball. Yes, on purpose."
+    },
+    "lifeline": {
+      "pose": "search",
+      "title": "HI, I'M CAPRI.",
+      "text": "Relax, it's speculative. Nobody is scoring your commute. Yet."
+    },
+    "mw4-menu": {
+      "pose": "gaming",
+      "title": "HI, I'M CAPRI.",
+      "text": "Fixing a game lobby. Kevin had opinions, clearly."
+    },
+    "netrun-deck": {
+      "pose": "present",
+      "title": "HI, I'M CAPRI.",
+      "text": "Phones at the D&D table, on purpose this time."
+    },
+    "rin": {
+      "pose": "gaming",
+      "title": "HI, I'M CAPRI.",
+      "text": "Kevin made a whole game. I'm not in it. I'm fine."
     }
   },
-
+  "peeks": {
+    "end": {
+      "home": {
+        "pose": "point",
+        "text": "Bottom of the page already? The station sign down there goes somewhere.",
+        "links": [
+          {
+            "label": "SEE THE WORK",
+            "href": "/work"
+          }
+        ]
+      },
+      "work": {
+        "pose": "present",
+        "text": "Can't pick? Start at the top. That one is a real, working app.",
+        "links": [
+          {
+            "label": "NETRUN DECK",
+            "href": "/netrun-deck"
+          }
+        ]
+      },
+      "resume": {
+        "pose": "search",
+        "text": "Want it for later? Same thing, as a PDF.",
+        "links": [
+          {
+            "label": "DOWNLOAD PDF",
+            "href": "/Kevin-Cornejo-Resume.pdf",
+            "download": true
+          }
+        ]
+      },
+      "bubble-keyboard": {
+        "pose": "thumbs-up",
+        "text": "One more. Last stop is the creepy one.",
+        "links": [
+          {
+            "label": "NEXT: LIFELINE",
+            "href": "/lifeline"
+          }
+        ]
+      },
+      "campusconnect": {
+        "pose": "thumbs-up",
+        "text": "Made it to the end. Next up, a keyboard for your wrist.",
+        "links": [
+          {
+            "label": "NEXT: BUBBLE KEYBOARD",
+            "href": "/bubble-keyboard"
+          }
+        ]
+      },
+      "lifeline": {
+        "pose": "thumbs-up",
+        "text": "That's all six. Still compliant? Tell Kevin which one won.",
+        "links": [
+          {
+            "label": "MESSAGE KEVIN",
+            "href": "/contact"
+          }
+        ]
+      },
+      "mw4-menu": {
+        "pose": "thumbs-up",
+        "text": "Halfway. Next one's a pinball campus app.",
+        "links": [
+          {
+            "label": "NEXT: CAMPUSCONNECT",
+            "href": "/campusconnect"
+          }
+        ]
+      },
+      "netrun-deck": {
+        "pose": "thumbs-up",
+        "text": "You read the whole thing. The next one you can actually play.",
+        "links": [
+          {
+            "label": "NEXT: RIN",
+            "href": "/rin"
+          }
+        ]
+      },
+      "rin": {
+        "pose": "thumbs-up",
+        "text": "Go beat the Purge. Or keep reading: next is a game lobby.",
+        "links": [
+          {
+            "label": "PLAY RIN",
+            "href": "/play/rin-64def5/"
+          },
+          {
+            "label": "NEXT: MENU ZERO",
+            "href": "/mw4-menu"
+          }
+        ]
+      }
+    },
+    "fast": {
+      "pose": "search",
+      "text": "Whoa. Speed reading? The pictures are the good part. Slow down, I worked hard standing next to them."
+    },
+    "idle": {
+      "pose": "sleeping",
+      "after": 75,
+      "text": "Still there? No rush. I float either way."
+    }
+  },
   "panel": {
     "title": "ASK CAPRI",
     "note": "Pre-written answers. Nothing you click is sent anywhere.",
     "open": {
-      "default": "Hey. Ask me anything. Well, anything on this list."
+      "default": "Hey. Ask me anything. Well, anything on this list.",
+      "rin": "Ask away. I've watched Kevin lose to his own bosses.",
+      "lifeline": "Ask me anything. Your questions are not being scored.",
+      "netrun-deck": "Ask me anything. No roll required.",
+      "brand": "You're on my page. Ask the star anything."
     },
     "thinking": "...",
     "discord": "CHAT ON DISCORD",
@@ -41,10 +186,251 @@
     },
     "done": "That's all my material for now. Kevin's still writing me new bits."
   },
-
   "questions": [
-    {"id": "who", "q": "Who are you?", "pose": "salute", "a": "CAPRI. Cybernetic Assistant for Portable Research & Intel. I'm the OFF/AXIS mascot, and I float. Professionally.", "pages": ["*"]},
-    {"id": "hint", "q": "Give me a hint.", "repeat": true, "pose": "search", "pages": ["*"], "a": "Hints? Me? Okay, one. Maybe.", "hints": {"cat": "Someone on this block purrs. That's all I'm saying.", "rat": "Pizza is a love language. Even underground.", "cart": "Something out there smells amazing. Follow your nose.", "map": "Not every sign is just a sign."}, "allFound": "You found everything I'm allowed to talk about. Kevin says there's always one more. I'm not saying he's right. I'm not saying he's wrong.", "max": 2, "noMore": ["Two hints per visit. A girl's got to keep some secrets.", "Nope. I've said too much already. Kevin's watching.", "You've had your hints. The rest you earn."]},
-    {"id": "joke", "q": "Tell me a joke.", "repeat": true, "pose": "celebrate", "a": ["Why did the designer break up with the grid? She felt boxed in.", "I'd tell you a UDP joke, but you might not get it.", "A UX designer walks into a bar. Then a second one walks in, because the first door wasn't clearly labeled.", "How many designers does it take to change a light bulb? Does it have to be a light bulb?"], "pages": ["*"]}
+    {
+      "id": "who",
+      "q": "Who are you?",
+      "pose": "salute",
+      "a": "CAPRI. Cybernetic Assistant for Portable Research & Intel. I'm the OFF/AXIS mascot, and I float. Professionally.",
+      "pages": [
+        "*"
+      ]
+    },
+    {
+      "id": "hint",
+      "q": "Give me a hint.",
+      "repeat": true,
+      "pose": "search",
+      "pages": [
+        "*"
+      ],
+      "a": "Hints? Me? Okay, one. Maybe.",
+      "hints": {
+        "cat": "Someone on this block purrs. That's all I'm saying.",
+        "rat": "Pizza is a love language. Even underground.",
+        "cart": "Something out there smells amazing. Follow your nose.",
+        "map": "Not every sign is just a sign."
+      },
+      "allFound": "You found everything I'm allowed to talk about. Kevin says there's always one more. I'm not saying he's right. I'm not saying he's wrong.",
+      "max": 2,
+      "noMore": [
+        "Two hints per visit. A girl's got to keep some secrets.",
+        "Nope. I've said too much already. Kevin's watching.",
+        "You've had your hints. The rest you earn."
+      ]
+    },
+    {
+      "id": "joke",
+      "q": "Tell me a joke.",
+      "repeat": true,
+      "pose": "celebrate",
+      "a": [
+        "Why did the designer break up with the grid? She felt boxed in.",
+        "I'd tell you a UDP joke, but you might not get it.",
+        "A UX designer walks into a bar. Then a second one walks in, because the first door wasn't clearly labeled.",
+        "How many designers does it take to change a light bulb? Does it have to be a light bulb?",
+        "My favorite font? I don't have one. I'm not that type.",
+        "I asked Kevin for a raise. He gave me a higher z-index.",
+        "Why don't I walk? Have you seen the stairs at Atlantic Avenue?",
+        "I tried to make a subway joke, but it got delayed.",
+        "There are two hard things in design: naming layers, and Final_v7_REAL_final.",
+        "A designer's favorite exercise? Kerning. It's all about the space between.",
+        "Kevin says I'm a mascot, not a chatbot. I say I'm a mascot with boundaries.",
+        "Why did the pixel go to therapy? It felt like it was just one of many.",
+        "Dark mode isn't a feature here. It's a lifestyle.",
+        "I'd tell you a hamburger menu joke, but it's hidden three taps deep."
+      ],
+      "pages": [
+        "*"
+      ]
+    },
+    {
+      "id": "first",
+      "q": "Where should I start?",
+      "pose": "point",
+      "pages": [
+        "home",
+        "work",
+        "brand",
+        "resume",
+        "contact",
+        "privacy"
+      ],
+      "a": "Netrun Deck. It's a real app you can open on your phone, and the research behind it argued with Kevin. He lost. Good read.",
+      "links": [
+        {
+          "label": "NETRUN DECK",
+          "href": "/netrun-deck"
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "q": "Are you a real AI?",
+      "pose": "coding",
+      "pages": [
+        "*"
+      ],
+      "a": "On this site? Pre-written, every word. Kevin wrote my lines, so if a joke lands badly, you know who to message."
+    },
+    {
+      "id": "float",
+      "q": "Do you ever land?",
+      "pose": "latenight",
+      "pages": [
+        "*"
+      ],
+      "a": "Once. Did not care for it. Floors are just walls that gave up."
+    },
+    {
+      "id": "dots",
+      "q": "What's with the dots?",
+      "pose": "present",
+      "pages": [
+        "*"
+      ],
+      "a": "Halftone. The city on this site is printed in dots, like a newspaper that learned to move. Some of the dots are hiding things.",
+      "links": [
+        {
+          "label": "SEE THE BRAND PAGE",
+          "href": "/brand#city"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "q": "How many secrets are there?",
+      "pose": "search",
+      "pages": [
+        "*"
+      ],
+      "a": "More than you've found. Check the counter in the footer. It always says there's one more. That's not a bug. That's Kevin."
+    },
+    {
+      "id": "fav",
+      "q": "Which project is your favorite?",
+      "pose": "heart",
+      "pages": [
+        "*"
+      ],
+      "a": "RIN. I'm not in it. I've made peace with that. Mostly.",
+      "links": [
+        {
+          "label": "RIN",
+          "href": "/rin"
+        }
+      ]
+    },
+    {
+      "id": "hire",
+      "q": "Is Kevin open to work?",
+      "pose": "oncall",
+      "pages": [
+        "*"
+      ],
+      "a": "The sign on the home page says open to collaborating, and I don't change the sign. Say hi to him.",
+      "links": [
+        {
+          "label": "MESSAGE KEVIN",
+          "href": "/contact"
+        }
+      ]
+    },
+    {
+      "id": "nyc",
+      "q": "Why all the subway stuff?",
+      "pose": "salute",
+      "pages": [
+        "*"
+      ],
+      "a": "Kevin's a New Yorker. The city got into the site. I just ride it for free."
+    },
+    {
+      "id": "job",
+      "q": "What do you actually do here?",
+      "pose": "thumbs-up",
+      "pages": [
+        "*"
+      ],
+      "a": "Point at the good stuff. Hang out in the scenes. Judge your scroll speed. It's a full schedule."
+    },
+    {
+      "id": "rin-tip",
+      "q": "Any tips for the Purge?",
+      "pose": "gaming",
+      "pages": [
+        "rin"
+      ],
+      "a": "Pulse on each strike. It says so on the screen. In this game, reading is a mechanic."
+    },
+    {
+      "id": "nd-dnd",
+      "q": "Do you play D&D?",
+      "pose": "gaming",
+      "pages": [
+        "netrun-deck"
+      ],
+      "a": "I roll for initiative on everything. Opening this panel? Natural 20. You're welcome."
+    },
+    {
+      "id": "ll-rep",
+      "q": "What's my REP score?",
+      "pose": "search",
+      "pages": [
+        "lifeline"
+      ],
+      "a": "742. Kidding. I don't track you, and nothing you click here is sent anywhere. Lifeline would hate me."
+    },
+    {
+      "id": "cc-fast",
+      "q": "Is pinball really faster than a menu?",
+      "pose": "point",
+      "pages": [
+        "campusconnect"
+      ],
+      "a": "For grades, tap the target. For fun, shoot the ball. Both work. That's the whole trick."
+    },
+    {
+      "id": "bk-why",
+      "q": "Why bubbles?",
+      "pose": "point",
+      "pages": [
+        "bubble-keyboard"
+      ],
+      "a": "Bigger bubble, likelier letter. Your thumb does the rest. Tiny keys had their chance."
+    },
+    {
+      "id": "mw-official",
+      "q": "Is this an official redesign?",
+      "pose": "salute",
+      "pages": [
+        "mw4-menu"
+      ],
+      "a": "No. It's a fan concept. Nobody asked Kevin to fix the lobby. He had opinions and a free weekend."
+    },
+    {
+      "id": "res-line",
+      "q": "Sum up the resume in one line.",
+      "pose": "present",
+      "pages": [
+        "resume"
+      ],
+      "a": "He designs it, then he builds it. The rest is on the page, and I'm not reading it out loud."
+    },
+    {
+      "id": "brand-me",
+      "q": "Which section is about you?",
+      "pose": "heart",
+      "pages": [
+        "brand"
+      ],
+      "a": "006. It has my best angles. There's a button that makes me talk. Press it.",
+      "links": [
+        {
+          "label": "GO TO CAPRI",
+          "href": "#capri"
+        }
+      ]
+    }
   ]
 }
