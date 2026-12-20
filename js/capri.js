@@ -73,7 +73,7 @@
   });
 
   // ---- loading screen between pages: she holds the bar while the next page loads ----
-  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','brand':'BRAND','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO','netrun-deck':'NETRUN DECK','rin':'RIN'};
+  var NAMES={'':'HOME','index':'HOME','work':'WORK','resume':'RESUME','contact':'CONTACT','privacy':'PRIVACY','brand':'BRAND','bubble-keyboard':'BUBBLE KEYBOARD','campusconnect':'CAMPUSCONNECT','lifeline':'LIFELINE','mw4-menu':'MENU ZERO','netrun-deck':'NETRUN DECK','rin':'RIN','cards':'CARDS'};
   var load=document.createElement('div'); load.className='capri-load'; load.setAttribute('role','status'); load.setAttribute('aria-live','polite');
   load.innerHTML='<div><img class="capri-img" alt="" src="'+IMG+'capri-loading-lg.png"><small>LOADING</small><b></b><i><u></u></i></div>';
   document.body.appendChild(load);
@@ -155,6 +155,7 @@
       hi.addEventListener('mouseenter',function(){ clearTimeout(hiT); }); hi.addEventListener('mouseleave',function(){ arm(3000); });
       hi.addEventListener('focusin',function(){ clearTimeout(hiT); }); hi.addEventListener('focusout',function(){ arm(3000); });
       document.body.appendChild(hi); glitch(hi.firstChild); arm(ms||9000); };
+    window.OAcapriSay=say; window.OAcapriQuiet=function(){ hideHi(); if(panelOpen) closeChat(true); };   // cards.js: she talks about her cards
     // a peek happens at most once per page, and each kind only once per visit (per page for "end")
     var peek=function(kind,line,key){ if(!line||peeked||hi||panelOpen||ss(key)) return; peeked=true; ss(key,'1'); say(line,8000); };
 

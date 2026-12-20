@@ -1,6 +1,18 @@
 {
   "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, brand, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu, netrun-deck, rin. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
   "hello": {
+    "home": {
+      "pose": "present",
+      "title": "HI, I'M CAPRI.",
+      "text": "I collect broken things from the old internet. Want to see my cards?",
+      "links": [{"label": "SHOW ME", "href": "#cards"}]
+    },
+    "cards": {
+      "pose": "present",
+      "title": "YOU CAME BACK.",
+      "text": "Look all you want. Don't tap the virus. Okay, tap the virus.",
+      "links": []
+    },
     "default": {
       "pose": "bye",
       "title": "HI, I'M CAPRI.",
@@ -187,6 +199,7 @@
     "done": "That's all my material for now. Kevin's still writing me new bits."
   },
   "questions": [
+    {"id": "cards", "q": "Can I see your cards?", "pose": "present", "pin": true, "a": "I thought you would never ask. I have a spare pack, too.", "links": [{"label": "SHOW ME", "href": "#cards"}], "pages": ["*"]},
     {
       "id": "who",
       "q": "Who are you?",
