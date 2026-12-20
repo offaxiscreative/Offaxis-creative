@@ -162,7 +162,8 @@
     // ---- hello: first page of a visit, in words that fit the page. #hi replays it ----
     var seenHi=location.hash==='#hi'?null:ss('oa-capri-hi');
     if(!seenHi){ ss('oa-capri-hi','1');
-      var go=function(){ var h=SCRIPT.hello||{}, line=h[PAGE]||h['default']; if(line){ line=Object.assign({},line); if(SCRIPT.panel) line.ask=true; if(!line.links) line.links=[{label:'COME MEET ME',href:PAGE==='brand'?'#capri':'/brand#capri'}]; } say(line,9000); };
+      var go=function(){ if(document.querySelector('.rip:not(.slim)')){ call.classList.add('on'); return; }   // the Work page pack is already her invitation
+        var h=SCRIPT.hello||{}, line=h[PAGE]||h['default']; if(line){ line=Object.assign({},line); if(SCRIPT.panel) line.ask=true; if(!line.links) line.links=[{label:'COME MEET ME',href:PAGE==='brand'?'#capri':'/brand#capri'}]; } say(line,9000); };
       Promise.race([ready,new Promise(function(r){ setTimeout(r,1500); })]).then(function(){ setTimeout(go,300); });
     } else call.classList.add('on');
 
