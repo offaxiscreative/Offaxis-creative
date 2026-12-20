@@ -19,13 +19,14 @@
   if(get()) nav(false);
 
   // ---- the offer ----
+  function gl(){ try{ var c=document.createElement('canvas').getContext('webgl'); if(!c) return false; var x=c.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); return true; }catch(e){ return false; } }   // the pack needs 3D graphics
   var FAN=['patient-zero','horse','capri','pixel','firewall','chip','hand','phone'], dlg=null, app=null, torn=false, timer=0, lastFocus=null;
   function card(n){ var i=new Image(); i.src=IMG+'artifacts/card-'+n+'.webp'; i.alt=''; i.width=500; i.height=700; i.decoding='async'; return i; }
   function script(src){ return new Promise(function(ok,no){ if(window.OAArtifacts) return ok(); var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
   function layout(){ [].forEach.call(dlg.querySelectorAll('.cz-fan img'),function(im){ im.style.setProperty('--p',((+im.dataset.p+9)%8)); }); }
   function open(direct){
     if(get()&&!direct){ location.href='/cards'; return; }
-    if(dlg) return; lastFocus=document.activeElement; torn=false;
+    if(dlg) return; if(!gl()){ set(); location.href='/cards'; return; } lastFocus=document.activeElement; torn=false;
     dlg=document.createElement('dialog'); dlg.className='cz'; dlg.setAttribute('aria-labelledby','cz-t');
     dlg.innerHTML='<button type="button" class="cz-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>'+
       '<div class="cz-show"><div class="cz-fan" aria-hidden="true"></div><div class="cz-talk"><img class="capri-img" src="'+IMG+'capri/capri-present.png" alt=""><div><h2 id="cz-t">THESE ARE MINE.</h2><p>Twenty-eight things I dug out of the old internet. Some of them still bite.</p><p>I have a spare pack. You want it?</p><div class="cz-acts"><button type="button" class="button button-primary cz-take">TAKE THE PACK</button><button type="button" class="button cz-no">MAYBE LATER</button></div></div></div></div><div class="cz-app" hidden></div>';
@@ -57,5 +58,5 @@
   if(location.hash==='#cards') addEventListener('load',function(){ if(!onCards) open(); });
   // entering Work: CAPRI hands over a pack straight away, once per visit, until the cards are unlocked
   else if(/\/work(\.html)?$/.test(location.pathname)&&!get()){ var seen=null; try{ seen=sessionStorage.getItem('oa-cards-gift'); sessionStorage.setItem('oa-cards-gift','1'); }catch(e){}
-    if(!seen) setTimeout(function(){ if(window.OAcapriQuiet) OAcapriQuiet(); open(true); },500); }
+    if(!seen&&gl()) setTimeout(function(){ if(window.OAcapriQuiet) OAcapriQuiet(); open(true); },500); }
 })();

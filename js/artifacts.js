@@ -137,7 +137,10 @@ const art=(o,n)=>{const k=o.k,lg=o.lg,ch=k===1||k===2||lg||(k===5&&o.s===1),nu=k
  o.l.forEach((l,k)=>{if(k&&!nu){ol=1;a.strokeStyle='#2c2721';a.save();a.translate(3,4);at(a,o,l[1]);a.restore();ol=0}a.fillStyle='#fff';if(!nu)at(a,o,l[1])});
  if(o.dk){a.fillStyle=a.strokeStyle='#5a5348';at(a,o,o.e)}if(o.x){a.fillStyle='#fff';ch&&at(a,o,c=>{})}if(o.p)at(a,o,o.p);if(o.src)place(o);else if(k&&(k!==3||lg))smooth(h,es);
  $('cv').setAttribute('aria-label',o.t+' card, a stone carving. Found: '+o.f)};
-const cv=$('cv'),st=$('st'),g=cv.getContext('webgl');if(!g){art(D[0],0);cv.getContext('2d').drawImage(a.canvas,0,0,625,875);return}
+const cv=$('cv'),st=$('st'),g=cv.getContext('webgl');if(!g){   // no 3D graphics here: packs can't run, so every card is simply open, as a still picture
+  const all={};D.forEach((_,i)=>all[i]=15);const im=document.createElement('img');im.className='af-cv';im.width=300;im.height=420;st.replaceChildren(im);st.style.cursor='default';root.querySelectorAll('.af-bt').forEach(b=>b.hidden=true);
+  const sh=(i,f=0)=>{im.src=DIR+'v/'+i+'-'+f+'.webp';im.alt=D[i].t+', '+FIN[f];$('ro').textContent=D[i].t+'\n'+RAR[D[i].ra]+(f?', '+FIN[f]:'');opt.change&&opt.change(all,i,f)};sh(27,3);
+  return{show:sh,pack(){},destroy(){root.innerHTML=''}}}
 const vs='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const nz=`precision highp float;varying vec2 u;const vec2 Z=vec2(750.,1050.);
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}

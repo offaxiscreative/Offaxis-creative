@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/home.css?v=20261219x">
   <link rel="stylesheet" href="css/type.css?v=20261219x">
   <script src="js/motion.js?v=20261219x"></script>
-  <link rel="stylesheet" href="css/cards.css?v=20261220f">
+  <link rel="stylesheet" href="css/cards.css?v=20261220g">
 </head>
 <body>
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -67,7 +67,7 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/artifacts.js?v=20261220f"></script>
+  <script src="js/artifacts.js?v=20261220g"></script>
 <script>
 (function(){var root=document.getElementById('viewer'),rows=[].slice.call(document.querySelectorAll('.cb-row')),n=document.getElementById('cb-n'),b=document.getElementById('cb-b'),all=document.getElementById('cb-all'),FIN=['Standard','Scanned','Quarantined','Zero-day'];
 function paint(own,cur,fin){var c=0;rows.forEach(function(r){var i=+r.dataset.i,o=own[i]||0,k=0;[].forEach.call(r.querySelectorAll('.cb-card'),function(el){var f=+el.dataset.f,got=o>>f&1;if(got){c++;k++}el.classList.toggle('lost',!got);el.disabled=!got;el.setAttribute('aria-label',got?r.dataset.t+', '+FIN[f]:FIN[f]+' finish, not found yet');if(i===cur&&f===fin)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});r.querySelector('h3').textContent=k?r.dataset.t:'Unrecovered';r.classList.toggle('none',!k)});n.textContent=c;b.style.transform='scaleX('+c/112+')';all.hidden=c===112}
@@ -78,12 +78,12 @@ all.onclick=function(){var o={};for(var i=0;i<28;i++)o[i]=15;OAArtifacts.store.w
 </script>
   <script src="js/background.js?v=20261219x"></script>
   <script src="js/navigation.js?v=20261219x"></script>
-  <script src="js/cards.js?v=20261220f"></script>
+  <script src="js/cards.js?v=20261220g"></script>
   <script src="js/nyc.js?v=20261219x"></script>
   <script src="js/scenes.js?v=20261219x"></script>
   <script src="js/subway.js?v=20261219x"></script>
   <script src="js/eggs.js?v=20261219x"></script>
-  <script src="js/capri.js?v=20261220f"></script>
+  <script src="js/capri.js?v=20261220g"></script>
   <script src="js/oa-figure.js?v=20261219x"></script>
 </body>
 </html>
