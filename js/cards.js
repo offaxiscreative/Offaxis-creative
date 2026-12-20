@@ -44,15 +44,18 @@
       }).catch(function(){ b.disabled=false; b.textContent='TRY AGAIN'; dlg&&dlg.classList.remove('cz-direct'); });
     };
     dlg.querySelector('.cz-take').focus();
-    if(direct===true){ dlg.classList.add('cz-direct'); dlg.querySelector('.cz-take').click(); }   // the Work page hero goes straight to the pack
+    if(direct===true){ dlg.classList.add('cz-direct'); dlg.querySelector('.cz-take').click(); }   // entering Work goes straight to the pack
   }
   function close(){
     if(!dlg) return; clearInterval(timer); var d=dlg; dlg=null; if(app){ app.destroy(); app=null; }
     d.close(); d.remove(); document.documentElement.classList.remove('cz-lock'); if(lastFocus&&lastFocus.isConnected) lastFocus.focus({preventScroll:true});
     if(!torn){ if(window.OAcapriSay) OAcapriSay({pose:'sleeping',title:'SUIT YOURSELF.',text:"I'll keep it warm. Ask me if you change your mind."},6000); return; }
-    set(); nav(true); dispatchEvent(new Event('oa:cards'));
+    set(); nav(true);
     if(window.OAcapriSay) OAcapriSay({pose:'celebrate',title:'CARDS UNLOCKED.',text:'They have their own spot in the menu now. Come back for more packs.',links:[{label:'SEE MY CARDS',href:'/cards'}]},14000);
   }
-  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$="#cards"]'); if(a){ e.preventDefault(); e.stopPropagation(); if(window.OAcapriQuiet) OAcapriQuiet(); open(a.hasAttribute('data-rip')); } },true);
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$="#cards"]'); if(a){ e.preventDefault(); e.stopPropagation(); if(window.OAcapriQuiet) OAcapriQuiet(); open(); } },true);
   if(location.hash==='#cards') addEventListener('load',function(){ if(!onCards) open(); });
+  // entering Work: CAPRI hands over a pack straight away, once per visit, until the cards are unlocked
+  else if(/\/work(\.html)?$/.test(location.pathname)&&!get()){ var seen=null; try{ seen=sessionStorage.getItem('oa-cards-gift'); sessionStorage.setItem('oa-cards-gift','1'); }catch(e){}
+    if(!seen) setTimeout(function(){ if(window.OAcapriQuiet) OAcapriQuiet(); open(true); },500); }
 })();

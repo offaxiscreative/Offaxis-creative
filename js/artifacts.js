@@ -246,9 +246,9 @@ const tick=dt=>{let c=0;for(let i=0;i<N;i++){if(wait[i]>=0&&val[i]===0){wait[i]-
  const p=Math.round(c/N*100);if(done){if(c===N){if(shown.indexOf('\n')<0){pop=1;if(!own[cur]||!(own[cur]>>fin&1)){own[cur]=(own[cur]||0)|1<<fin;store.write(own)}ui();opt.change&&opt.change(own,cur,fin);if(D[cur].lg)pop=3;say(D[cur].t+'\n'+RAR[D[cur].ra]+(fin?', '+FIN[fin]:''));if(pk)step()}}else say('Decrypting '+p+'%')}
  else if(c){say('Sector '+String(cx).padStart(2,'0')+':'+String(cy).padStart(2,'0')+'  '+p+'% decrypted');if(p>=70)win()}};
 const bk=$('bk'),bx=bk.getContext('2d');let fc=0,fa=0,mvd=0,dnx=0,dny=0;
-const mv=v=>{const r=st.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;tx=Math.max(-1,Math.min(1,x*2-1));ty=Math.max(-1,Math.min(1,y*2-1));if(fc||fa>.01){if(on&&Math.hypot(v.clientX-dnx,v.clientY-dny)>8)mvd=1;return}if(on)rub(Math.max(0,Math.min(24,x*25|0)),Math.max(0,Math.min(34,y*35|0)))};
+const mv=v=>{const r=st.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;tx=Math.max(-1,Math.min(1,x*2-1));ty=Math.max(-1,Math.min(1,y*2-1));if(on&&Math.hypot(v.clientX-dnx,v.clientY-dny)>8)mvd=1;if(fc||fa>.01)return;if(on)rub(Math.max(0,Math.min(24,x*25|0)),Math.max(0,Math.min(34,y*35|0)))};
 st.onpointerdown=v=>{on=1;mvd=0;dnx=v.clientX;dny=v.clientY;lx=ly=undefined;st.setPointerCapture(v.pointerId);mv(v)};st.onpointermove=v=>{if(on||v.pointerType==='mouse')mv(v)};
-st.onpointerup=st.onpointercancel=v=>{const tap=on&&!mvd&&v.type==='pointerup';on=0;if(fc&&tap)turn();if(v.pointerType!=='mouse'||!fc)tx=ty=0};st.onpointerleave=()=>{if(!on)tx=ty=0};
+st.onpointerup=st.onpointercancel=v=>{const tap=on&&!mvd&&v.type==='pointerup';on=0;if(tap&&(fc||done))turn();if(v.pointerType!=='mouse'||!fc)tx=ty=0};st.onpointerleave=()=>{if(!on)tx=ty=0};
 const own=store.read();let pk=null,ser=0;
 const dots=()=>{};
 const pick=(L,n)=>L[Math.floor(Math.random()*n)];
