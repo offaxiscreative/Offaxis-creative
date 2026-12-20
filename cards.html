@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/home.css?v=20261219x">
   <link rel="stylesheet" href="css/type.css?v=20261219x">
   <script src="js/motion.js?v=20261219x"></script>
-  <link rel="stylesheet" href="css/cards.css?v=20261219y">
+  <link rel="stylesheet" href="css/cards.css?v=20261220a">
 </head>
 <body>
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -67,10 +67,10 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/artifacts.js?v=20261219y"></script>
+  <script src="js/artifacts.js?v=20261220a"></script>
 <script>
 (function(){var root=document.getElementById('viewer'),cards=[].slice.call(document.querySelectorAll('.cb-card')),n=document.getElementById('cb-n'),b=document.getElementById('cb-b'),all=document.getElementById('cb-all'),FIN=['','Scanned','Quarantined','Zero-day'];
-function paint(own,cur){var c=0;cards.forEach(function(el){var i=+el.dataset.i,o=own[i],x=[];if(o){c++;[1,2,3].forEach(function(f){if(o>>f&1)x.push(FIN[f])})}el.classList.toggle('lost',!o);el.disabled=!o;el.querySelector('strong').textContent=o?el.dataset.t:'Unrecovered';el.querySelector('img').alt=o?el.dataset.t:'A corrupted card you have not found yet';el.querySelector('small').textContent=el.dataset.r+(x.length?' + '+x.join(', '):'');if(i===cur)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});n.textContent=c;b.style.transform='scaleX('+c/28+')';all.hidden=c===28}
+function paint(own,cur){var c=0;cards.forEach(function(el){var i=+el.dataset.i,o=own[i],x=[];if(o){c++;[1,2,3].forEach(function(f){if(o>>f&1)x.push(FIN[f])})}el.classList.toggle('lost',!o);el.disabled=!o;el.querySelector('strong').textContent=o?el.dataset.t:'Unrecovered';el.querySelector('img').alt=o?el.dataset.t:'A card you have not found yet, face down';el.querySelector('small').textContent=el.dataset.r+(x.length?' + '+x.join(', '):'');if(i===cur)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});n.textContent=c;b.style.transform='scaleX('+c/28+')';all.hidden=c===28}
 var app=OAArtifacts.mount(root,{change:paint});
 document.querySelector('.cb').addEventListener('click',function(e){var el=e.target.closest('.cb-card');if(!el||el.disabled)return;app.show(+el.dataset.i);root.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 all.onclick=function(){var o=OAArtifacts.store.read();for(var i=0;i<28;i++)o[i]=(o[i]||0)|1;OAArtifacts.store.write(o);app.destroy();app=OAArtifacts.mount(root,{change:paint})};
@@ -78,12 +78,12 @@ all.onclick=function(){var o=OAArtifacts.store.read();for(var i=0;i<28;i++)o[i]=
 </script>
   <script src="js/background.js?v=20261219x"></script>
   <script src="js/navigation.js?v=20261219x"></script>
-  <script src="js/cards.js?v=20261219y"></script>
+  <script src="js/cards.js?v=20261220a"></script>
   <script src="js/nyc.js?v=20261219x"></script>
   <script src="js/scenes.js?v=20261219x"></script>
   <script src="js/subway.js?v=20261219x"></script>
   <script src="js/eggs.js?v=20261219x"></script>
-  <script src="js/capri.js?v=20261219y"></script>
+  <script src="js/capri.js?v=20261220a"></script>
   <script src="js/oa-figure.js?v=20261219x"></script>
 </body>
 </html>
