@@ -23,8 +23,8 @@
   function card(n){ var i=new Image(); i.src=IMG+'artifacts/card-'+n+'.webp'; i.alt=''; i.width=500; i.height=700; i.decoding='async'; return i; }
   function script(src){ return new Promise(function(ok,no){ if(window.OAArtifacts) return ok(); var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
   function layout(){ [].forEach.call(dlg.querySelectorAll('.cz-fan img'),function(im){ im.style.setProperty('--p',((+im.dataset.p+9)%8)); }); }
-  function open(){
-    if(get()){ location.href='/cards'; return; }
+  function open(direct){
+    if(get()&&!direct){ location.href='/cards'; return; }
     if(dlg) return; lastFocus=document.activeElement; torn=false;
     dlg=document.createElement('dialog'); dlg.className='cz'; dlg.setAttribute('aria-labelledby','cz-t');
     dlg.innerHTML='<button type="button" class="cz-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>'+
@@ -41,17 +41,18 @@
         dlg.querySelector('.cz-show').hidden=true; var box=dlg.querySelector('.cz-app'); box.hidden=false;
         app=OAArtifacts.mount(box,{gift:true,torn:function(){ torn=true; },done:function(){ close(); }});
         box.querySelector('[data-a="go"]').focus({preventScroll:true});
-      }).catch(function(){ b.disabled=false; b.textContent='TRY AGAIN'; });
+      }).catch(function(){ b.disabled=false; b.textContent='TRY AGAIN'; dlg&&dlg.classList.remove('cz-direct'); });
     };
     dlg.querySelector('.cz-take').focus();
+    if(direct===true){ dlg.classList.add('cz-direct'); dlg.querySelector('.cz-take').click(); }   // the Work page hero goes straight to the pack
   }
   function close(){
     if(!dlg) return; clearInterval(timer); var d=dlg; dlg=null; if(app){ app.destroy(); app=null; }
     d.close(); d.remove(); document.documentElement.classList.remove('cz-lock'); if(lastFocus&&lastFocus.isConnected) lastFocus.focus({preventScroll:true});
     if(!torn){ if(window.OAcapriSay) OAcapriSay({pose:'sleeping',title:'SUIT YOURSELF.',text:"I'll keep it warm. Ask me if you change your mind."},6000); return; }
-    set(); nav(true);
+    set(); nav(true); dispatchEvent(new Event('oa:cards'));
     if(window.OAcapriSay) OAcapriSay({pose:'celebrate',title:'CARDS UNLOCKED.',text:'They have their own spot in the menu now. Come back for more packs.',links:[{label:'SEE MY CARDS',href:'/cards'}]},14000);
   }
-  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$="#cards"]'); if(a){ e.preventDefault(); e.stopPropagation(); if(window.OAcapriQuiet) OAcapriQuiet(); open(); } },true);
-  if(location.hash==='#cards') addEventListener('load',open);
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$="#cards"]'); if(a){ e.preventDefault(); e.stopPropagation(); if(window.OAcapriQuiet) OAcapriQuiet(); open(a.hasAttribute('data-rip')); } },true);
+  if(location.hash==='#cards') addEventListener('load',function(){ if(!onCards) open(); });
 })();

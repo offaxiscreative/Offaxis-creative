@@ -243,7 +243,7 @@ const rub=(x,y)=>{const a0=lx??x,b0=ly??y,n=Math.max(Math.abs(x-a0),Math.abs(y-b
 const tick=dt=>{let c=0;for(let i=0;i<N;i++){if(wait[i]>=0&&val[i]===0){wait[i]-=dt;if(wait[i]<0){val[i]=.05;heat[i]=1}}
   else if(val[i]>0&&val[i]<1){val[i]=Math.min(1,val[i]+dt/320);if(val[i]===1)heat[i]=1}else if(heat[i]>0)heat[i]=Math.max(0,heat[i]-dt/260);
   c+=val[i]===1;px[i*4]=val[i]*255;px[i*4+1]=heat[i]*255;px[i*4+3]=255}
- const p=Math.round(c/N*100);if(done){if(c===N){if(shown.indexOf('\n')<0){pop=1;if(!own[cur]||!(own[cur]>>fin&1)){own[cur]=(own[cur]||0)|1<<fin;store.write(own)}ui();opt.change&&opt.change(own,cur);if(D[cur].lg)pop=3;say(D[cur].t+'\n'+RAR[D[cur].ra]+(fin?', '+FIN[fin]:''));if(pk)step()}}else say('Decrypting '+p+'%')}
+ const p=Math.round(c/N*100);if(done){if(c===N){if(shown.indexOf('\n')<0){pop=1;if(!own[cur]||!(own[cur]>>fin&1)){own[cur]=(own[cur]||0)|1<<fin;store.write(own)}ui();opt.change&&opt.change(own,cur,fin);if(D[cur].lg)pop=3;say(D[cur].t+'\n'+RAR[D[cur].ra]+(fin?', '+FIN[fin]:''));if(pk)step()}}else say('Decrypting '+p+'%')}
  else if(c){say('Sector '+String(cx).padStart(2,'0')+':'+String(cy).padStart(2,'0')+'  '+p+'% decrypted');if(p>=70)win()}};
 const bk=$('bk'),bx=bk.getContext('2d');let fc=0,fa=0,mvd=0,dnx=0,dny=0;
 const mv=v=>{const r=st.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;tx=Math.max(-1,Math.min(1,x*2-1));ty=Math.max(-1,Math.min(1,y*2-1));if(fc||fa>.01){if(on&&Math.hypot(v.clientX-dnx,v.clientY-dny)>8)mvd=1;return}if(on)rub(Math.max(0,Math.min(24,x*25|0)),Math.max(0,Math.min(34,y*35|0)))};
@@ -258,7 +258,7 @@ const rollF=()=>{const x=Math.random();return x<.04?3:x<.14?2:x<.34?1:0};
 const step=()=>{const i=pk.c.indexOf(cur);$('go').textContent=i<2?'Next card':opt.gift?'Keep them':'Open another'};
 const list=()=>D.map((_,i)=>i).filter(i=>own[i]),fins=()=>[0,1,2,3].filter(f=>own[cur]>>f&1);
 const ui=()=>{const n=list().length;$('pv').hidden=$('nx').hidden=!!pk||n<2;$('fn').hidden=!!pk||fins().length<2;$('fn').textContent='Finish: '+FIN[fin];$('sn').hidden=!pk;$('fl').hidden=!!pk||!n;$('op').hidden=!!opt.gift||(!!pk&&!n);$('op').textContent=pk?'Back to my cards':'Open a pack';$('op').classList.toggle('button-primary',!pk)};
-const show=(i,f)=>{pk=null;fc=0;$('fl').textContent='See the back';pa.hidden=true;fin=f;load(i);val.fill(1);wait.fill(-1);heat.fill(0);done=1;$('go').textContent='Corrupt it again';say(D[i].t+'\n'+RAR[D[i].ra]+(f?', '+FIN[f]:''));ui();opt.change&&opt.change(own,i)};
+const show=(i,f)=>{pk=null;fc=0;$('fl').textContent='See the back';pa.hidden=true;fin=f;load(i);val.fill(1);wait.fill(-1);heat.fill(0);done=1;$('go').textContent='Corrupt it again';say(D[i].t+'\n'+RAR[D[i].ra]+(f?', '+FIN[f]:''));ui();opt.change&&opt.change(own,i,f)};
 const pack=()=>{const c=draw3();pk={c,f:c.map(rollF)};fin=pk.f[0];load(c[0]);ui();fc=1;fa=1;shut();opt.change&&opt.change(own,-1)};
 let tr=0;const pa=$('pack'),pc=$('pkc'),fx=$('pfx'),fxc=fx.getContext('2d');
 const Pk=(()=>{const g=pc.getContext('webgl',{alpha:true,premultipliedAlpha:false});
@@ -346,7 +346,7 @@ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(st);
  const o=D[cur];if(o.pose&&!still){pt+=dt;if(pt>o.pose[pi][1]){const a=o.pose[pi][0];pt=0;pi=(pi+1)%o.pose.length;const b=o.pose[pi][0];gj=(a<2&&b<2)?0:1}gj=Math.max(0,gj-dt/190)}
  const sq=o.pose?1+.05*Math.sin(gj*Math.PI):1;g.uniform4f(uE,o.pose?o.pose[pi][0]:0,gj,sq,o.fr?1:0);g.uniform2f(ut,X,Y);g.uniform1f(uT,still?0:T/1000%600);g.uniform3f(uC,cx,cy,ca);g.drawArrays(g.TRIANGLE_STRIP,0,4);requestAnimationFrame(fr)})(0);
 
-return{show:i=>show(i,fins1(i)),pack,destroy(){dead=true;io.disconnect();[cv,pc].forEach(c=>{const x=c.getContext('webgl');const e=x&&x.getExtension('WEBGL_lose_context');e&&e.loseContext()});root.innerHTML=''}};
+return{show:(i,f)=>show(i,f===undefined?fins1(i):f),pack,destroy(){dead=true;io.disconnect();[cv,pc].forEach(c=>{const x=c.getContext('webgl');const e=x&&x.getExtension('WEBGL_lose_context');e&&e.loseContext()});root.innerHTML=''}};
 }
 window.OAArtifacts={mount,store,hole};
 })();
