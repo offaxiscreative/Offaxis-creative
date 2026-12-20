@@ -543,6 +543,8 @@ button.ht-stop::after,.ht-tv::after{content:"";position:absolute;left:50%;top:50
 .capri-chat{left:auto;right:20px}
 .oa-toast{bottom:76px}
 .capri-ach{bottom:152px}
+/* phones: the toast sits at the top, so it must not also be pinned to the bottom (that stretched it down the whole screen); she floats just under it */
+@media(max-width:600px){.oa-toast{bottom:auto}.capri-ach{top:176px;bottom:auto;right:12px}}
 @media(max-width:760px){
   .capri-hi{left:auto;right:10px}
   .capri-call{left:auto;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}

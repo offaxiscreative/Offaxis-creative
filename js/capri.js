@@ -26,6 +26,7 @@
   addEventListener('oa:unlock',function(e){
     var all=e.detail&&e.detail.n>=e.detail.total;
     var want=IMG+'capri-'+(all?'thumbs-up':'celebrate')+'.png'; if(achImg.src!==want) achImg.src=want;
+    if(document.querySelector('.capri-hi')) return;   // she is already on screen talking: one CAPRI at a time
     ach.classList.add('on'); glitch(achImg);
     clearTimeout(achT); achT=setTimeout(function(){ ach.classList.remove('on'); },3400);
   });
