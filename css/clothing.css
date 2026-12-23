@@ -4,13 +4,21 @@
 .button-primary:hover{background:transparent}
 .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--white);font:.8125rem var(--mono);letter-spacing:1px;text-decoration:none;border-bottom:1px solid var(--purple);transition:color var(--dur-press) ease}
 .text-link:hover{color:var(--purple-text)}
+/* first screen: the print up close, edge to edge, with the title set into its corner */
+.cl-print{position:relative;display:grid;margin:-70px -5.556% 0;background:var(--bg)}
+.cl-print picture{grid-area:1/1;display:block}
+.cl-print img{display:block;width:100%;height:clamp(560px,calc(100svh - 150px),920px);object-fit:cover;object-position:62% 45%}
+.cl-print-text{grid-area:1/1;align-self:end;justify-self:start;padding:32px 56px 6px 5vw;max-width:calc(5vw + 520px);background:var(--bg)}
+.cl-print .page-title{font-size:clamp(3.625rem,7.2vw,7.25rem)}
+.cl-print .intro{margin:22px 0 26px}
 .cl ul{list-style:none;margin:0;padding:0}
 .cl h2{letter-spacing:-.03em}
 
-/* first screen: the title and the tee */
-.cl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;align-items:start}
+/* the tee, with a line about the print beside it */
+.cl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;align-items:start;padding-top:96px}
 .cl-drop{display:block;margin-bottom:.35em;color:var(--purple-text);font-size:.36em;line-height:1;letter-spacing:-.02em}
-.cl-intro{position:sticky;top:40px;padding-top:6vh}
+.cl-intro{position:sticky;top:116px}
+.cl-intro p{max-width:42ch;margin:20px 0 12px;color:var(--gray);line-height:1.65}
 
 /* a piece: photo, name, one line. Views are stacked, so swapping never moves the page */
 .cl-photo{position:relative;display:grid;border:1px solid var(--line);background:#2c2c31;overflow:hidden}
@@ -49,15 +57,9 @@
 @media(prefers-reduced-motion:reduce){.cl-vote,.cl-ballot button,.cl-ballot svg{transition:none}}
 
 .cl-sec{padding-top:120px}
-.cl-sec>h2,.cl-print h2{font-size:var(--t-section);line-height:1.04;max-width:18ch;text-wrap:balance}
+.cl-sec>h2,.cl-intro h2{font-size:var(--t-section);line-height:1.04;max-width:18ch;text-wrap:balance}
 .cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px}
 .cl .cl-grid{margin-top:40px}
-
-/* the print, edge to edge */
-.cl-print{position:relative;margin:120px -5.556% 0;display:grid;background:var(--bg)}
-.cl-print>img{grid-area:1/1;width:100%;height:clamp(420px,56vw,860px);object-fit:cover;object-position:38% 50%}
-.cl-print-text{grid-area:1/1;align-self:end;justify-self:start;margin:0 0 0 5%;padding:32px 40px 24px 32px;max-width:520px;background:var(--bg)}
-.cl-print-text p{margin:16px 0 12px;color:var(--gray);line-height:1.65}
 
 .cl-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;padding-bottom:60px;scroll-margin-top:0}
 .cl-run-text p{max-width:52ch;font-size:1.125rem;line-height:1.7}
@@ -68,12 +70,13 @@
 @media(max-width:900px){
   .cl-top,.cl-run{grid-template-columns:minmax(0,1fr);gap:40px}
   .cl-run{gap:24px}
-  .cl-intro{position:static;padding-top:0}
+  .cl-intro{position:static}
 }
 @media(max-width:760px){
   .cl-grid{grid-template-columns:minmax(0,1fr);gap:48px}
   .cl-sec{padding-top:88px}
-  .cl-print{margin-top:88px;grid-template-rows:auto auto}
-  .cl-print>img{height:92vw}
-  .cl-print-text{grid-area:2/1;margin:0;padding:28px 5vw 0}
+  .cl-top{padding-top:80px}
+  .cl-print{margin-top:-45px;grid-template-rows:auto auto}
+  .cl-print img{height:min(84vw,37svh);object-position:72% 50%}
+  .cl-print-text{grid-area:2/1;margin:0;padding:28px 5vw 0;max-width:none}
 }
