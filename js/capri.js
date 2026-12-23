@@ -142,7 +142,9 @@
     var hi=null, hiT=null, panelOpen=false, peeked=false;
     var hideHi=function(){ if(!hi) return; var b=hi; hi=null; clearTimeout(hiT); b.classList.add('out'); setTimeout(function(){ b.remove(); },reduce?0:320); if(!panelOpen) call.classList.add('on'); };
     var arm=function(ms){ clearTimeout(hiT); hiT=setTimeout(hideHi,ms); };
-    var say=function(line,ms){ if(!line||panelOpen) return; if(hi){ hi.remove(); hi=null; } call.classList.remove('on');
+    var say=function(line,ms){ if(!line||panelOpen) return;
+      if(window.OAhush&&OAhush()){ call.classList.add('on'); return; }   // she never talks over the vote buttons (votes.js)
+      if(hi){ hi.remove(); hi=null; } call.classList.remove('on');
       hi=el('div','capri-hi'); hi.setAttribute('role','status'); hi.title='Click to dismiss';
       hi.appendChild(pose(line.pose||'bye','',''));
       var tx=el('div','capri-say'); if(line.title) tx.appendChild(el('b',null,line.title)); tx.appendChild(el('span',null,line.text));
@@ -155,7 +157,7 @@
       hi.addEventListener('mouseenter',function(){ clearTimeout(hiT); }); hi.addEventListener('mouseleave',function(){ arm(3000); });
       hi.addEventListener('focusin',function(){ clearTimeout(hiT); }); hi.addEventListener('focusout',function(){ arm(3000); });
       document.body.appendChild(hi); glitch(hi.firstChild); arm(ms||9000); };
-    window.OAcapriSay=say; window.OAcapriQuiet=function(){ hideHi(); if(panelOpen) closeChat(true); };   // cards.js: she talks about her cards
+    window.OAcapriSay=say; window.OAcapriHush=hideHi; window.OAcapriQuiet=function(){ hideHi(); if(panelOpen) closeChat(true); };   // cards.js: she talks about her cards
     // a peek happens at most once per page, and each kind only once per visit (per page for "end")
     var peek=function(kind,line,key){ if(!line||peeked||hi||panelOpen||ss(key)) return; peeked=true; ss(key,'1'); say(line,8000); };
 

@@ -11,6 +11,7 @@
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
   function makeId(){ var a=crypto.getRandomValues(new Uint8Array(16)); return [].map.call(a,function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
   load();
+  window.OAhush=function(){ return rows.some(function(r){ var b=r.getBoundingClientRect(); return b.bottom>0&&b.top<innerHeight; }); };   // CAPRI keeps quiet while the buttons are on screen
 
   var pieces=rows.map(function(el){
     var p={key:el.dataset.piece,name:el.dataset.name,el:el,say:el.querySelector('.cl-say'),
@@ -74,6 +75,6 @@
   document.addEventListener('visibilitychange',function(){ if(!document.hidden){ touched=Date.now(); poll(); } });
   addEventListener('scroll',function(){ touched=Date.now(); },{passive:true});
   addEventListener('storage',function(e){ if(e.key!==KEY||!server) return; load(); pieces.forEach(function(p){ if(!p.busy) p.sent=p.want=mem.v[p.key]||0; }); poll(); });
-  if(window.IntersectionObserver){ var on=new Set(),io=new IntersectionObserver(function(es){ es.forEach(function(e){ on[e.isIntersecting?'add':'delete'](e.target); }); var was=inView; inView=on.size>0; if(inView&&!was&&server&&Date.now()-asked>1500) poll(); }); rows.forEach(function(r){ io.observe(r); }); }
+  if(window.IntersectionObserver){ var on=new Set(),io=new IntersectionObserver(function(es){ es.forEach(function(e){ on[e.isIntersecting?'add':'delete'](e.target); }); var was=inView; inView=on.size>0; if(inView&&window.OAcapriHush) OAcapriHush(); if(inView&&!was&&server&&Date.now()-asked>600) poll(); }); rows.forEach(function(r){ io.observe(r); }); }
   poll();
 })();

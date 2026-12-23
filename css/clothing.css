@@ -7,18 +7,15 @@
 /* first screen: the print up close, edge to edge, with the title set into its corner */
 .cl-print{position:relative;display:grid;margin:-70px -5.556% 0;background:var(--bg)}
 .cl-print picture{grid-area:1/1;display:block}
-.cl-print img{display:block;width:100%;height:clamp(560px,calc(100svh - 150px),920px);object-fit:cover;object-position:62% 45%}
+.cl-print img{display:block;width:100%;height:clamp(540px,calc(100svh - 230px),700px);object-fit:cover;object-position:62% 45%}
 .cl-print-text{grid-area:1/1;align-self:end;justify-self:start;padding:32px 56px 6px 5vw;max-width:calc(5vw + 520px);background:var(--bg)}
-.cl-print .page-title{font-size:clamp(3.625rem,7.2vw,7.25rem)}
+.cl-print .page-title{font-size:clamp(3.625rem,6.4vw,6.5rem)}
+.cl-print .cl-actions{display:flex;flex-wrap:wrap;gap:12px}
 .cl-print .intro{margin:22px 0 26px}
 .cl ul{list-style:none;margin:0;padding:0}
 .cl h2{letter-spacing:-.03em}
 
-/* the tee, with a line about the print beside it */
-.cl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;align-items:start;padding-top:96px}
 .cl-drop{display:block;margin-bottom:.35em;color:var(--purple-text);font-size:.36em;line-height:1;letter-spacing:-.02em}
-.cl-intro{position:sticky;top:116px}
-.cl-intro p{max-width:42ch;margin:20px 0 12px;color:var(--gray);line-height:1.65}
 
 /* a piece: photo, name, one line. Views are stacked, so swapping never moves the page */
 .cl-photo{position:relative;display:grid;border:1px solid var(--line);background:#2c2c31;overflow:hidden}
@@ -29,37 +26,40 @@
 .cl-views{flex:none;display:flex;border:1px solid var(--line)}
 .cl-views[hidden]{display:none}
 .cl-views button{min-width:68px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--gray);font:.75rem var(--mono);letter-spacing:1.4px;cursor:pointer;transition:color var(--dur-press) ease,background var(--dur-press) ease}
-.cl-views button[aria-pressed="true"]{background:var(--white);color:var(--bg)}
+.cl-views button[aria-pressed="true"]{color:var(--white);box-shadow:inset 0 -2px 0 var(--purple-text)}
 .cl-views button:focus-visible{outline-offset:-4px}
 @media(hover:hover) and (pointer:fine){.cl-views button[aria-pressed="false"]:hover{color:var(--white)}}
 .cl .cl-name{margin:0;font:600 1.375rem/1.25 var(--sans);letter-spacing:-.01em}
-.cl-line{margin-top:8px;text-wrap:pretty;max-width:46ch;color:var(--gray);font-size:1rem;line-height:1.6}
+.cl-line{margin-top:18px;text-wrap:pretty;max-width:46ch;color:var(--gray);font-size:1rem;line-height:1.6}
 
-/* the live vote. Its space is always kept, so nothing jumps when the counts arrive.
-   Buttons sit on the left because CAPRI stands in the bottom right corner */
-.cl-vote{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:16px;min-height:46px;margin-top:16px;visibility:hidden;opacity:0;transition:opacity 200ms ease}
+/* the live vote: the brightest thing in each card, right under the name, as wide as the photo.
+   Its space is always kept, so nothing jumps when the counts arrive */
+.cl-vote{margin-top:12px;visibility:hidden;opacity:0;transition:opacity 200ms ease}
 .cl-vote.cl-live{visibility:visible;opacity:1}
-.cl-vote .cl-say{margin:0;color:var(--white);font-size:1rem;line-height:1.4;text-wrap:balance}
-.cl-ballot{flex:none;display:flex;border:1px solid var(--line)}
-.cl-ballot button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:76px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--gray);font:.875rem var(--mono);font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:color var(--dur-press) ease,background var(--dur-press) ease}
-.cl-ballot button+button{border-left:1px solid var(--line)}
-.cl-ballot button[aria-pressed="true"]{color:var(--white);background:var(--purple-fill)}
-.cl-ballot button[data-v="-1"][aria-pressed="true"]{color:var(--bg);background:var(--white)}
-.cl-ballot button:focus-visible{outline-offset:-4px}
-.cl-ballot button[aria-pressed="true"]:focus-visible{outline-color:currentColor}
-.cl-ballot svg{flex:none;width:18px;height:18px;transition:transform var(--dur-press) var(--ease-out)}
+.cl-vote .cl-say{margin:0 0 12px;color:var(--white);font:600 1.25rem/1.35 var(--sans);letter-spacing:-.01em}
+.cl-ballot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl-ballot button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:64px;padding:0 12px;border:2px solid var(--white);background:var(--white);color:var(--bg);font:600 1.1875rem/1 var(--sans);cursor:pointer;touch-action:manipulation;transition:color var(--dur-press) ease,background var(--dur-press) ease,border-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+.cl-ballot button:active{transform:scale(.97)}
+.cl-ballot svg{flex:none;width:24px;height:24px;transition:transform var(--dur-press) var(--ease-out)}
+.cl-ballot .cl-n{font:500 1.1875rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.cl-ballot button[aria-pressed="true"]{border-color:var(--purple-fill);background:var(--purple-fill);color:#fff}
+.cl-ballot:has([aria-pressed="true"]) button[aria-pressed="false"]{border-color:#55555e;background:transparent;color:var(--white)}
+.cl-ballot button:focus-visible{outline:2px solid var(--purple-text);outline-offset:4px}
 .cl-ballot button[data-v="1"]:active svg{transform:translateY(-3px)}
 .cl-ballot button[data-v="-1"]:active svg{transform:translateY(3px)}
-@media(hover:hover) and (pointer:fine){.cl-ballot button[aria-pressed="false"]:hover{color:var(--white);background:var(--surface)}}
+@media(hover:hover) and (pointer:fine){.cl-ballot button[aria-pressed="false"]:hover{border-color:var(--purple-text);background:var(--purple-text);color:var(--bg)}}
 .cl-n{display:inline-flex;min-width:1ch;line-height:1.3}
 .cl-d{position:relative;display:inline-block}.cl-d>span{display:inline-block}
 .cl-d>.cl-ghost{position:absolute;left:0;top:0}
 @media(prefers-reduced-motion:reduce){.cl-vote,.cl-ballot button,.cl-ballot svg{transition:none}}
 
 .cl-sec{padding-top:120px}
-.cl-sec>h2,.cl-intro h2{font-size:var(--t-section);line-height:1.04;max-width:18ch;text-wrap:balance}
-.cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px}
-.cl .cl-grid{margin-top:40px}
+.cl-sec h2{font-size:var(--t-section);line-height:1.04;max-width:18ch;text-wrap:balance}
+/* sized by the height of the window, so a whole photo and its vote always fit on one screen */
+.cl-set{--w:clamp(240px,calc((100svh - 440px)*.8),580px);padding-top:72px;scroll-margin-top:-60px}
+.cl-head p{margin-top:14px;text-wrap:balance;color:var(--gray);font-size:1.125rem;line-height:1.6}
+.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,var(--w)));justify-content:space-between;gap:24px}
+.cl .cl-grid{margin-top:36px}
 
 .cl-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;padding-bottom:60px;scroll-margin-top:0}
 .cl-run-text p{max-width:52ch;font-size:1.125rem;line-height:1.7}
@@ -67,15 +67,23 @@
 .cl-run-text .cl-actions{margin:28px 0}
 .cl-run-text .cl-note{color:var(--dim);font-size:.9375rem;line-height:1.6}
 
+@media(min-width:1200px){
+  .cl-set{--w:clamp(260px,calc((100svh - 310px)*.8),580px);display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,calc(var(--w)*3 + 48px));gap:40px}
+  .cl .cl-set .cl-grid{margin-top:0}
+  .cl-head p{max-width:24ch;text-wrap:pretty}
+}
+.cl-inks{padding-bottom:0}
+.cl-inks .cl-run-text .text-link{margin-top:14px}
 @media(max-width:900px){
-  .cl-top,.cl-run{grid-template-columns:minmax(0,1fr);gap:40px}
-  .cl-run{gap:24px}
-  .cl-intro{position:static}
+  .cl-run{grid-template-columns:minmax(0,1fr);gap:24px}
+  .cl-ballot button{gap:8px;padding:0 8px;font-size:1.0625rem}
 }
 @media(max-width:760px){
-  .cl-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .cl-grid{grid-template-columns:minmax(0,1fr);gap:64px}
   .cl-sec{padding-top:88px}
-  .cl-top{padding-top:80px}
+  .cl-set{padding-top:64px}
+  .cl-ballot button{gap:10px;font-size:1.1875rem}
+  .cl-piece{scroll-margin-top:-56px}   /* links to one piece land with its vote on screen; the header covers only empty backdrop */
   .cl-print{margin-top:-45px;grid-template-rows:auto auto}
   .cl-print img{height:min(84vw,37svh);object-position:72% 50%}
   .cl-print-text{grid-area:2/1;margin:0;padding:28px 5vw 0;max-width:none}
