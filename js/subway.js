@@ -4,9 +4,9 @@
   var sign=document.querySelector('.ht-stop'), band=document.querySelector('.ht-band'); if(!sign||!band) return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.querySelector('script[src^="/js/"]')?'/':'';
-  var STOPS=[['Home','/'],['Work','/work'],['Resume','/resume'],['About','/#about'],['Brand','/brand'],['Contact','/contact']];   // same order as the main nav
+  var STOPS=[['Home','/'],['Work','/work'],['Clothing','/clothing'],['Resume','/resume'],['About','/#about'],['Brand','/brand'],['Contact','/contact']];   // same order as the main nav
   var here=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');   // works for /work and /work.html
-  var current=({'index':'Home','work':'Work','brand':'Brand','resume':'Resume','contact':'Contact'})[here]||(/bubble|campus|lifeline|mw4|netrun|rin/.test(here)?'Work':'');
+  var current=({'index':'Home','work':'Work','clothing':'Clothing','brand':'Brand','resume':'Resume','contact':'Contact'})[here]||(/bubble|campus|lifeline|mw4|netrun|rin/.test(here)?'Work':'');
   var map=document.createElement('div'); map.className='subway-map'; map.hidden=true; map.setAttribute('role','dialog'); map.setAttribute('aria-label','OFF/AXIS line map');
   map.innerHTML='<p class="subway-title"><span class="bullet">O</span><span class="bullet">A</span> OFF/AXIS LINE · PICK A STOP</p><ol class="subway-line">'+
     STOPS.map(function(s){var on=s[0]===current; return '<li'+(on?' class="here"':'')+'><button type="button" data-href="'+root+s[1]+'"'+(on?' aria-current="page"':'')+'><i aria-hidden="true"></i><span>'+s[0]+'</span>'+(on?'<em>YOU ARE HERE</em>':'')+'</button></li>';}).join('')+

@@ -1,0 +1,79 @@
+/* Clothing: the Soft decay pieces */
+.intro{max-width:42ch;color:var(--gray);margin:25px 0 32px}
+.button-primary{border-color:var(--purple-fill);background:var(--purple-fill)}
+.button-primary:hover{background:transparent}
+.text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--white);font:.8125rem var(--mono);letter-spacing:1px;text-decoration:none;border-bottom:1px solid var(--purple);transition:color var(--dur-press) ease}
+.text-link:hover{color:var(--purple-text)}
+.cl ul{list-style:none;margin:0;padding:0}
+.cl h2{letter-spacing:-.03em}
+
+/* first screen: the title and the tee */
+.cl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;align-items:start}
+.cl-drop{display:block;margin-bottom:.35em;color:var(--purple-text);font-size:.36em;line-height:1;letter-spacing:-.02em}
+.cl-intro{position:sticky;top:40px;padding-top:6vh}
+
+/* a piece: photo, name, one line. Views are stacked, so swapping never moves the page */
+.cl-photo{position:relative;display:grid;border:1px solid var(--line);background:#2c2c31;overflow:hidden}
+.cl-photo img{grid-area:1/1;width:100%;height:auto;opacity:0;transition:opacity 200ms ease}
+.cl-photo img.cl-on{opacity:1}
+.cl-photo img:not(.cl-on){visibility:hidden;transition:opacity 200ms ease,visibility 0s 200ms}
+.cl-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;margin-top:14px}
+.cl-views{flex:none;display:flex;border:1px solid var(--line)}
+.cl-views[hidden]{display:none}
+.cl-views button{min-width:68px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--gray);font:.75rem var(--mono);letter-spacing:1.4px;cursor:pointer;transition:color var(--dur-press) ease,background var(--dur-press) ease}
+.cl-views button[aria-pressed="true"]{background:var(--white);color:var(--bg)}
+.cl-views button:focus-visible{outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){.cl-views button[aria-pressed="false"]:hover{color:var(--white)}}
+.cl .cl-name{margin:0;font:600 1.375rem/1.25 var(--sans);letter-spacing:-.01em}
+.cl-line{margin-top:8px;text-wrap:pretty;max-width:46ch;color:var(--gray);font-size:1rem;line-height:1.6}
+
+/* the live vote. Its space is always kept, so nothing jumps when the counts arrive.
+   Buttons sit on the left because CAPRI stands in the bottom right corner */
+.cl-vote{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:16px;min-height:46px;margin-top:16px;visibility:hidden;opacity:0;transition:opacity 200ms ease}
+.cl-vote.cl-live{visibility:visible;opacity:1}
+.cl-vote .cl-say{margin:0;color:var(--white);font-size:1rem;line-height:1.4;text-wrap:balance}
+.cl-ballot{flex:none;display:flex;border:1px solid var(--line)}
+.cl-ballot button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:76px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--gray);font:.875rem var(--mono);font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:color var(--dur-press) ease,background var(--dur-press) ease}
+.cl-ballot button+button{border-left:1px solid var(--line)}
+.cl-ballot button[aria-pressed="true"]{color:var(--white);background:var(--purple-fill)}
+.cl-ballot button[data-v="-1"][aria-pressed="true"]{color:var(--bg);background:var(--white)}
+.cl-ballot button:focus-visible{outline-offset:-4px}
+.cl-ballot button[aria-pressed="true"]:focus-visible{outline-color:currentColor}
+.cl-ballot svg{flex:none;width:18px;height:18px;transition:transform var(--dur-press) var(--ease-out)}
+.cl-ballot button[data-v="1"]:active svg{transform:translateY(-3px)}
+.cl-ballot button[data-v="-1"]:active svg{transform:translateY(3px)}
+@media(hover:hover) and (pointer:fine){.cl-ballot button[aria-pressed="false"]:hover{color:var(--white);background:var(--surface)}}
+.cl-n{display:inline-flex;min-width:1ch;line-height:1.3}
+.cl-d{position:relative;display:inline-block}.cl-d>span{display:inline-block}
+.cl-d>.cl-ghost{position:absolute;left:0;top:0}
+@media(prefers-reduced-motion:reduce){.cl-vote,.cl-ballot button,.cl-ballot svg{transition:none}}
+
+.cl-sec{padding-top:120px}
+.cl-sec>h2,.cl-print h2{font-size:var(--t-section);line-height:1.04;max-width:18ch;text-wrap:balance}
+.cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px}
+.cl .cl-grid{margin-top:40px}
+
+/* the print, edge to edge */
+.cl-print{position:relative;margin:120px -5.556% 0;display:grid;background:var(--bg)}
+.cl-print>img{grid-area:1/1;width:100%;height:clamp(420px,56vw,860px);object-fit:cover;object-position:38% 50%}
+.cl-print-text{grid-area:1/1;align-self:end;justify-self:start;margin:0 0 0 5%;padding:32px 40px 24px 32px;max-width:520px;background:var(--bg)}
+.cl-print-text p{margin:16px 0 12px;color:var(--gray);line-height:1.65}
+
+.cl-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;padding-bottom:60px;scroll-margin-top:0}
+.cl-run-text p{max-width:52ch;font-size:1.125rem;line-height:1.7}
+.cl-run-text p+p{margin-top:16px}
+.cl-run-text .cl-actions{margin:28px 0}
+.cl-run-text .cl-note{color:var(--dim);font-size:.9375rem;line-height:1.6}
+
+@media(max-width:900px){
+  .cl-top,.cl-run{grid-template-columns:minmax(0,1fr);gap:40px}
+  .cl-run{gap:24px}
+  .cl-intro{position:static;padding-top:0}
+}
+@media(max-width:760px){
+  .cl-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .cl-sec{padding-top:88px}
+  .cl-print{margin-top:88px;grid-template-rows:auto auto}
+  .cl-print>img{height:92vw}
+  .cl-print-text{grid-area:2/1;margin:0;padding:28px 5vw 0}
+}

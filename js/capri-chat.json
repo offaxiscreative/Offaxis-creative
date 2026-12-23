@@ -1,5 +1,5 @@
 {
-  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, brand, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu, netrun-deck, rin. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
+  "_readme": "CAPRI's script for the site (js/capri.js reads it). Edit the words freely. No em dashes. Pages: home, work, clothing, brand, resume, contact, privacy, bubble-keyboard, campusconnect, lifeline, mw4-menu, netrun-deck, rin. Poses are file names in images/capri/ without 'capri-' and '.png'. A link with \"download\": true downloads instead of opening a page.",
   "hello": {
     "home": {
       "pose": "present",
@@ -23,6 +23,7 @@
       "title": "HI, I'M CAPRI.",
       "text": "You found the archive. Six case studies, a wall of posters and my cards. Zero filler."
     },
+    "clothing": {"pose": "present", "title": "HI, I'M CAPRI.", "text": "I asked for a tee in my size. He said I'm four inches tall.", "links": []},
     "resume": {
       "pose": "salute",
       "title": "HI, I'M CAPRI.",

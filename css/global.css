@@ -84,7 +84,7 @@ header nav a{display:flex;width:100%;padding:14px 0;font-size:.875rem;border-bot
 header nav a[aria-current="page"]::after{display:none}
 header nav a[aria-current="page"]{color:var(--purple-text)}
 header nav a:last-child{border-bottom:0}
-body.nav-open header nav{max-height:360px;padding:8px 0 16px;opacity:1;visibility:visible;pointer-events:auto;border-bottom:1px solid var(--line)}
+body.nav-open header nav{max-height:420px;padding:8px 0 16px;opacity:1;visibility:visible;pointer-events:auto;border-bottom:1px solid var(--line)}
 body.nav-open .nav-toggle span{opacity:0}
 body.nav-open .nav-toggle::before{transform:rotate(45deg)}
 body.nav-open .nav-toggle::after{transform:rotate(-45deg)}
