@@ -4,7 +4,7 @@
   var sign=document.querySelector('.ht-stop'), band=document.querySelector('.ht-band'); if(!sign||!band) return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.querySelector('script[src^="/js/"]')?'/':'';
-  var STOPS=[['Home','/'],['Work','/work'],['About','/#about'],['Brand','/brand'],['Resume','/resume'],['Contact','/contact']];
+  var STOPS=[['Home','/'],['Work','/work'],['Resume','/resume'],['About','/#about'],['Brand','/brand'],['Contact','/contact']];   // same order as the main nav
   var here=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');   // works for /work and /work.html
   var current=({'index':'Home','work':'Work','brand':'Brand','resume':'Resume','contact':'Contact'})[here]||(/bubble|campus|lifeline|mw4|netrun|rin/.test(here)?'Work':'');
   var map=document.createElement('div'); map.className='subway-map'; map.hidden=true; map.setAttribute('role','dialog'); map.setAttribute('aria-label','OFF/AXIS line map');

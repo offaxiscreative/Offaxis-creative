@@ -186,3 +186,10 @@
 .oa3d-ui button:active{transform:scale(.96)}
 .oa3d-ui button:focus-visible{outline:2px solid var(--purple-text);outline-offset:3px}
 @media(max-width:760px){.brand-toc{top:70px}}
+
+/* the style statement under the page lede */
+.b-style{margin-top:56px;max-width:900px}
+.b-style-name{margin-top:12px;font-family:var(--display);font-size:clamp(2.25rem,5.4vw,4.25rem);line-height:1;letter-spacing:-.03em}
+.b-style-line{margin-top:16px;max-width:560px;color:var(--white);font-size:1.125rem;line-height:1.55}
+.b-style .b-why{margin-top:30px;max-width:640px}
+.b-style .b-why li{grid-template-columns:104px 1fr}

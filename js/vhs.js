@@ -12,7 +12,7 @@
     var o=document.createElement('span'); o.className='vhs'; o.setAttribute('aria-hidden','true');
     o.innerHTML='<span class="vhs-ch vhs-p"></span><span class="vhs-ch vhs-c"></span><span class="vhs-tear t1"></span><span class="vhs-tear t2"></span>'+
       '<span class="vhs-scan"></span><span class="vhs-track"></span><span class="vhs-k k1"></span><span class="vhs-k k2"></span><span class="vhs-k k3"></span><span class="vhs-k k4"></span><span class="vhs-bar"><i></i></span>'+
-      '<span class="vhs-osd tl"><b>'+(fine?'❚❚ PAUSE':'▶ PLAY')+'</b></span><span class="vhs-osd tr">CH '+pad(i%7+1)+'</span><span class="vhs-osd br">SP <i>00:00:00</i></span>';
+      '<span class="vhs-osd tl"><b>'+(fine?'❚❚ PAUSE':'▶ PLAY')+'</b></span><span class="vhs-osd tr">CH '+pad(i+1)+'</span><span class="vhs-osd br">SP <i>00:00:00</i></span>';
     f.appendChild(o);
     function setSrc(){var u='url("'+(img.currentSrc||img.src)+'")';[].forEach.call(o.querySelectorAll('.vhs-ch,.vhs-tear'),function(e){e.style.backgroundImage=u;});}
     if(img.complete) setSrc(); else img.addEventListener('load',setSrc,{once:true});

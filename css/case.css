@@ -126,9 +126,7 @@
 .case-next{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
 
 /* entrance: sections settle in as they scroll into view */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* sections no longer fade in on scroll: they are simply there. case.js still adds .in when a section is reached, which starts the paused demo animations in cc.css and ll.css */
 
 @media(max-width:900px){
   .case-hero,.persona,.proto,.scenario{grid-template-columns:1fr}
@@ -435,7 +433,6 @@ dialog.zoom::backdrop{background:rgba(4,4,6,.94)}
 .zoom-stage .zoomed{cursor:default;margin:0}
 @media (prefers-reduced-motion:reduce){dialog.zoom[open]{animation:none}}
 
-.persona-note{max-width:640px;margin-top:14px;padding-left:14px;border-left:2px solid var(--purple);color:var(--dim);font-size:.9375rem;line-height:1.6}
 
 /* page nav: sticks under the header, shows where you are */
 .case-toc{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:18px;margin:38px -5vw 0;padding:10px 5vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(8,8,10,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}

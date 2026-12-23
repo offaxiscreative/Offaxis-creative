@@ -1,4 +1,4 @@
-/* CAPRI shows off her cards, offers a spare pack, and opening it unlocks CARDS in the menu.
+/* CAPRI shows off her cards and offers a spare pack. The cards page is reached from Work, not the menu.
    Runs on every page. Any link to #cards starts it. Unlocked state: localStorage "oa-cards". */
 (function(){
   var me=document.currentScript.src, BASE=new URL('../',me).href, IMG=BASE+'images/', VER=new URL(me).search;
@@ -7,16 +7,7 @@
   function get(){ try{ return localStorage.getItem('oa-cards')==='1'; }catch(e){ return false; } }
   function set(){ try{ localStorage.setItem('oa-cards','1'); }catch(e){} }
 
-  // ---- the menu item ----
-  function nav(fresh){
-    var n=document.getElementById('site-nav'); if(!n||n.querySelector('.nav-cards')) return;
-    var a=document.createElement('a'); a.href='/cards'; a.className='nav-cards'; a.textContent='CARDS'; if(onCards) a.setAttribute('aria-current','page');
-    var before=[].filter.call(n.children,function(x){ return /ABOUT/.test(x.textContent); })[0]||null; n.insertBefore(a,before);
-    if(fresh&&!reduce){ a.classList.add('fresh'); setTimeout(function(){ a.classList.remove('fresh'); },2600); }
-    if(fresh&&innerWidth<=760){ var t=document.querySelector('.nav-toggle'); if(t&&!document.body.classList.contains('nav-open')) setTimeout(function(){ t.click(); },reduce?0:500); }
-  }
   if(onCards) set();
-  if(get()) nav(false);
 
   // ---- the offer ----
   function gl(){ try{ var c=document.createElement('canvas').getContext('webgl'); if(!c) return false; var x=c.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); return true; }catch(e){ return false; } }   // the pack needs 3D graphics
@@ -51,12 +42,9 @@
     if(!dlg) return; clearInterval(timer); var d=dlg; dlg=null; if(app){ app.destroy(); app=null; }
     d.close(); d.remove(); document.documentElement.classList.remove('cz-lock'); if(lastFocus&&lastFocus.isConnected) lastFocus.focus({preventScroll:true});
     if(!torn){ if(window.OAcapriSay) OAcapriSay({pose:'sleeping',title:'SUIT YOURSELF.',text:"I'll keep it warm. Ask me if you change your mind."},6000); return; }
-    set(); nav(true);
-    if(window.OAcapriSay) OAcapriSay({pose:'celebrate',title:'CARDS UNLOCKED.',text:'They have their own spot in the menu now. Come back for more packs.',links:[{label:'SEE MY CARDS',href:'/cards'}]},14000);
+    set();
+    if(window.OAcapriSay) OAcapriSay({pose:'celebrate',title:'CARDS UNLOCKED.',text:'They are yours now. Find them on the Work page, and come back for more packs.',links:[{label:'SEE MY CARDS',href:'/cards'}]},14000);
   }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href$="#cards"]'); if(a){ e.preventDefault(); e.stopPropagation(); if(window.OAcapriQuiet) OAcapriQuiet(); open(); } },true);
   if(location.hash==='#cards') addEventListener('load',function(){ if(!onCards) open(); });
-  // entering Work: CAPRI hands over a pack straight away, once per visit, until the cards are unlocked
-  else if(/\/work(\.html)?$/.test(location.pathname)&&!get()){ var seen=null; try{ seen=sessionStorage.getItem('oa-cards-gift'); sessionStorage.setItem('oa-cards-gift','1'); }catch(e){}
-    if(!seen&&gl()) setTimeout(function(){ if(window.OAcapriQuiet) OAcapriQuiet(); open(true); },500); }
 })();

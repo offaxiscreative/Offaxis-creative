@@ -24,11 +24,11 @@
   <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/global.css?v=20261219x">
-  <link rel="stylesheet" href="css/work.css?v=20261219x">
-  <link rel="stylesheet" href="css/type.css?v=20261219x">
-  <script src="js/motion.js?v=20261219x"></script>
-  <link rel="stylesheet" href="css/cards.css?v=20261220g">
+  <link rel="stylesheet" href="css/global.css?v=20261222e">
+  <link rel="stylesheet" href="css/work.css?v=20261222e">
+  <link rel="stylesheet" href="css/type.css?v=20261222e">
+  <script src="js/motion.js?v=20261222e"></script>
+  <link rel="stylesheet" href="css/cards.css?v=20261222e">
 </head>
 <body>
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -38,9 +38,9 @@
   <nav id="site-nav" aria-label="Main">
     <a href="./">HOME</a>
     <a href="/work" aria-current="page">WORK</a>
+    <a href="/resume">RESUME</a>
     <a href="./#about">ABOUT</a>
     <a href="/brand">BRAND</a>
-    <a href="/resume">RESUME</a>
     <a href="/contact">CONTACT</a>
   </nav>
 </header>
@@ -56,7 +56,7 @@
     <article class="work-item" id="netrun-deck">
       <a class="work-open" href="/netrun-deck">
         <span class="work-image">
-          <img src="images/covers/netrun-deck-800.webp" srcset="images/covers/netrun-deck-800.webp 800w, images/covers/netrun-deck-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A hand holding a phone showing the Netrun Deck role picker, with the Netrunner character card selected" loading="lazy">
+          <img fetchpriority="high" src="images/covers/netrun-deck-800.webp" srcset="images/covers/netrun-deck-800.webp 800w, images/covers/netrun-deck-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A hand holding a phone showing the Netrun Deck role picker, with the Netrunner character card selected">
         </span>
         <span class="work-info">
           <span class="work-meta">01 · UX RESEARCH / PRODUCT</span>
@@ -95,27 +95,13 @@
       </a>
     </article>
 
-    <article class="work-item" id="campusconnect">
-      <a class="work-open" href="/campusconnect">
-        <span class="work-image">
-          <img src="images/covers/campusconnect-800.webp" srcset="images/covers/campusconnect-800.webp 800w, images/covers/campusconnect-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A hand holding an iPhone showing the CampusConnect playfield: eight round service targets, Grades and Graduation lit yellow, flippers and a yellow ball">
-        </span>
-        <span class="work-info">
-          <span class="work-meta">04 · UX / RADICAL DESIGN</span>
-          <h2 class="work-title">CampusConnect</h2>
-          <span class="work-type">Radical redesign of campus app navigation</span>
-          <span class="work-cta">READ CASE STUDY <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        </span>
-      </a>
-    </article>
-
     <article class="work-item" id="bubble-keyboard">
       <a class="work-open" href="/bubble-keyboard">
         <span class="work-image">
-          <img fetchpriority="high" src="images/covers/bubble-keyboard-800.webp" srcset="images/covers/bubble-keyboard-800.webp 800w, images/covers/bubble-keyboard-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="An Apple Watch on a wrist over dark wood, showing the Bubble Keyboard: a large purple N bubble with smaller A, O, Y and I bubbles">
+          <img src="images/covers/bubble-keyboard-800.webp" srcset="images/covers/bubble-keyboard-800.webp 800w, images/covers/bubble-keyboard-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="An Apple Watch on a wrist over dark wood, showing the Bubble Keyboard: a large indigo N bubble with smaller I, A, O and Y bubbles above a space key" loading="lazy">
         </span>
         <span class="work-info">
-          <span class="work-meta">05 · UX / CONCEPTUAL REDESIGN</span>
+          <span class="work-meta">04 · UX / CONCEPTUAL REDESIGN</span>
           <h2 class="work-title">Predictive Bubble Keyboard</h2>
           <span class="work-type">Conceptual redesign of the Apple Watch keyboard</span>
           <span class="work-cta">READ CASE STUDY <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
@@ -126,13 +112,55 @@
     <article class="work-item" id="lifeline">
       <a class="work-open" href="/lifeline">
         <span class="work-image">
-          <img src="images/covers/lifeline-800.webp" srcset="images/covers/lifeline-800.webp 800w, images/covers/lifeline-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A black-gloved hand holding a red iPhone showing the Lifeline dashboard: ID #9848959, 742 REP, compliant, one task overdue" loading="lazy">
+          <img src="images/covers/lifeline-800.webp" srcset="images/covers/lifeline-800.webp 800w, images/covers/lifeline-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A black-gloved hand holding a red iPhone showing the Lifeline lock screen: You are 12 minutes late for your career milestone check-in, with a red slide to acknowledge control" loading="lazy">
         </span>
         <span class="work-info">
-          <span class="work-meta">06 · UX / SPECULATIVE</span>
+          <span class="work-meta">05 · UX / SPECULATIVE</span>
           <h2 class="work-title">Lifeline</h2>
           <span class="work-type">Speculative app about surveillance and control</span>
           <span class="work-cta">READ CASE STUDY <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </article>
+
+    <article class="work-item" id="campusconnect">
+      <a class="work-open" href="/campusconnect">
+        <span class="work-image">
+          <img src="images/covers/campusconnect-800.webp" srcset="images/covers/campusconnect-800.webp 800w, images/covers/campusconnect-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="A hand holding an iPhone showing the CampusConnect playfield in Shoot mode: eight round service targets and a dotted aim line ending on Health, Counseling and Access" loading="lazy">
+        </span>
+        <span class="work-info">
+          <span class="work-meta">06 · UX / RADICAL DESIGN</span>
+          <h2 class="work-title">CampusConnect</h2>
+          <span class="work-type">Radical redesign of campus app navigation</span>
+          <span class="work-cta">READ CASE STUDY <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </article>
+
+    <article class="work-item" id="cards">
+      <a class="work-open" href="/cards">
+        <span class="work-image">
+          <img src="images/covers/cards-800.webp" srcset="images/covers/cards-800.webp 800w, images/covers/cards-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="533" alt="Five collectible cards fanned out: a chrome trojan horse, a firewall, a glitched popup window called Patient zero, CAPRI, and a stone flip phone" loading="lazy">
+        </span>
+        <span class="work-info">
+          <span class="work-meta">07 · VISUAL DESIGN / COLLECTIBLE CARDS</span>
+          <h2 class="work-title">C.A.P.R.I.’s Digital Artifacts</h2>
+          <span class="work-type">A 28-card set with packs you rip open in the browser</span>
+          <span class="work-cta">OPEN THE BINDER <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </article>
+
+    <article class="work-item" id="afterimage">
+      <a class="work-open" href="/afterimage">
+        <span class="work-image">
+          <img src="images/afterimage/gallery-800.webp" srcset="images/afterimage/gallery-800.webp 800w, images/afterimage/gallery-1600.webp 1600w" sizes="(max-width:700px) 90vw, 45vw" width="800" height="450" alt="Ten Afterimage posters framed in two rows on a black gallery wall under violet light strips" loading="lazy">
+        </span>
+        <span class="work-info">
+          <span class="work-meta">08 · VISUAL DESIGN / POSTER SERIES</span>
+          <h2 class="work-title">Afterimage</h2>
+          <span class="work-type">Ten live dithered posters that scatter under your cursor</span>
+          <span class="work-cta">SEE THE POSTERS <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
         </span>
       </a>
     </article>
@@ -155,15 +183,15 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/background.js?v=20261219x"></script>
-  <script src="js/navigation.js?v=20261219x"></script>
-  <script src="js/cards.js?v=20261220g"></script>
-  <script src="js/nyc.js?v=20261219x"></script>
-  <script src="js/scenes.js?v=20261219x"></script>
-  <script src="js/subway.js?v=20261219x"></script>
-  <script src="js/eggs.js?v=20261219x"></script>
-  <script src="js/capri.js?v=20261220g"></script>
-  <script src="js/vhs.js?v=20261219x"></script>
-  <script src="js/work.js?v=20261219x"></script>
+  <script src="js/background.js?v=20261222e"></script>
+  <script src="js/navigation.js?v=20261222e"></script>
+  <script src="js/cards.js?v=20261222e"></script>
+  <script src="js/nyc.js?v=20261222e"></script>
+  <script src="js/scenes.js?v=20261222e"></script>
+  <script src="js/subway.js?v=20261222e"></script>
+  <script src="js/eggs.js?v=20261222e"></script>
+  <script src="js/capri.js?v=20261222e"></script>
+  <script src="js/vhs.js?v=20261222e"></script>
+  <script src="js/work.js?v=20261222e"></script>
 </body>
 </html>

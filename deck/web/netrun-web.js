@@ -19,6 +19,129 @@
   var gmEmail = String(CFG.gmEmail || '').trim().toLowerCase();
   var configured = !!(CFG.firebase && CFG.firebase.apiKey && CFG.firebase.projectId && gmEmail && gmEmail.indexOf('@') > 0);
 
+  /* ---------- demo mode: /deck/?demo ----------
+     For visitors with no table to join. The same app runs on a database that lives only in this tab:
+     no Firebase, no sign-in, nothing saved, nothing sent to the real table. A small tray stands in for the GM. */
+  // the marker can arrive as ?demo or #demo: some hosts and in-app browsers drop one or the other
+  // demo.html sets window.NETRUN_DEMO, so the demo never depends on the address surviving a redirect
+  var FLAG = window.NETRUN_DEMO === true;
+  var DEMO = FLAG || /[?&]demo\b/.test(location.search) || /^#demo\b/.test(location.hash);
+  if (DEMO && !FLAG) { try { history.replaceState(null, '', location.pathname + '?demo'); } catch (e) { try { location.hash = ''; } catch (e2) {} } }
+  function demo() {
+    var UID = 'demo-you', store = {}, subs = [];
+    var clone = function (v) { return v == null ? v : JSON.parse(JSON.stringify(v)); };
+    var meta = { fromCache: false, hasPendingWrites: false };
+    var snap = function (p) { var has = Object.prototype.hasOwnProperty.call(store, p); return { id: p.split('/').pop(), path: p, exists: has, metadata: meta, data: function () { return has ? clone(store[p]) : undefined; } }; };
+    var inCol = function (p, col) { return p.indexOf(col + '/') === 0 && p.slice(col.length + 1).indexOf('/') < 0; };
+    var field = function (o, k) { return k.split('.').reduce(function (a, x) { return a == null ? a : a[x]; }, o); };
+    var run = function (q) {
+      var docs = Object.keys(store).filter(function (p) { return inCol(p, q.col); }).filter(function (p) {
+        return q.f.every(function (w) { var v = field(store[p], w[0]), x = w[2];
+          return w[1] === '==' ? v === x : w[1] === '!=' ? v !== x : w[1] === '<' ? v < x : w[1] === '<=' ? v <= x : w[1] === '>' ? v > x : w[1] === '>=' ? v >= x : w[1] === 'in' ? x.indexOf(v) >= 0 : w[1] === 'array-contains' ? (v || []).indexOf(x) >= 0 : true; });
+      });
+      if (q.o) docs.sort(function (a, b) { var x = field(store[a], q.o[0]), y = field(store[b], q.o[0]); return (x < y ? -1 : x > y ? 1 : 0) * (q.o[1] === 'desc' ? -1 : 1); });
+      if (q.n) docs = docs.slice(0, q.n);
+      docs = docs.map(snap);
+      return { docs: docs, size: docs.length, empty: !docs.length, metadata: meta, forEach: function (fn) { docs.forEach(fn); } };
+    };
+    var later = function (fn) { setTimeout(fn, 0); };
+    var changed = function (p) { later(function () { subs.slice().forEach(function (s) { if (s.off) return; if (s.doc ? s.doc === p : inCol(p, s.q.col)) s.fn(s.doc ? snap(s.doc) : run(s.q)); }); gm(p); }); };
+    var sub = function (s) { subs.push(s); later(function () { if (!s.off) s.fn(s.doc ? snap(s.doc) : run(s.q)); }); return function () { s.off = true; subs = subs.filter(function (x) { return x !== s; }); }; };
+    var setPath = function (o, k, v) { var ks = k.split('.'), last = ks.pop(); ks.forEach(function (x) { if (o[x] == null || typeof o[x] !== 'object') o[x] = {}; o = o[x]; }); o[last] = v; };
+    var ok = function (v) { return Promise.resolve(v); };
+    function doc(p) {
+      return {
+        id: p.split('/').pop(), path: p,
+        get: function () { return ok(snap(p)); },
+        set: function (d, o) { store[p] = o && o.merge ? Object.assign({}, store[p] || {}, clone(d)) : clone(d); changed(p); return ok(); },
+        update: function (d) { if (!store[p]) { var e = new Error('No document to update'); e.code = 'not-found'; return Promise.reject(e); } var c = clone(d); Object.keys(c).forEach(function (k) { setPath(store[p], k, c[k]); }); changed(p); return ok(); },
+        delete: function () { delete store[p]; changed(p); return ok(); },
+        onSnapshot: function (n) { return sub({ doc: p, fn: n }); },
+        collection: function (c) { return query({ col: p + '/' + c, f: [] }); }
+      };
+    }
+    function query(q) {
+      var w = function (ch) { var n = { col: q.col, f: q.f.slice(), o: q.o, n: q.n }; ch(n); return query(n); };
+      return {
+        where: function (a, b, c) { return w(function (n) { n.f.push([a, b, c]); }); },
+        orderBy: function (a, b) { return w(function (n) { n.o = [a, b]; }); },
+        limit: function (x) { return w(function (n) { n.n = x; }); },
+        get: function () { return ok(run(q)); },
+        onSnapshot: function (n) { return sub({ q: q, fn: n }); },
+        doc: function (id) { return doc(q.col + '/' + (id || 'd' + Math.random().toString(36).slice(2, 10))); },
+        add: function (d) { var r = this.doc(); return r.set(d).then(function () { return r; }); }
+      };
+    }
+    store['world/state'] = { stores: {}, session: 1 };
+
+    /* the stand-in GM: answers a scan request the way the GM's tablet would */
+    var world = function (fn) { var W = clone(store['world/state']) || { stores: {} }; fn(W); doc('world/state').set(W); };
+    var asked = 0, answered = 0;
+    function gm(p) {
+      if (p !== 'reqs/' + UID) return;
+      var r = store[p]; if (!r) return;
+      if (!r.roll && r.at !== asked) {                       // 1. request arrives: ask for the roll
+        asked = r.at;
+        setTimeout(function () { if (store[p] && store[p].at === asked) world(function (W) { (W.rollAsk = W.rollAsk || {})[UID] = { kind: r.action, at: Date.now() }; }); }, 1400);
+      } else if (r.roll && r.roll.at !== answered) {         // 2. roll arrives: rule on it
+        answered = r.roll.at;
+        var total = r.roll.total, pass = r.action === 'hack' ? true : total >= 12;
+        setTimeout(function () {
+          world(function (W) { (W.notices = W.notices || {})[UID] = { kind: r.action, ok: pass, roll: total, at: Date.now() }; });
+          doc(p).delete();
+          if (r.action === 'hack') {                          // 3. approved hack: once the player taps past the approval, send the mini game to the phone
+            var go = function () {
+              if (location.hash !== '#deck') return; removeEventListener('hashchange', go);
+              setTimeout(function () { world(function (W) { W.push = { to: UID, game: ['breach', 'slip', 'run'][Math.floor(Math.random() * 3)], ice: 'corp', roll: total, at: Date.now() }; }); }, 500);
+            };
+            addEventListener('hashchange', go);
+          }
+        }, 1500);
+      }
+    }
+
+    window.claude = { use: function (n) { return ok({
+      db: { doc: doc, collection: function (p) { return query({ col: p, f: [] }); } },
+      user: { id: function () { return ok(UID); }, isOwner: function () { return ok(false); } },
+      assets: { upload: function (blob) { return shrink(blob).then(function (url) { return { id: 'img' + Date.now().toString(36), url: url, sizeBytes: url.length, contentType: 'image/jpeg' }; }); }, delete: function () { return ok(); }, list: function () { return ok({ assets: [], usage: {} }); } }
+    }[n] || null); } };
+
+    /* the tray */
+    function tray() {
+      var st = document.createElement('style');
+      st.textContent =
+        '#nwDemo{position:sticky;top:0;z-index:8000;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding:6px 8px 6px 14px;padding-top:max(6px,env(safe-area-inset-top));background:rgba(8,8,10,.94);border-bottom:1px solid var(--line,#29292f);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#b3b3bb;white-space:nowrap}' +
+        '#nwDemo b{color:#5fe6ff;font-weight:700}#nwDemo div{display:flex;gap:6px}' +
+        '@media(max-width:560px){#nwDemo{padding-left:8px}#nwDemo span{width:100%;padding:2px 2px 0}#nwDemo div{width:100%}#nwDemo button{flex:1;padding:0 6px}}' +
+        '#nwDemo button{font:inherit;letter-spacing:.1em;min-height:36px;padding:0 12px;border:1px solid #7657ff;background:#6a4cf5;color:#fff;cursor:pointer;transition:transform 150ms cubic-bezier(.32,.72,0,1)}' +
+        '#nwDemo button:active{transform:scale(.96)}#nwDemo button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+        '#nwDemoNote{position:fixed;left:50%;top:calc(max(6px,env(safe-area-inset-top)) + 84px);transform:translateX(-50%);width:max-content;z-index:8000;max-width:calc(100vw - 32px);padding:10px 14px;background:#101012;border:1px solid #7657ff;color:#f1f1ef;font:500 13px/1.4 system-ui,sans-serif;text-align:center}' +
+        '#nwDemoNote[hidden]{display:none}';
+      document.head.appendChild(st);
+      var bar = document.createElement('div'); bar.id = 'nwDemo'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Demo controls');
+      bar.innerHTML = '<span><b>DEMO</b> · NOTHING IS SAVED</span><div><button type="button" id="nwDemoHack">SIMULATE A HACK</button><button type="button" id="nwDemoShop">OPEN THE SHOP</button></div>';
+      var note = document.createElement('div'); note.id = 'nwDemoNote'; note.hidden = true; note.setAttribute('role', 'status');
+      document.body.insertBefore(bar, document.body.firstChild); document.body.appendChild(note);
+      var nt, say = function (t) { note.textContent = t; note.hidden = false; clearTimeout(nt); nt = setTimeout(function () { note.hidden = true; }, 4200); };
+      var ready = function () { var d = store['decks/' + UID]; return d && d.v === 3 && d.stage !== 'new' && !(d.pending && d.pending.length); };
+      document.getElementById('nwDemoShop').addEventListener('click', function () {
+        if (!ready()) return say('Finish setting up your character first. Then this opens the vendors.');
+        if (typeof window.rollStock !== 'function') return say('The shop could not be opened in this demo.');
+        if (location.hash !== '#deck' && location.hash !== '') location.hash = 'deck';
+        world(function (W) { W.stores = W.stores || {}; ['rip', 'net', 'gun', 'mkt'].forEach(function (k) { if (!(W.stores[k] && W.stores[k].open)) W.stores[k] = { open: true, shown: window.rollStock(k, 14), at: Date.now() }; }); });
+        setTimeout(function () { var t = document.querySelector('[role="tab"][data-t="shops"]'); if (t) { t.click(); setTimeout(function () { window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 12)); }, 80); } }, 250);
+        say('At the table the GM opens the vendors from the tablet. Spend your eddies.');
+      });
+      document.getElementById('nwDemoHack').addEventListener('click', function () {
+        if (!ready()) return say('Finish setting up your character first. Then this plays a hack on the door terminal.');
+        say('At the table you would tap your phone on a prop. Pick [HACK] on the scan.');
+        location.hash = 'scan-terminal';
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tray); else tray();
+  }
+  if (DEMO) { demo(); return; }
+
   /* ---------- load Firebase ---------- */
   function script(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load ' + src)); }; document.head.appendChild(s); });

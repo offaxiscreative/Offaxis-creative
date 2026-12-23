@@ -205,7 +205,7 @@
   window.OAplayRin=playRin;
   var tvBtn=document.querySelector('.ht-tv'); if(tvBtn) tvBtn.addEventListener('click',playRin);
   // ---- Netrun Deck: Kevin's cyberpunk D&D companion app, hidden as a d20 dropped on the subway platform ----
-  var DECK_URL='/deck/';   // where Netrun Deck lives on the site
+  var DECK_URL='/deck/demo';   // where Netrun Deck lives on the site
   var die=document.querySelector('.ht-d20');
   if(die) die.addEventListener('click',function(){
     if(die.classList.contains('rolling')) return;

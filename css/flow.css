@@ -1,0 +1,96 @@
+/* Device frames and the flow player.
+   A flow player runs a short sequence of real prototype frames inside a device frame.
+   All sizes derive from --w (the outer device width) so the frame scales as one piece. */
+
+.dev{--w:280px;position:relative;display:block;flex:none;width:var(--w);background:#08080a;
+  box-shadow:0 0 0 1px #2e2e36,inset 0 0 0 1px #000,0 30px 60px -34px rgba(0,0,0,.95)}
+.dev .scr{position:relative;display:block;overflow:hidden;background:#000;isolation:isolate}
+.dev img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+
+.dev-phone{padding:calc(var(--w)*.026);border-radius:calc(var(--w)*.172)}
+.dev-phone .scr{aspect-ratio:402/874;border-radius:calc(var(--w)*.146)}
+.dev-phone .scr::after{content:"";position:absolute;z-index:6;left:50%;top:1.26%;width:31.3%;aspect-ratio:126/37;
+  transform:translateX(-50%);border-radius:99px;background:#000;pointer-events:none}
+
+.dev-watch{--w:190px;padding:calc(var(--w)*.07);border-radius:calc(var(--w)*.277)}
+.dev-watch .scr{aspect-ratio:208/248;border-radius:calc(var(--w)*.207)}
+.dev-watch::after{content:"";position:absolute;right:calc(var(--w)*-.035);top:27%;width:calc(var(--w)*.04);height:calc(var(--w)*.2);
+  border-radius:0 calc(var(--w)*.03) calc(var(--w)*.03) 0;background:#1d1d22;box-shadow:0 0 0 1px #2e2e36}
+
+.dev-duo{--w:min(760px,86vw);padding:calc(var(--w)*.012);border-radius:calc(var(--w)*.06)}
+.dev-duo .scr{aspect-ratio:951/669;border-radius:calc(var(--w)*.047)}
+
+/* Player */
+.flow{display:grid;justify-items:center;gap:14px;margin:0}
+.flow .scr{cursor:pointer}
+.flow .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1;will-change:transform,opacity}
+.flow .f.on{opacity:1}
+.flow span.f{background-image:var(--sprite);background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%;
+  background-position:calc(var(--i)*100%/max(var(--n) - 1,1)) 0}
+.flow .f.top{z-index:3}
+.flow-tap{position:absolute;z-index:5;width:15%;aspect-ratio:1;border-radius:50%;opacity:0;pointer-events:none;
+  background:rgba(255,255,255,.5);box-shadow:0 0 0 1.5px rgba(0,0,0,.35),0 0 0 3px rgba(255,255,255,.55);transform:translate(-50%,-50%)}
+.flow-cap{min-height:2.6em;max-width:34ch;text-align:center;font:.75rem/1.3 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--gray)}
+.flow-ctl{display:flex;align-items:center;gap:14px}
+.flow-play{min-width:74px;min-height:32px;padding:0 10px;border:1px solid var(--line);background:none;color:var(--white);
+  font:.75rem var(--mono);letter-spacing:1.4px;cursor:pointer;transition:border-color 150ms ease,background-color 150ms ease}
+.flow-play:active{background:rgba(255,255,255,.08)}
+.flow-dots{display:flex;gap:2px}
+.flow-dot{position:relative;width:22px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.flow-dot::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);
+  background:var(--line);transition:background-color 150ms ease}
+.flow-dot.on::before{background:var(--purple)}
+.flow-play:focus-visible,.flow-dot:focus-visible,.flow .scr:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.flow-play:hover{border-color:var(--purple)}.flow-dot:hover::before{background:var(--gray)}}
+
+/* A decision: the reasoning on one side, the screen that shows it on the other */
+.thinks{display:grid;margin-top:48px;border-top:1px solid var(--line)}
+.think{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.think:nth-child(even){grid-template-columns:auto minmax(0,1fr)}
+.think:nth-child(even) .think-text{order:2}
+.think h3{margin:10px 0 12px;font-size:1.6rem;line-height:1.2;text-wrap:balance}
+.think p{max-width:58ch;color:var(--gray);line-height:1.65}
+.think p + p{margin-top:12px}
+.think .not{color:var(--white)}
+.think-media{display:flex;gap:18px;align-items:flex-start;justify-content:center}
+.think-media .dev-phone{--w:240px}
+.think-media.two .dev-phone{--w:200px}
+.think-media .dev-watch{--w:210px}
+.think-media.two .dev-watch{--w:170px}
+.scenario .think-media .dev-watch{--w:200px}
+.think.wide,.think.wide:nth-child(even){grid-template-columns:minmax(0,1fr);gap:8px}
+.think.wide .think-text{order:0}
+.think.wide .shots{margin-top:28px}
+
+/* A row of still screens that scrolls sideways when it runs out of room */
+.shots{display:flex;gap:28px;margin-top:48px;padding:6px 4px 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.shots figure{display:grid;gap:12px;margin:0;flex:none;scroll-snap-align:start}
+.shots .dev-phone{--w:220px}
+.shots figcaption{max-width:220px;font-size:.9375rem;line-height:1.5;color:var(--gray)}
+.shots figcaption b{display:block;margin-bottom:4px;font:.75rem var(--mono);letter-spacing:1.4px;color:var(--white)}
+.shots.watches figcaption{max-width:190px}
+.shots.center{justify-content:safe center;gap:56px}
+.shots-hint{margin-top:28px;font:.75rem var(--mono);letter-spacing:1.4px;color:var(--dim)}
+
+.hero-flow{display:grid;justify-items:center}
+.hero-flow .dev-phone{--w:min(264px,66vw)}
+.hero-flow .dev-watch{--w:min(260px,62vw)}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
+.pair h3{margin:10px 0 12px;font-size:1.6rem;line-height:1.2;text-wrap:balance}
+.pair p:not(.label){max-width:58ch;color:var(--gray);line-height:1.65}
+.duo-fig{display:grid;justify-items:center;gap:14px;margin:48px 0 0}
+.duo-fig figcaption{font:.75rem var(--mono);letter-spacing:1.4px;color:var(--dim)}
+
+@media(max-width:900px){
+  .think,.think:nth-child(even),.pair{grid-template-columns:minmax(0,1fr);gap:32px;padding:44px 0}
+  .pair{padding:0}
+  .think:nth-child(even) .think-text{order:0}
+  .think-media{flex-wrap:wrap}
+}
+@media(max-width:560px){
+  .think-media .dev-phone{--w:min(220px,64vw)}
+  .think-media.two .dev-phone{--w:42vw}
+  .think-media .dev-watch{--w:min(190px,40vw)}
+  .shots,.shots.center{gap:18px}
+  .shots .dev-phone{--w:190px}
+}

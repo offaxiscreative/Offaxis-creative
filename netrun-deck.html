@@ -24,13 +24,13 @@
   <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/global.css?v=20261219x">
-  <link rel="stylesheet" href="css/case.css?v=20261219x">
-  <link rel="stylesheet" href="css/mw.css?v=20261219x">
-  <link rel="stylesheet" href="css/nd.css?v=20261219x">
-  <link rel="stylesheet" href="css/type.css?v=20261219x">
-  <script src="js/motion.js?v=20261219x"></script>
-  <link rel="stylesheet" href="css/cards.css?v=20261220g">
+  <link rel="stylesheet" href="css/global.css?v=20261222e">
+  <link rel="stylesheet" href="css/case.css?v=20261222e">
+  <link rel="stylesheet" href="css/mw.css?v=20261222e">
+  <link rel="stylesheet" href="css/nd.css?v=20261222e">
+  <link rel="stylesheet" href="css/type.css?v=20261222e">
+  <script src="js/motion.js?v=20261222e"></script>
+  <link rel="stylesheet" href="css/cards.css?v=20261222e">
 </head>
 <body data-ht="rooftop,train,drones,crossing">
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -40,9 +40,9 @@
   <nav id="site-nav" aria-label="Main">
     <a href="./">HOME</a>
     <a href="/work" aria-current="page">WORK</a>
+    <a href="/resume">RESUME</a>
     <a href="./#about">ABOUT</a>
     <a href="/brand">BRAND</a>
-    <a href="/resume">RESUME</a>
     <a href="/contact">CONTACT</a>
   </nav>
 </header>
@@ -55,7 +55,7 @@
       <h1 id="case-title">NETRUN<br>DECK.</h1>
       <p class="tagline">A phone companion that keeps eyes on the table.</p>
       <p class="lede">I researched, designed and built a web app that makes in-person tabletop role-playing games more interactive, without pulling players away from the people they came to play with.</p>
-      <a class="button" href="https://offaxis-creative.com/deck/" target="_blank" rel="noopener">TRY THE LIVE APP <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="button" href="https://offaxis-creative.com/deck/demo" target="_blank" rel="noopener">TRY THE DEMO <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <a class="button" href="https://www.figma.com/proto/y1hfml2C8WXW7kxAEjitAs/Netrun-Deck-Design-System?node-id=6-67&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=1%3A3&amp;starting-point-node-id=6%3A67&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">OPEN THE PROTOTYPE <svg class="icon icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens Figma in a new tab)</span></a>
       <dl class="facts">
         <div><dt>ROLE</dt><dd>Researcher, designer and developer</dd></div>
@@ -63,7 +63,7 @@
         <div><dt>TOOLS</dt><dd>Qualtrics · Figma · JavaScript · Firebase</dd></div>
       </dl>
     </div>
-    <figure class="case-photo hero-photo"><div class="frame"><img fetchpriority="high" src="images/netrun/hero4-1600.webp" srcset="images/netrun/hero4-800.webp 800w, images/netrun/hero4-1600.webp 1600w" sizes="(max-width:900px) 90vw, 45vw" width="1600" height="1067" alt="A hand holds a phone showing the Netrun Deck optic scan: a glowing red terminal inside a cyan targeting frame."></div><figcaption>FIG. 01 · TAP A PROP, OPEN ITS SCAN. PHOTO IS A MOCKUP; THE SCREEN IS THE REAL APP</figcaption></figure>
+    <figure class="case-photo hero-photo"><div class="frame"><img fetchpriority="high" src="images/netrun/hero4-1600.webp" srcset="images/netrun/hero4-800.webp 800w, images/netrun/hero4-1600.webp 1600w" sizes="(max-width:900px) 90vw, 45vw" width="1600" height="1067" alt="A hand holds a phone showing the Netrun Deck optic scan: a glowing red terminal inside a cyan targeting frame."></div><figcaption>TAP A PROP, OPEN ITS SCAN. PHOTO IS A MOCKUP; THE SCREEN IS THE REAL APP</figcaption></figure>
   </section>
 
   <nav class="case-toc" aria-label="On this page">
@@ -76,7 +76,7 @@
     <p class="label purple">001 / OVERVIEW</p>
     <h2 id="s1">A companion, not a replacement.</h2>
     <p class="lede">In a tabletop role-playing game (TTRPG) such as Dungeons &amp; Dragons, a group sits around a table. Each player controls one character, and a game master (GM) narrates the world and referees the rules. Players roll dice to decide what happens and track their characters on paper. Netrun Deck started as a tool for the cyberpunk campaign I run as GM, and became my final project for IXD 312 Research Methods at Farmingdale State College.</p>
-    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/poster-product.webp" aria-label="Product video: Netrun Deck at the table, narrated"><source src="video/netrun-product.mp4" type="video/mp4"></video></div><figcaption>FIG. 02 · PRODUCT VIDEO, 2:55, NARRATED. EVERY APP SCREEN IS RECORDED FROM THE WORKING PRODUCT</figcaption></figure>
+    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/poster-product.webp" aria-label="Product video: Netrun Deck at the table, narrated"><source src="video/netrun-product.mp4" type="video/mp4"></video></div><figcaption>PRODUCT VIDEO, 2:55, NARRATED. EVERY APP SCREEN IS RECORDED FROM THE WORKING PRODUCT</figcaption></figure>
     <div class="hmw"><p class="label purple">RESEARCH QUESTION</p><p>Can a phone-based companion make an in-person session more interactive, without hurting the social feel that brings people to the table?</p></div>
   </section>
 
@@ -84,13 +84,13 @@
     <p class="label purple">002 / THE TABLE TODAY</p>
     <h2 id="s2">The game runs on talk, paper and mental math.</h2>
     <p class="lede">I filmed a real session of my campaign to see where play slows down.</p>
-    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/poster-physical.webp" aria-label="Breakdown of the physical game, narrated"><source src="video/netrun-physical.mp4" type="video/mp4"></video></div><figcaption>FIG. 03 · THE PHYSICAL GAME, BROKEN DOWN. 1:27, NARRATED, FILMED AT MY TABLE</figcaption></figure>
+    <figure class="nd-video"><div class="frame"><video controls preload="none" playsinline poster="images/netrun/poster-physical.webp" aria-label="Breakdown of the physical game, narrated"><source src="video/netrun-physical.mp4" type="video/mp4"></video></div><figcaption>THE PHYSICAL GAME, BROKEN DOWN. 1:27, NARRATED, FILMED AT MY TABLE</figcaption></figure>
     <div class="cards">
       <article class="card"><span class="label">ROLLING</span><h3>Math in your head</h3><p>Every check is a 20-sided die plus a bonus. Players find the bonus on their sheet and add it themselves.</p></article>
       <article class="card alt"><span class="label">BOOKKEEPING</span><h3>Erase, rewrite, repeat</h3><p>Hit points, money and gear change all session, so players keep erasing and rewriting them in pencil.</p></article>
       <article class="card dim"><span class="label">PROPS</span><h3>Scenery, not interaction</h3><p>A terminal on the map does nothing. The player says "I hack it," rolls once, and the GM decides.</p></article>
     </div>
-    <figure class="case-photo"><div class="frame"><img src="images/netrun/sheet-1600.webp" srcset="images/netrun/sheet-800.webp 800w, images/netrun/sheet-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="900" loading="lazy" alt="A printed character sheet for Vex on a dark game table, with a pencil, eraser, dice and a painted miniature"></div><figcaption>FIG. 04 · THE PLAYER SHEET: STATS, HIT POINTS, GEAR AND MONEY ON ONE PAGE, ALL IN PENCIL. TABLE PHOTO IS A MOCKUP</figcaption></figure>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/sheet-1600.webp" srcset="images/netrun/sheet-800.webp 800w, images/netrun/sheet-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="900" loading="lazy" alt="A printed character sheet for Vex on a dark game table, with a pencil, eraser, dice and a painted miniature"></div><figcaption>THE PLAYER SHEET: STATS, HIT POINTS, GEAR AND MONEY ON ONE PAGE, ALL IN PENCIL. TABLE PHOTO IS A MOCKUP</figcaption></figure>
   </section>
 
   <section id="sec-003" class="case-section reveal" aria-labelledby="s3">
@@ -161,7 +161,7 @@
     <p class="label purple">008 / THE PRODUCT</p>
     <h2 id="s8">From prototype to a working app.</h2>
     <p class="lede">In the cyberpunk genre, a cyberdeck is the hacking device a character carries. I designed the interface in Figma as a dark cyberdeck, so the phone reads as an item the character owns, then built it as a web app my group could play at the table. It runs in the phone's browser, so players install nothing.</p>
-    <figure class="case-photo"><div class="frame"><img src="images/netrun/screens-1600.webp" srcset="images/netrun/screens-800.webp 800w, images/netrun/screens-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="900" loading="lazy" alt="Five phone screens from the app: the character deck, a prop scan, a roll request, the breach puzzle and a crew trade"></div><figcaption>FIG. 05 · REAL SCREENS FROM THE WORKING APP</figcaption></figure>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/screens-1600.webp" srcset="images/netrun/screens-800.webp 800w, images/netrun/screens-1600.webp 1600w" sizes="(max-width:1240px) 90vw, 1180px" width="1600" height="900" loading="lazy" alt="Five phone screens from the app: the character deck, a prop scan, a roll request, the breach puzzle and a crew trade"></div><figcaption>REAL SCREENS FROM THE WORKING APP</figcaption></figure>
     <p class="label purple mw-sub">A HACK, START TO FINISH</p>
     <ol class="nd-flow">
       <li><b>Tap the prop</b>The player taps their phone to an NFC tag in a 3D-printed terminal.</li>
@@ -171,7 +171,7 @@
       <li class="gm"><b>GM sends the hack</b>One tap pushes the puzzle to the player.</li>
       <li><b>Play or skip</b>A short timed puzzle, or keep the roll. The result posts to everyone.</li>
     </ol>
-    <figure class="case-photo"><div class="frame"><img src="images/netrun/gm-popup-1280.webp" srcset="images/netrun/gm-popup-800.webp 800w, images/netrun/gm-popup-1280.webp 1280w" sizes="(max-width:1240px) 90vw, 1180px" width="1280" height="800" loading="lazy" alt="The GM's laptop view with a scan request popup showing the player, the prop and options for the hack and the roll"></div><figcaption>FIG. 06 · THE GM'S VIEW. PLAYERS ASK, THE GM DECIDES</figcaption></figure>
+    <figure class="case-photo"><div class="frame"><img src="images/netrun/gm-popup-1280.webp" srcset="images/netrun/gm-popup-800.webp 800w, images/netrun/gm-popup-1280.webp 1280w" sizes="(max-width:1240px) 90vw, 1180px" width="1280" height="800" loading="lazy" alt="The GM's laptop view with a scan request popup showing the player, the prop and options for the hack and the roll"></div><figcaption>THE GM'S VIEW. PLAYERS ASK, THE GM DECIDES</figcaption></figure>
     <div class="cards">
       <article class="card"><span class="label">JOINING</span><h3>A table in seconds</h3><p>The GM opens a table with a QR code and a six-character code. Players join and build a character in about a minute.</p></article>
       <article class="card alt"><span class="label">CREW TAB</span><h3>Trades that settle themselves</h3><p>Players message each other and trade gear for money. Both phones update at once, so nobody erases a sheet.</p></article>
@@ -195,7 +195,7 @@
     </div>
     <nav class="case-nav" aria-label="Case studies">
       <a class="case-nextlink" href="/rin"><small>NEXT STOP · 02 / 06</small><b>RIN</b><i>OFF/AXIS LINE · CASE STUDIES</i><svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <ol class="case-line"><li><a href="/netrun-deck" class="stop on" aria-current="page"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Netrun Deck</span><em>You are here</em></a></li><li><a href="/rin" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">RIN</span><em>Next</em></a></li><li><a href="/mw4-menu" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">MW4 Menu</span></a></li><li><a href="/campusconnect" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Campus<wbr>Connect</span></a></li><li><a href="/bubble-keyboard" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Bubble Keyboard</span></a></li><li><a href="/lifeline" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Lifeline</span></a></li></ol>
+      <ol class="case-line"><li><a href="/netrun-deck" class="stop on" aria-current="page"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Netrun Deck</span><em>You are here</em></a></li><li><a href="/rin" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">RIN</span><em>Next</em></a></li><li><a href="/mw4-menu" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">MW4 Menu</span></a></li><li><a href="/bubble-keyboard" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Bubble Keyboard</span></a></li><li><a href="/lifeline" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Lifeline</span></a></li><li><a href="/campusconnect" class="stop"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Campus<wbr>Connect</span></a></li></ol>
     </nav>
   </section>
 </div>
@@ -207,14 +207,14 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/background.js?v=20261219x"></script>
-  <script src="js/navigation.js?v=20261219x"></script>
-  <script src="js/cards.js?v=20261220g"></script>
-  <script src="js/nyc.js?v=20261219x"></script>
-  <script src="js/scenes.js?v=20261219x"></script>
-  <script src="js/subway.js?v=20261219x"></script>
-  <script src="js/eggs.js?v=20261219x"></script>
-  <script src="js/capri.js?v=20261220g"></script>
-  <script src="js/case.js?v=20261219x"></script>
+  <script src="js/background.js?v=20261222e"></script>
+  <script src="js/navigation.js?v=20261222e"></script>
+  <script src="js/cards.js?v=20261222e"></script>
+  <script src="js/nyc.js?v=20261222e"></script>
+  <script src="js/scenes.js?v=20261222e"></script>
+  <script src="js/subway.js?v=20261222e"></script>
+  <script src="js/eggs.js?v=20261222e"></script>
+  <script src="js/capri.js?v=20261222e"></script>
+  <script src="js/case.js?v=20261222e"></script>
 </body>
 </html>
