@@ -606,7 +606,7 @@
   // that moves is drawn here on top, before the dots are printed: the train, the walkers, the secrets, and CAPRI.
   // Positions are in the artwork's own pixels (1344 x 896) and go through one camera, so the same story fits a phone,
   // a tablet and a wide desktop. If the artwork fails to load, the older hand-drawn platform (station0) takes over.
-  var ARTSRC={station:'subway-platform.webp',street:'street-block.webp',cafe:'cafe.webp',archive:'studio-wall.webp',signal:'rooftop-tower.webp',rooftop:'rooftop-tower.webp',crossing:'crosswalk.webp',cams:'alley-camera.webp',train:'elevated-line.webp'}, ARTS={}, aScratch=document.createElement('canvas'), ASPR={}, sprAsked=false, sprRaf=0;
+  var ARTSRC={newsstand:'newsstand.webp',station:'subway-platform.webp',street:'street-block.webp',cafe:'cafe.webp',archive:'studio-wall.webp',signal:'rooftop-tower.webp',rooftop:'rooftop-tower.webp',crossing:'crosswalk.webp',cams:'alley-camera.webp',train:'elevated-line.webp'}, ARTS={}, aScratch=document.createElement('canvas'), ASPR={}, sprAsked=false, sprRaf=0;
   function artOf(n){ return ARTS[n]||(ARTS[n]=new Image()); }
   var ART=artOf('station');
   // CAPRI's frames: [size next to a standing pose, how far the frame floats above the floor]. Cut from her pose library
@@ -964,10 +964,32 @@
     vact(c,V,function(){ return {x:503,base:299,flip:false,ctx:over?'train':'street',pose:over?((Math.floor(t*2.6)%2)?'wave-b':'bye'):'waiting'}; },0,1,[],96,t,xp<1.4?'laugh':(s>=0&&!over)?'salute':null);
   };
 
+  // brand: a newsstand at night, one picture shown three ways. brand.js runs the passes and tells the scene where it is (OA.pass):
+  // a = how much of the tech layer is in (CAPRI), b = how far the lights are down, sweep = the print head crossing (0..1), uv = the black light.
+  // Without brand.js the scene holds its finished look. The artwork ships evenly exposed (every grey prints); the noir pass darkens it here.
+  SCENES.newsstand=function(c,w,h,t,cv){ if(artOf('newsstand')._bad){ c.fillStyle='#000'; c.fillRect(0,0,w,h); return; }
+    var V=vig('newsstand',c,w,h,cv,470,.6,880,659); if(!V) return; var k=V.k, X=V.X, Y=V.Y, P=OA.pass||{a:1,b:1,sweep:-1,uv:null,k:2,s:99}, q=(cv._step||4)/3;
+    function dim(x0,x1,b){ if(x1-x0<.5||b<.01) return; c.save(); c.beginPath(); c.rect(x0,0,x1-x0,h); c.clip();
+      c.globalCompositeOperation='multiply'; c.globalAlpha=b; c.drawImage(c.canvas,0,0); c.globalAlpha=1;                          // the picture times itself: greys fall to black and only what the bulbs reach holds
+      var lo=Math.round(255*(1-.6*b)), g=c.createRadialGradient(X(470),Y(385),170*k,X(470),Y(385),520*k); g.addColorStop(0,'#fff'); g.addColorStop(1,'rgb('+lo+','+lo+','+lo+')');
+      c.fillStyle=g; c.fillRect(x0,0,x1-x0,h); c.restore(); c.globalCompositeOperation='source-over'; }
+    var sw=P.sweep>=0?P.sweep*w:-1; if(sw>=0){ dim(sw,w,P.b); c.fillStyle='#fff'; c.fillRect(sw-1.5,0,3,h); } else dim(0,w,P.b);   // the print head leaves a column of full dots; behind it the picture is printed even
+    glow(c,X(331),Y(284),34*k,24*k,.12+.06*Math.sin(t*7.3)*Math.sin(t*2.1)); glow(c,X(478),Y(283),34*k,24*k,.12+.06*Math.sin(t*5.9+1)*Math.sin(t*1.7));   // the bulbs under the awning never hold quite still
+    var now=performance.now(), u=P.uv, ux=0, uy=0, ur=0;
+    if(u&&u[2]>0){ ux=u[3]?u[0]*w:X(u[0]); uy=u[3]?u[1]*h:Y(u[1]); ur=u[2]*k;
+      var ug=c.createRadialGradient(ux,uy,ur*.15,ux,uy,ur); ug.addColorStop(0,'rgba(255,255,255,.2)'); ug.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=ug; c.fillRect(ux-ur,uy-ur,ur*2,ur*2);
+      c.save(); c.beginPath(); c.arc(ux,uy,ur*.92,0,6.2832); c.clip(); c.fillStyle='#fff'; c.font='900 '+Math.round(72*k)+'px '+FONT; c.textAlign='center'; c.textBaseline='middle';
+      c.fillText('O/A',X(410),Y(168)); c.textAlign='left'; c.restore();                                                                     // painted on the wall above the stand in ink that only the black light shows
+      if(P.a>.5&&Math.abs(ux-X(690))<ur*.8&&Math.abs(uy-Y(440))<ur*1.2) cv._capShow=now+280; }
+    cv._hud=[X(239)*q,Y(232)*q,X(570)*q,Y(498)*q,X(690)*q,Y(356)*q,ux*q,uy*q,ur*q];                                                           // where the tech layer hangs its brackets and tags, in page pixels
+    if(P.a>0){ var s=vhit(V,1.8), lit=now<(cv._capShow||0), S={x:690,base:524,flip:true,ctx:'stand',vis:P.a,pose:(P.k===1&&P.s<.9)?'wave-b':(lit&&s<0)?'surprised':'waiting'};
+      vact(c,V,function(){ return S; },0,1,[],165,t,s<0?null:s<.22?'giggle':'thumbs-up'); }
+  };
+
   var items=[].slice.call(all).map(function(cv){
     return {cv:cv,ctx:cv.getContext('2d'),fn:SCENES[cv.dataset.scene],anim:cv.dataset.anim==='1',vis:false,t:0,W:0,H:0,step:7,src:document.createElement('canvas')};
   });
-  function size(it){var r=it.cv.getBoundingClientRect();it.W=Math.round(r.width);it.H=Math.round(r.height);it.cv.width=it.W*DPR;it.cv.height=it.H*DPR;it.prev=null;it.step=+it.cv.dataset.step||(it.W<500?6:7); if(it.cv.dataset.scene==='station'&&it.W<700&&!ART._bad) it.step=3; if(it.cv.dataset.scene==='street'&&it.W<700&&!artOf('street')._bad) it.step=4; if(!it.cv.dataset.step&&ARTSRC[it.cv.dataset.scene]&&!artOf(it.cv.dataset.scene)._bad) it.step=4;}   // artwork needs finer dots than the hand-drawn scenes did   // phones: finer dots, so the platform art keeps its detail
+  function size(it){var r=it.cv.getBoundingClientRect();it.W=Math.round(r.width);it.H=Math.round(r.height);it.cv.width=it.W*DPR;it.cv.height=it.H*DPR;it.prev=null;it.step=+it.cv.dataset.step||(it.W<500?6:7); if(it.cv.dataset.scene==='station'&&it.W<700&&!ART._bad) it.step=3; if(it.cv.dataset.scene==='street'&&it.W<700&&!artOf('street')._bad) it.step=4; if(!it.cv.dataset.step&&ARTSRC[it.cv.dataset.scene]&&!artOf(it.cv.dataset.scene)._bad) it.step=4; if(it.cv.dataset.scene==='newsstand') it.cv._step=it.step=it.W<520?4:5;}   // artwork needs finer dots than the hand-drawn scenes did   // phones: finer dots, so the platform art keeps its detail
   // Prints a scene as dots. Most of a scene holds still from one frame to the next (the backdrop), so after the first
   // print only the tiles whose brightness changed are cleared and printed again; a full print only when most of it moved.
   function render(it){
@@ -1030,7 +1052,7 @@
       g.globalAlpha=S.a*lit; g.shadowColor='rgba(192,96,255,.95)'; g.shadowBlur=8*DPR; g.translate(S.x*it.W,S.y*it.H-sh); if(S.flip) g.scale(-1,1); g.drawImage(im,-sw/2,0,sw,sh); g.restore(); });
   }
   var stIt=items.filter(function(i){return i.cv.dataset.scene==='station';})[0], artItems=items.filter(function(i){return ARTSRC[i.cv.dataset.scene];});
-  var CAPSAY={station:'CAPRI is on the platform. Say hi',street:'CAPRI is out on the block. Say hi',cafe:'CAPRI is working at the cafe. Say hi',archive:'CAPRI is looking at the work on the wall. Say hi',signal:'CAPRI is up on the water tower. Say hi',rooftop:'CAPRI is up on the water tower. Say hi',crossing:'CAPRI is at the crosswalk. Say hi',cams:'CAPRI is hiding from the camera. Say hi',train:'CAPRI is under the tracks. Say hi'};
+  var CAPSAY={newsstand:'CAPRI is by the newsstand. Say hi',station:'CAPRI is on the platform. Say hi',street:'CAPRI is out on the block. Say hi',cafe:'CAPRI is working at the cafe. Say hi',archive:'CAPRI is looking at the work on the wall. Say hi',signal:'CAPRI is up on the water tower. Say hi',rooftop:'CAPRI is up on the water tower. Say hi',crossing:'CAPRI is at the crosswalk. Say hi',cams:'CAPRI is hiding from the camera. Say hi',train:'CAPRI is under the tracks. Say hi'};
   function hotClick(label){ var hb=document.querySelector('.oa-hot[aria-label="'+label+'"]'); if(hb) hb.click(); }
   // what tapping her does besides her own reaction: where she is using something, it is the same secret as using it yourself
   var CAPDO={station:function(ctx){ if(ctx==='can') hotClick('Look in the trash can'); },
@@ -1067,6 +1089,7 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var it=items.filter(function(i){return i.cv===e.target;})[0]; if(e.isIntersecting&&!it.vis) it.prev=null; it.vis=e.isIntersecting; if(e.isIntersecting) e.target.classList.add('in');});},{rootMargin:'0px 0px -10% 0px'});
   // coming back to the page (another tab or app, the Back button) or getting a lost canvas back: print every scene in full again, the still ones too
   function reprint(){ items.forEach(function(it){ it.prev=null; if(it.W) render(it); }); }
+  OA.reprint=reprint;   // the brand hero asks for a fresh print when its pass changes while motion is off
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) reprint(); }); addEventListener('pageshow',reprint);
   items.forEach(function(it){ it.cv.addEventListener('contextrestored',function(){ it.prev=null; if(it.W) render(it); }); });
   items.forEach(function(it){io.observe(it.cv);});

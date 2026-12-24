@@ -24,11 +24,11 @@
   <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/global.css?v=20261223d">
-  <link rel="stylesheet" href="css/brand.css?v=20261223d">
-  <link rel="stylesheet" href="css/type.css?v=20261223d">
-  <script src="js/motion.js?v=20261223d"></script>
-  <link rel="stylesheet" href="css/cards.css?v=20261223d">
+  <link rel="stylesheet" href="css/global.css?v=20261223f">
+  <link rel="stylesheet" href="css/brand.css?v=20261223f">
+  <link rel="stylesheet" href="css/type.css?v=20261223f">
+  <script src="js/motion.js?v=20261223f"></script>
+  <link rel="stylesheet" href="css/cards.css?v=20261223f">
 </head>
 <body>
 <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -47,11 +47,24 @@
 </header>
 <main id="main">
 <section class="brand page">
+  <div class="b-hero">
   <p class="label purple">BRAND</p>
   <h1 class="page-title">WHY IT LOOKS<br>LIKE THIS.</h1>
   <p class="brand-lede">OFF/AXIS is my name for my own work. This page breaks down the identity the way I’d break down a client project: what I chose, what I turned down, and why.</p>
+  <div class="b-pass" id="b-pass" aria-hidden="true">
+    <canvas data-scene="newsstand" data-anim="1"></canvas>
+    <div class="b-hud">
+      <i class="b-hud-lines"></i>
+      <span class="b-hud-box"><i></i><i></i><i></i><i></i></span>
+      <span class="b-hud-tag b-hud-sig">SIG_05<i> // NEWSSTAND // LIVE</i></span>
+      <span class="b-hud-tag b-hud-cap">CAPRI<i> · NETRUNNER</i></span>
+      <span class="b-hud-osd">CH 05 <i id="b-pass-tc">SP 00:00:00</i></span>
+      <i class="b-hud-uv"></i>
+      <i class="b-hud-tear"></i><i class="b-hud-tear t2"></i>
+    </div>
+  </div>
   <div class="b-style">
-    <p class="b-kicker">THE STYLE, IN THREE WORDS</p>
+    <p class="b-kicker">THE STYLE, IN THREE WORDS <button type="button" class="b-pass-play" id="b-pass-play" hidden>PAUSE</button></p>
     <h2 class="b-style-name">Halftone cyber-noir.</h2>
     <p class="b-style-line">A Swiss grid, printed in dots, set in a New York that’s hiding something.</p>
     <ul class="b-why">
@@ -59,6 +72,7 @@
       <li><b>CYBER</b><span>The tech layer: CAPRI the netrunner, monospace labels, tape readouts on the project cards and the odd glitch.</span></li>
       <li><b>NOIR</b><span>French for black. Film noir is the 1940s crime film: night, city streets, hard shadows and a secret under every scene. Here it’s the dark page, a city drawn in silhouette, and what only shows under the black light.</span></li>
     </ul>
+  </div>
   </div>
   <nav class="brand-toc" aria-label="On this page">
     <span class="brand-toc-label">ON THIS PAGE</span>
@@ -327,15 +341,15 @@
   <p>OUTSIDE THE EXPECTED.</p>
   <p><a href="/privacy">PRIVACY</a> / NEW YORK</p>
 </footer>
-  <script src="js/background.js?v=20261223d"></script>
-  <script src="js/navigation.js?v=20261223d"></script>
-  <script src="js/cards.js?v=20261223d"></script>
-  <script src="js/nyc.js?v=20261223d"></script>
-  <script src="js/scenes.js?v=20261223d"></script>
-  <script src="js/subway.js?v=20261223d"></script>
-  <script src="js/eggs.js?v=20261223d"></script>
-  <script src="js/capri.js?v=20261223d"></script>
-  <script src="js/oa-figure.js?v=20261223d"></script>
-  <script src="js/brand.js?v=20261223d"></script>
+  <script src="js/background.js?v=20261223f"></script>
+  <script src="js/navigation.js?v=20261223f"></script>
+  <script src="js/cards.js?v=20261223f"></script>
+  <script src="js/nyc.js?v=20261223f"></script>
+  <script src="js/scenes.js?v=20261223f"></script>
+  <script src="js/subway.js?v=20261223f"></script>
+  <script src="js/eggs.js?v=20261223f"></script>
+  <script src="js/capri.js?v=20261223f"></script>
+  <script src="js/oa-figure.js?v=20261223f"></script>
+  <script src="js/brand.js?v=20261223f"></script>
 </body>
 </html>

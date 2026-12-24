@@ -193,3 +193,89 @@
 .b-style-line{margin-top:16px;max-width:560px;color:var(--white);font-size:1.125rem;line-height:1.55}
 .b-style .b-why{margin-top:30px;max-width:640px}
 .b-style .b-why li{grid-template-columns:104px 1fr}
+
+/* hero: one scene shown three ways, in step with the three words beside it (js/brand.js runs the passes) */
+.b-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.b-pass{position:relative;width:100%;max-width:560px;aspect-ratio:4/3;margin-top:36px;overflow:hidden;container-type:inline-size;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.b-pass canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 900ms var(--ease-out)}
+.b-pass canvas.in{opacity:1}
+@media(min-width:1100px){
+  .b-hero{grid-template-columns:minmax(0,clamp(540px,calc(540px + (100vw - 1100px)*.34),600px)) minmax(0,1fr);column-gap:48px}   /* the text column gives the picture what it can spare on a small laptop */
+  .b-hero .b-style-name{white-space:nowrap}
+  .b-hero>.label,.b-hero>.page-title,.b-hero>.brand-lede{grid-column:1/-1}
+  .b-hero>.b-style{grid-column:1;grid-row:4}
+  .b-pass{grid-column:2;grid-row:4;align-self:center;justify-self:end;max-width:720px;margin-top:56px}
+}
+@media(min-width:1900px){
+  .b-hero{grid-template-columns:minmax(0,900px) minmax(0,1fr);column-gap:64px}
+  .b-hero>.label,.b-hero>.page-title,.b-hero>.brand-lede{grid-column:1}
+  .b-pass{grid-row:1/span 4;max-width:1180px;margin-top:0}
+}
+
+/* the tech layer over the picture: brackets, tags, a tape readout. Cyan, because it is equipment */
+.b-hud{position:absolute;inset:0;pointer-events:none;font:500 .75rem/1 var(--mono);letter-spacing:1.4px;color:var(--cyan);white-space:nowrap}
+.b-hud>*{position:absolute;opacity:0;transition:opacity var(--dur-exit) var(--ease-in),transform var(--dur-exit) var(--ease-in)}
+.b-hud-lines{inset:0;background:repeating-linear-gradient(to bottom,rgba(95,230,255,.07) 0 1px,transparent 1px 4px)}
+.b-hud-box{left:var(--kx,30%);top:var(--ky,30%);width:var(--kw,40%);height:var(--kh,40%);transform:scale(1.06)}
+.b-hud-box i{position:absolute;width:14px;height:14px;border:0 solid var(--cyan)}
+.b-hud-box i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}
+.b-hud-box i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.b-hud-box i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}
+.b-hud-box i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+.b-hud-tag{transform:translateY(4px);text-shadow:0 0 6px rgba(0,0,0,.9),0 0 2px #000}
+.b-hud-sig{left:10%;top:9.5%}
+.b-hud-sig::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--pink);vertical-align:1px}
+.b-hud-cap{left:var(--cx,70%);top:var(--cy,40%);color:var(--white);transform:translate(-50%,calc(-100% - 8px))}
+.b-hud-cap::after{content:"";position:absolute;left:50%;top:calc(100% + 3px);width:1px;height:7px;background:var(--cyan)}
+.b-hud-cap i,.b-hud-sig i{display:none;font-style:normal}
+.b-hud-osd{right:9%;bottom:12%;font-weight:600;text-shadow:-1px 0 rgba(118,87,255,.9),1px 0 rgba(64,224,255,.6),0 0 6px rgba(0,0,0,.9),0 0 2px #000}
+.b-hud-osd i{font-style:normal;font-variant-numeric:tabular-nums}
+.b-hud-uv{left:0;top:0;width:var(--ud,0);height:var(--ud,0);margin:calc(var(--ud,0px)/-2) 0 0 calc(var(--ud,0px)/-2);border:1px solid rgba(154,133,255,.75);border-radius:50%;transform:translate(var(--ux,0),var(--uy,0));transition:opacity var(--dur-exit) var(--ease-in);will-change:transform}
+.b-hud-tear{left:0;right:0;height:9%;top:22%;background:linear-gradient(to right,rgba(118,87,255,.5),rgba(95,230,255,.35));mix-blend-mode:screen}
+.b-hud-tear.t2{top:61%;height:5%}
+/* cyber: the layer arrives in order, each piece 250ms, easing out */
+.b-pass.cy .b-hud>*{transition:opacity var(--dur-pop) var(--ease-out),transform var(--dur-pop) var(--ease-out)}
+.b-pass.cy .b-hud-lines{opacity:1}
+.b-pass.cy .b-hud-box{opacity:1;transform:none;transition-delay:120ms}
+.b-pass.cy .b-hud-sig{opacity:1;transform:none;transition-delay:200ms}
+.b-pass.cy .b-hud-cap{opacity:1;transform:translate(-50%,calc(-100% - 12px));transition-delay:300ms}
+.b-pass.cy .b-hud-osd{opacity:1;transform:none;transition-delay:380ms}
+/* noir: the lights go down and the equipment dims with them; the black light is the only thing moving */
+.b-pass.no .b-hud-lines,.b-pass.no .b-hud-box,.b-pass.no .b-hud-sig,.b-pass.no .b-hud-cap,.b-pass.no .b-hud-osd{opacity:.42;transition-delay:0ms}
+.b-pass.uv .b-hud-uv{opacity:1;transition:opacity var(--dur-pop) var(--ease-out)}
+/* the tape glitch as the tech layer switches on */
+.b-pass.gl canvas{animation:bpJit 420ms steps(1,end)}
+.b-pass.gl .b-hud-tear{animation:bpTear 420ms steps(1,end)}
+.b-pass.gl .b-hud-tear.t2{animation-name:bpTear2}
+@keyframes bpJit{0%{transform:translateX(-7px)}25%{transform:translateX(5px)}50%{transform:translateX(-3px)}75%{transform:translateX(1px)}100%{transform:none}}
+@keyframes bpTear{0%{opacity:.9;transform:translateX(-18px)}30%{opacity:.9;transform:translateX(12px)}60%{opacity:.7;transform:translateX(-5px)}100%{opacity:0;transform:none}}
+@keyframes bpTear2{0%{opacity:0}20%{opacity:.9;transform:translateX(22px)}50%{opacity:.8;transform:translateX(-9px)}80%{opacity:.5;transform:translateX(3px)}100%{opacity:0;transform:none}}
+@container (min-width:420px){.b-hud-sig i{display:inline}}
+@container (min-width:540px){.b-hud-osd{bottom:auto;top:9.5%}}   /* room for both readouts on the top line; in a small picture the clock drops to the corner */
+@container (min-width:540px){.b-hud-cap i{display:inline}}   /* her full tag only where the picture is wide enough to hold it */
+@media(max-width:560px){.b-hud{font-size:.6875rem;letter-spacing:1.1px}.b-hud-sig{left:8%;top:11%}.b-hud-osd{right:8%}}
+
+/* the three rows are the controls: the word shows its pass, the rule above it is the clock */
+.b-style .b-why li{position:relative}
+.b-style .b-why li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--purple);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+.b-pass-btn{position:relative;display:inline-flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:color var(--dur-press) ease}
+.b-pass-btn::before{content:"";flex:none;width:6px;height:6px;background:var(--line);transition:background-color var(--dur-press) ease,box-shadow var(--dur-press) ease}
+.b-pass-btn::after{content:"";position:absolute;inset:-15px -12px}
+.b-why li.on .b-pass-btn{color:var(--white)}
+.b-why li.on .b-pass-btn::before{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.b-pass-btn:active{transform:scale(.96)}
+.b-pass-btn:focus-visible{outline:2px solid var(--purple-text);outline-offset:6px}
+@media (hover:hover) and (pointer:fine){.b-pass-btn:hover{color:var(--white)}.b-pass-btn:hover::before{background:var(--gray)}.b-why li.on .b-pass-btn:hover::before{background:var(--purple)}}
+.b-pass-play{position:relative;min-width:66px;min-height:28px;margin-left:14px;padding:0 10px;border:1px solid var(--line);background:none;color:var(--white);font:.75rem var(--mono);letter-spacing:1.4px;vertical-align:middle;cursor:pointer;transition:border-color var(--dur-press) ease,background-color var(--dur-press) ease}
+.b-pass-play::after{content:"";position:absolute;inset:-9px -6px}
+.b-pass-play:active{background:rgba(255,255,255,.08)}
+.b-pass-play:focus-visible{outline:2px solid var(--purple-text);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.b-pass-play:hover{border-color:var(--purple)}}
+@media (prefers-reduced-motion:reduce){
+  .b-pass canvas{transition:none;opacity:1}
+  .b-hud>*,.b-pass.cy .b-hud>*{transition:none}
+  .b-pass.gl canvas,.b-pass.gl .b-hud-tear{animation:none}
+}
