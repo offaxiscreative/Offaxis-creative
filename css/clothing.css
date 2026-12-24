@@ -18,7 +18,7 @@
 .cl-drop{display:block;margin-bottom:.35em;color:var(--purple-text);font-size:.36em;line-height:1;letter-spacing:-.02em}
 
 /* a piece: photo, name, one line. Views are stacked, so swapping never moves the page */
-.cl-photo{position:relative;display:grid;border:1px solid var(--line);background:#2c2c31;overflow:hidden}
+.cl-photo{position:relative;display:grid;border:1px solid var(--line);background:#dcd5da;overflow:hidden}
 .cl-photo img{grid-area:1/1;width:100%;height:auto;opacity:0;transition:opacity 200ms ease}
 .cl-photo img.cl-on{opacity:1}
 .cl-photo img:not(.cl-on){visibility:hidden;transition:opacity 200ms ease,visibility 0s 200ms}
