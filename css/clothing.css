@@ -187,3 +187,20 @@
 }
 @media(prefers-reduced-motion:reduce){.cl-chips button,.cl-full-bar button{transition:none}.cl-full[open]{animation:none}}
 /* END LINE */
+/* HERO MOTION: the still print stays underneath (it is what loads first); the moving one fades in over it once it can play */
+.cl-print-motion{grid-area:1/1;display:block;width:100%;height:clamp(540px,calc(100svh - 230px),700px);object-fit:cover;object-position:62% 45%;opacity:0;pointer-events:none;transition:opacity 500ms ease}
+.cl-print-motion.cl-live{opacity:1}
+.cl-print-toggle{grid-area:1/1;align-self:end;justify-self:end;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin:0 5vw 20px 0;padding:0;border:1px solid var(--line);background:rgba(8,8,10,.78);color:var(--white);cursor:pointer;touch-action:manipulation;transition:border-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+.cl-print-toggle[hidden]{display:none}
+.cl-print-toggle:active{transform:scale(.96)}
+.cl-print-toggle:focus-visible{outline:2px solid var(--purple-text);outline-offset:3px}
+.cl-print-toggle svg{display:block;width:20px;height:20px}
+.cl-print-toggle .cl-ico-play,.cl-print-toggle[aria-pressed="true"] .cl-ico-pause{display:none}
+.cl-print-toggle[aria-pressed="true"] .cl-ico-play{display:block}
+@media(hover:hover) and (pointer:fine){.cl-print-toggle:hover{border-color:var(--white)}}
+@media(max-width:760px){
+  .cl-print-motion{height:min(84vw,37svh);object-position:72% 50%}
+  .cl-print-toggle{width:44px;height:44px;margin:0 12px 12px 0}
+}
+@media(prefers-reduced-motion:reduce){.cl-print-motion,.cl-print-toggle{display:none}}
+/* END HERO MOTION */

@@ -25,7 +25,7 @@
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/global.css?v=20261223g">
-  <link rel="stylesheet" href="css/clothing.css?v=20261224g">
+  <link rel="stylesheet" href="css/clothing.css?v=20261224h">
   <link rel="stylesheet" href="css/type.css?v=20261223g">
   <script src="js/motion.js?v=20261223g"></script>
 </head>
@@ -48,9 +48,11 @@
 <div class="cl page">
   <section class="cl-print" aria-labelledby="cl-h1">
     <picture>
-      <source type="image/avif" srcset="images/clothing/hero-print-800.avif 800w, images/clothing/hero-print-1600.avif 1600w, images/clothing/hero-print-2560.avif 2560w" sizes="(max-width:760px) 164vw, 100vw">
-      <img src="images/clothing/hero-print-1600.webp" srcset="images/clothing/hero-print-800.webp 800w, images/clothing/hero-print-1600.webp 1600w, images/clothing/hero-print-2560.webp 2560w" sizes="(max-width:760px) 164vw, 100vw" width="2560" height="1440" alt="Close-up of the print on black knit fabric: thousands of small purple and off-white dots forming the center of the flower" fetchpriority="high">
+      <source type="image/avif" srcset="images/clothing/hero-print-800.avif?v=3 800w, images/clothing/hero-print-1600.avif?v=3 1600w, images/clothing/hero-print-2560.avif?v=3 2560w" sizes="(max-width:760px) 164vw, 100vw">
+      <img src="images/clothing/hero-print-1600.webp?v=3" srcset="images/clothing/hero-print-800.webp?v=3 800w, images/clothing/hero-print-1600.webp?v=3 1600w, images/clothing/hero-print-2560.webp?v=3 2560w" sizes="(max-width:760px) 164vw, 100vw" width="2560" height="1440" alt="Close-up of the print on black knit fabric: thousands of small purple and off-white dots forming the center of the flower as it opens" fetchpriority="high">
     </picture>
+    <video class="cl-print-motion" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="1600" height="900" data-src="images/clothing/hero-bloom-1600.mp4" data-small="images/clothing/hero-bloom-960.mp4"></video>
+    <button type="button" class="cl-print-toggle" aria-pressed="false" aria-label="Pause the flower animation" hidden><span class="cl-ico-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg></span><span class="cl-ico-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg></span></button>
     <div class="cl-print-text">
       <p class="label purple">CLOTHING</p>
       <h1 class="page-title" id="cl-h1"><span class="cl-drop">Drop One:</span> SOFT<br>DECAY.</h1>
@@ -416,7 +418,7 @@
   <script src="js/eggs.js?v=20261223g"></script>
   <script src="js/capri.js?v=20261223g"></script>
   <script src="js/vhs.js?v=20261223g"></script>
-  <script src="js/clothing.js?v=20261224g"></script>
-  <script src="js/votes.js?v=20261224g"></script>
+  <script src="js/clothing.js?v=20261224h"></script>
+  <script src="js/votes.js?v=20261224h"></script>
 </body>
 </html>

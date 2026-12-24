@@ -9,6 +9,22 @@
       pics.forEach(function(p,n){p.classList.toggle('cl-on',n===i)});
     })});
   });
+  // the hero moves: the flower opens in short bursts that slow down. It loads after the page, plays only while it is
+  // on screen, can be paused, and stays a still picture for reduced motion or data saver.
+  var hv=document.querySelector('.cl-print-motion'),ht=document.querySelector('.cl-print-toggle');
+  if(hv&&hv.canPlayType&&hv.canPlayType('video/mp4')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){
+    var hWant=true,hSeen=true;
+    var hSync=function(){ if(hWant&&hSeen&&!document.hidden){ var p=hv.play(); if(p&&p.catch) p.catch(function(){}); } else hv.pause(); };
+    var hStart=function(){ hv.src=innerWidth<=760?hv.dataset.small:hv.dataset.src; hSync(); };
+    hv.addEventListener('playing',function(){ hv.classList.add('cl-live'); if(ht) ht.hidden=false; },{once:true});
+    if(document.readyState==='complete') hStart(); else addEventListener('load',hStart);
+    if(window.IntersectionObserver) new IntersectionObserver(function(es){ hSeen=es[0].isIntersecting; hSync(); }).observe(hv);
+    document.addEventListener('visibilitychange',hSync);
+    if(ht) ht.addEventListener('click',function(){
+      hWant=!hWant; ht.setAttribute('aria-pressed',hWant?'false':'true');
+      ht.setAttribute('aria-label',hWant?'Pause the flower animation':'Play the flower animation'); hSync();
+    });
+  }
   // the line: each card flips front/back and changes color, and opens full screen as the same card moved into a dialog.
   // Without JS every card shows its first photo in black.
   var cards=[].slice.call(document.querySelectorAll('.cl-card'));
