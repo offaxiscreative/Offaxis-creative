@@ -44,7 +44,10 @@
       };
       chips.forEach(function(x){x.addEventListener('click',function(){st.c=x.dataset.c;draw()})});
       sides.forEach(function(x,i){x.addEventListener('click',function(){st.v=i;draw()})});
-      card.clColor=function(c){if(chips.length){st.c=c;draw()}};
+      card.clColor=function(c){   // a piece that doesn't come in this color shows its nearest one (same fabric), or stays as it is
+        var ok=chips.filter(function(x){return x.dataset.c===c})[0]||chips.filter(function(x){return x.dataset.c.charAt(0)===c.charAt(0)})[0];
+        if(ok){st.c=ok.dataset.c;draw()}
+      };
       card.clStep=function(d){
         if(!chips.length)return;
         for(var i=0;i<chips.length;i++)if(chips[i].dataset.c===st.c)break;
