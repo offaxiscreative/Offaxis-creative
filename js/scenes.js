@@ -606,7 +606,7 @@
   // that moves is drawn here on top, before the dots are printed: the train, the walkers, the secrets, and CAPRI.
   // Positions are in the artwork's own pixels (1344 x 896) and go through one camera, so the same story fits a phone,
   // a tablet and a wide desktop. If the artwork fails to load, the older hand-drawn platform (station0) takes over.
-  var ARTSRC={newsstand:'newsstand.webp',station:'subway-platform.webp',street:'street-block.webp',cafe:'cafe.webp',archive:'studio-wall.webp',signal:'rooftop-tower.webp',rooftop:'rooftop-tower.webp',crossing:'crosswalk.webp',cams:'alley-camera.webp',train:'elevated-line.webp'}, ARTS={}, aScratch=document.createElement('canvas'), ASPR={}, sprAsked=false, sprRaf=0;
+  var ARTSRC={newsstand:'newsstand-night.webp',station:'subway-platform.webp',street:'street-block.webp',cafe:'cafe.webp',archive:'studio-wall.webp',signal:'rooftop-tower.webp',rooftop:'rooftop-tower.webp',crossing:'crosswalk.webp',cams:'alley-camera.webp',train:'elevated-line.webp'}, ARTS={}, aScratch=document.createElement('canvas'), ASPR={}, sprAsked=false, sprRaf=0;
   function artOf(n){ return ARTS[n]||(ARTS[n]=new Image()); }
   var ART=artOf('station');
   // CAPRI's frames: [size next to a standing pose, how far the frame floats above the floor]. Cut from her pose library
