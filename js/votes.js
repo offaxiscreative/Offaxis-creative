@@ -4,7 +4,7 @@
 (function(){
   var rows=[].slice.call(document.querySelectorAll('.cl-vote')); if(!rows.length||!window.fetch) return;
   var OA=window.OA||{},URL_='/api/votes',KEY='oa-votes',EVERY=5000,SLOW=30000,
-      ASK='Should I make it?',YES='You said yes.',NO='You said no.',
+      ASK='Upvote it if you’d wear it.',YES='You upvoted this.',NO='You voted no.',
       calm=matchMedia('(prefers-reduced-motion: reduce)'),mem={id:'',v:{}},server=null,seen=0,stamp=0,timer=0,asked=0,fails=0,touched=Date.now(),inView=!window.IntersectionObserver;
 
   function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&typeof o.id==='string'&&o.v) mem=o; }catch(e){} }

@@ -9,39 +9,65 @@
       pics.forEach(function(p,n){p.classList.toggle('cl-on',n===i)});
     })});
   });
-  // colors for the line: the blocks under a piece change that piece, the bar changes them all. Without JS the black versions show
-  var pick=document.querySelector('.cl-colors');
-  if(pick){
-    var sw=[].slice.call(pick.querySelectorAll('button')),cards=[].slice.call(document.querySelectorAll('.cl-study')),now=pick.querySelector('.cl-colors-now');
-    var press=function(set,c){[].forEach.call(set,function(x){x.setAttribute('aria-pressed',x.dataset.c===c?'true':'false')})};
-    var dress=function(card,b){
-      var im=card.querySelector('img');
-      im.src='images/clothing/line/'+im.dataset.d+'-'+b.dataset.c+'-640.webp';im.alt=b.dataset.name+' '+im.dataset.alt;
-      press(card.querySelectorAll('.cl-chips button'),b.dataset.c);
-    };
-    pick.hidden=false;
-    sw.forEach(function(b){b.addEventListener('click',function(){press(sw,b.dataset.c);now.textContent=b.dataset.name;cards.forEach(function(k){dress(k,b)})})});
-    cards.forEach(function(k){
-      var chips=k.querySelector('.cl-chips'); if(!chips) return; chips.hidden=false;
-      [].forEach.call(chips.querySelectorAll('button'),function(b){b.addEventListener('click',function(){dress(k,b);press(sw,'');now.textContent='Mixed'})});
+  // the line: each card flips front/back and changes color, and opens full screen as the same card moved into a dialog.
+  // Without JS every card shows its first photo in black.
+  var cards=[].slice.call(document.querySelectorAll('.cl-card'));
+  if(cards.length){
+    var dlg=document.querySelector('.cl-full'),stage=dlg&&dlg.querySelector('.cl-full-stage'),cur=null,
+        CARD='(max-width:760px) 45vw, (max-width:1100px) 30vw, 22vw',FULL='(max-width:900px) 100vw, 64vw';
+    cards.forEach(function(card){
+      var img=card.querySelector('.cl-photo img'),views=JSON.parse(card.dataset.views),opener=card.querySelector('.cl-open'),
+          chipRow=card.querySelector('.cl-chips'),chips=chipRow?[].slice.call(chipRow.querySelectorAll('button')):[],
+          sides=[].slice.call(card.querySelectorAll('.cl-views button')),now=card.querySelector('.cl-color-now'),st={c:chips.length?'k':'',v:0};
+      var draw=function(){
+        var w=views[st.v],b='images/clothing/'+(st.c?'line/'+w.k+'-'+st.c:w.k),nm='';
+        chips.forEach(function(x){var on=x.dataset.c===st.c;x.setAttribute('aria-pressed',on?'true':'false');if(on)nm=x.dataset.name});
+        sides.forEach(function(x,i){x.setAttribute('aria-pressed',i===st.v?'true':'false')});
+        img.srcset=b+'-640.webp 640w, '+b+'-1200.webp 1200w';img.src=b+'-640.webp';img.alt=(nm?nm+' ':'')+w.a;
+        if(now)now.textContent=nm;
+      };
+      chips.forEach(function(x){x.addEventListener('click',function(){st.c=x.dataset.c;draw()})});
+      sides.forEach(function(x,i){x.addEventListener('click',function(){st.v=i;draw()})});
+      card.clColor=function(c){if(chips.length){st.c=c;draw()}};
+      card.clStep=function(d){
+        if(!chips.length)return;
+        for(var i=0;i<chips.length;i++)if(chips[i].dataset.c===st.c)break;
+        st.c=chips[(i+d+chips.length)%chips.length].dataset.c;draw();
+      };
+      card.clFlip=function(){if(views.length>1){st.v=(st.v+1)%views.length;draw()}};
+      card.clTwo=views.length>1;
+      opener.addEventListener('click',function(){if(cur===card)card.clFlip();else show(card)});
+      if(chipRow)chipRow.hidden=false;
     });
-  }
-  // colors for the line: the blocks under a piece change that piece, the bar changes them all. Without JS the black versions show
-  var pick=document.querySelector('.cl-colors');
-  if(pick){
-    var sw=[].slice.call(pick.querySelectorAll('button')),cards=[].slice.call(document.querySelectorAll('.cl-study')),now=pick.querySelector('.cl-colors-now');
-    var press=function(set,c){[].forEach.call(set,function(x){x.setAttribute('aria-pressed',x.dataset.c===c?'true':'false')})};
-    var dress=function(card,b){
-      var im=card.querySelector('img');
-      im.src='images/clothing/line/'+im.dataset.d+'-'+b.dataset.c+'-640.webp';im.alt=b.dataset.name+' '+im.dataset.alt;
-      press(card.querySelectorAll('.cl-chips button'),b.dataset.c);
+    var all=document.querySelector('.cl-allin');
+    if(all){all.hidden=false;[].forEach.call(all.querySelectorAll('button'),function(b){b.addEventListener('click',function(){cards.forEach(function(k){k.clColor(b.dataset.c)})})})}
+    var back=function(){   // put the open card back where it lives
+      var body=stage&&stage.querySelector('.cl-body'),c=cur;if(!body||!c)return null;
+      body.querySelector('img').sizes=CARD;c.appendChild(body);c.style.minHeight='';
+      var o=c.querySelector('.cl-open');o.setAttribute('aria-label','Open the '+o.dataset.name+' full screen');cur=null;return c;
     };
-    pick.hidden=false;
-    sw.forEach(function(b){b.addEventListener('click',function(){press(sw,b.dataset.c);now.textContent=b.dataset.name;cards.forEach(function(k){dress(k,b)})})});
-    cards.forEach(function(k){
-      var chips=k.querySelector('.cl-chips'); if(!chips) return; chips.hidden=false;
-      [].forEach.call(chips.querySelectorAll('button'),function(b){b.addEventListener('click',function(){dress(k,b);press(sw,'');now.textContent='Mixed'})});
-    });
+    var show=function(card){
+      if(!dlg||!dlg.showModal)return;
+      back();
+      var body=card.querySelector('.cl-body'),o=card.querySelector('.cl-open');
+      card.style.minHeight=card.offsetHeight+'px';stage.appendChild(body);body.querySelector('img').sizes=FULL;cur=card;
+      o.setAttribute('aria-label',card.clTwo?'Flip the '+o.dataset.name+' over':'The '+o.dataset.name);
+      if(!dlg.open){document.documentElement.style.overflow='hidden';dlg.showModal()}
+      dlg.scrollTop=0;dlg.querySelector('.cl-x').focus();
+    };
+    if(dlg){
+      var hop=function(d){var i=cards.indexOf(cur);if(i>-1)show(cards[(i+d+cards.length)%cards.length])};
+      dlg.querySelector('.cl-x').addEventListener('click',function(){dlg.close()});
+      dlg.querySelector('.cl-prev').addEventListener('click',function(){hop(-1)});
+      dlg.querySelector('.cl-next').addEventListener('click',function(){hop(1)});
+      dlg.addEventListener('close',function(){document.documentElement.style.overflow='';var c=back();if(c)c.querySelector('.cl-open').focus()});
+      dlg.addEventListener('keydown',function(e){   // arrows change the color, F flips it over
+        if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;
+        if(e.key==='ArrowRight'){cur.clStep(1);e.preventDefault()}
+        else if(e.key==='ArrowLeft'){cur.clStep(-1);e.preventDefault()}
+        else if(e.key==='f'||e.key==='F'){cur.clFlip();e.preventDefault()}
+      });
+    }
   }
   var run=document.getElementById('interest'),link=run&&run.querySelector('.cl-ks'),url=run&&(run.dataset.kickstarter||'').trim();
   if(link&&/^https:\/\/(www\.)?kickstarter\.com\//.test(url)){
