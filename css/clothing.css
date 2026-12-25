@@ -8,9 +8,9 @@
 .cl-print{position:relative;display:grid;margin:-70px -5.556% 0;background:var(--bg)}
 .cl-print picture{grid-area:1/1;display:block}
 .cl-print img{display:block;width:100%;height:clamp(540px,calc(100svh - 230px),700px);object-fit:cover;object-position:62% 45%}
-.cl-print-text{grid-area:1/1;align-self:end;justify-self:start;padding:32px 56px 6px 5vw;max-width:calc(5vw + 520px);background:var(--bg)}
+.cl-print-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:1;padding:32px 56px 6px 5vw;max-width:calc(5vw + 520px);background:var(--bg)}   /* z-index: some browsers draw the moving flower over a plain box, so this one is lifted above it */
 .cl-print .page-title{font-size:clamp(3.625rem,6.4vw,6.5rem)}
-.cl-print .cl-actions{display:flex;flex-wrap:wrap;gap:12px}
+.cl-go{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}   /* the two buttons sit in their own row under the hero, never on the picture */
 .cl-print .intro{margin:22px 0 26px}
 .cl ul{list-style:none;margin:0;padding:0}
 .cl h2{letter-spacing:-.03em}
@@ -87,6 +87,7 @@
   .cl-print{margin-top:-45px;grid-template-rows:auto auto}
   .cl-print img{height:min(84vw,37svh);object-position:72% 50%}
   .cl-print-text{grid-area:2/1;margin:0;padding:28px 5vw 0;max-width:none}
+  .cl-go{margin-top:0}
 }
 /* LINE: every piece in one catalog. A card has its photo, a front/back flip, color blocks and a vote. The same card opens full screen */
 .cl-cat{padding-bottom:20px}
@@ -190,7 +191,7 @@
 /* HERO MOTION: the still print stays underneath (it is what loads first); the moving one fades in over it once it can play */
 .cl-print-motion{grid-area:1/1;display:block;width:100%;height:clamp(540px,calc(100svh - 230px),700px);object-fit:cover;object-position:62% 45%;opacity:0;pointer-events:none;transition:opacity 500ms ease}
 .cl-print-motion.cl-live{opacity:1}
-.cl-print-toggle{grid-area:1/1;align-self:end;justify-self:end;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin:0 5vw 20px 0;padding:0;border:1px solid var(--line);background:rgba(8,8,10,.78);color:var(--white);cursor:pointer;touch-action:manipulation;transition:border-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+.cl-print-toggle{grid-area:1/1;align-self:end;justify-self:end;z-index:2;display:grid;place-items:center;width:48px;height:48px;margin:0 5vw 20px 0;padding:0;border:1px solid var(--line);background:rgba(8,8,10,.78);color:var(--white);cursor:pointer;touch-action:manipulation;transition:border-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
 .cl-print-toggle[hidden]{display:none}
 .cl-print-toggle:active{transform:scale(.96)}
 .cl-print-toggle:focus-visible{outline:2px solid var(--purple-text);outline-offset:3px}
